@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\input{preamble}
+\fancyhead[L]{\sffamily\small 15장 전동기의 원리 — 기초부터 쌓는 이론 노트}
+\fancyhead[R]{\sffamily\small\thepage}
+
+\begin{document}
+
+\begin{titlepage}
+\vspace*{26mm}
+{\sffamily\color{colK}\large 전기 기계 · 15장\par}
+\vspace{4mm}
+{\sffamily\bfseries\fontsize{28}{36}\selectfont 전동기의 원리\par}
+\vspace{2mm}
+{\sffamily\Large 전류는 힘을, 움직임은 전압을 만든다\par}
+\vspace{10mm}
+{\color{colK}\rule{\linewidth}{1pt}}
+\vspace{6mm}
+
+{\large 기초부터 한 계단씩 쌓는 이론 노트 (대면 수업용)\par}
+\vspace{4mm}
+\begin{tabular}{@{}ll@{}}
+기초 ① & 전기와 역학의 언어\\
+기초 ② & 자기장, 자기력, 유도 전압, 그리고 철\\
+1부 & 전동기의 안과 밖 \hfill{\small(영상 15-1)}\\
+2부 & 레일 위 막대 하나 \hfill{\small(영상 15-2)}\\
+3부 & 회전 직류기: 원통에 감고, 정류자로 뒤집기\quad \hfill{\small(영상 15-3)}\\
+4부 & 문제로 다지기 \hfill{\small(영상 15-4, 15-5)}\\
+부록 & 한 장 요약
+\end{tabular}
+
+\vfill
+\begin{tikzpicture}
+  \tikzset{bx/.style={draw=colK,rounded corners=3pt,fill=colK!8,minimum width=24mm,minimum height=11mm,align=center,font=\sffamily\small},
+           fx/.style={draw=colE,rounded corners=3pt,fill=colE!6,minimum width=24mm,minimum height=11mm,align=center,font=\sffamily\small}}
+  \node[fx] (f1) at (0,1.8) {기초 ①\\전기·역학};
+  \node[fx] (f2) at (3.4,1.8) {기초 ②\\자기·유도};
+  \node[bx] (a) at (0,0) {1부 (15-1)\\안과 밖};
+  \node[bx] (b) at (3.4,0) {2부 (15-2)\\레일 위 막대};
+  \node[bx] (c) at (6.8,0) {3부 (15-3)\\회전 직류기};
+  \node[bx,fill=colP!8,draw=colP] (d) at (10.2,0) {4부 (15-4/5)\\문제};
+  \draw[-{Stealth},thick,colE] (f1)--(f2);
+  \draw[-{Stealth},thick,colE] (f2)--(b);
+  \draw[-{Stealth},thick,colE] (f1)--(a);
+  \draw[-{Stealth},thick,colK] (a)--(b);
+  \draw[-{Stealth},thick,colK] (b)--(c);
+  \draw[-{Stealth},thick,colP] (c)--(d);
+\end{tikzpicture}
+
+\vspace{6mm}
+{\small 교재 15.1\,--\,15.4절. 교재 식 번호가 있는 식은 그 번호를 붙였다.}
+\end{titlepage}
+
+\section*{이 노트를 읽는 법}
+
+이 노트는 전기 기계를 처음 보는 사람을 위해 썼다. 고등학교 물리에서 출발해, 한 계단씩 올라가 직류 전동기의 식까지 간다. 앞에서 세우지 않은 것은 뒤에서 쓰지 않는다.
+
+\textbf{식은 두 종류뿐이다.}
+\begin{itemize}
+  \item \textbf{받아들이는 법칙}: 더 이상 유도하지 않고 실험 사실로 받아들이는 식(뉴턴 제2법칙, 옴의 법칙, 에너지 보존, 로렌츠 힘, 패러데이 법칙 등). 보라색 상자에 넣었다.
+  \item \textbf{유도한 식}: 나머지 모든 식. 앞의 법칙과 정의에서 한 줄씩 끌어냈고, 줄마다 무엇을 했는지 적었다. 청록색 줄 상자나 본문 정렬식으로 보인다.
+\end{itemize}
+새 개념은 늘 \emph{정의 → 직관 → 식 → 단위 확인 → 숫자 예}의 순서로 나온다. 뒤 부에서 앞 내용을 다시 쓸 때는 회색 ``앞에서 가져오는 것'' 상자로 짧게 되짚는다.
+
+이 장 전체를 꿰는 문장은 하나다.
+\begin{key}
+전류는 힘을, 움직임은 전압을 만든다.
+\end{key}
+
+\textsf{\bfseries 문제는 언제나 네 단계로 푼다.}\quad
+\textcircled{\small 1} 문제가 묻는 것(주어진 것, 구할 것) \;→\;
+\textcircled{\small 2} 쓸 식과 그 이유 \;→\;
+\textcircled{\small 3} 계산 \;→\;
+\textcircled{\small 4} 답이 말이 되는지 확인.
+
+\tableofcontents
+\newpage
+
+\input{parts/F1}
+\newpage
+\input{parts/F2}
+\newpage
+\input{parts/P1}
+\newpage
+\input{parts/P2}
+\newpage
+\input{parts/P3}
+\newpage
+\input{parts/P4}
+\newpage
+\appendix
+\section{한 장 요약}
+% =====================================================================
+
+\begin{key}
+전류는 힘을, 움직임은 전압을 만든다.
+\end{key}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}>{\sffamily\small}l X X@{}}
+\toprule
+ & \textbf{레일 위 막대} & \textbf{회전 직류기}\\
+\midrule
+힘 / 토크 & $f = i_A\,l\,B$ & $T_\text{dev} = K\phi\,I_A$\\
+역기전력 & $e_A = B\,l\,u$ & $E_A = K\phi\,\omega_m$\\
+회로 식 (전동기) & $V_T = R_Ai_A + e_A$ & $V_T = E_A + R_AI_A$\\
+발생 전력 & $e_Ai_A = f\,u$ & $E_AI_A = T_\text{dev}\,\omega_m$\\
+무부하 & $u = V_T/Bl$, $i_A = 0$ & $E_A \approx V_T$, $I_A \approx 0$\\
+전동기 / 발전기 & $e_A < V_T$ / $e_A > V_T$ & $E_A < V_T$ / $E_A > V_T$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{전력과 효율}
+\[
+P_\text{in}=\sqrt3\,V_\text{line}I_\text{line}\cos\theta,\qquad
+P_\text{out}=T_\text{out}\,\omega_m,\qquad
+\omega_m=\tfrac{2\pi}{60}n_m,\qquad
+\SI{1}{hp}=\SI{746}{W},\qquad
+\eta=\frac{P_\text{out}}{P_\text{in}}
+\]
+\[
+P_\text{in}\ \xrightarrow{\ -\ R_AI_A^2\ (\text{구리})\ }\ P_\text{dev}\ \xrightarrow{\ -\ \text{회전 손실 (마찰, 바람, 쇠)}\ }\ P_\text{out},
+\qquad T_\text{out} < T_\text{dev}
+\]
+
+\subsection*{꼭 기억할 것}
+\begin{enumerate}
+  \item 전동기는 고정자 안에서 도는 회전자다. 계자는 자기장을, 전기자는 일하는 전류를 맡는다.
+  \item 자기장이 바뀌는 쇠는 얇은 판을 겹쳐 와전류를 줄인다.
+  \item 출발할 때 역기전력이 영이라 전류가 가장 크다. 빨라질수록 역기전력이 전류를 막는다.
+  \item \textbf{일정한 속도} ⇒ 힘의 균형. 짐이 무거울수록 전류가 크고 속도는 느리다.
+  \item 열은 전류의 제곱을 따른다. 짐이 두 배면 열은 네 배.
+  \item 무부하 속도보다 느리면 전동기, 빠르면 발전기.
+  \item 정류자가 반 바퀴마다 도체 전류를 뒤집어, 힘이 늘 한 방향이고 바깥에서는 직류다.
+  \item 같은 $K\phi$가 전압 식과 토크 식에 모두 들어간다. 그래서 발생 전력은 두 길로 재도 같다.
+  \item 역기전력은 속도에 정확히 비례하지만, 계자 전류에는 비례하지 않는다(포화).
+\end{enumerate}
+
+\end{document}

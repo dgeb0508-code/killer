@@ -67,3 +67,14 @@
 \renewcommand{\contentsname}{차례}
 \newcommand{\ans}[1]{\colorbox{colK!12}{$\displaystyle #1$}}
 \newcommand{\Kp}{K\phi}
+
+% 기초부터 쌓기용 상자 (v2)
+\newtcolorbox{law}[1][]{enhanced,breakable,colback=colE!4,colframe=colE!75!black,boxrule=0.6pt,arc=2pt,
+  fonttitle=\sffamily\bfseries,title={받아들이는 법칙: #1},left=6pt,right=6pt}
+\newtcolorbox{derive}[1][]{enhanced,breakable,colback=white,colframe=colV!60,boxrule=0.5pt,arc=2pt,
+  borderline west={3pt}{0pt}{colV},fonttitle=\sffamily\bfseries\small,coltitle=black,colbacktitle=colV!12,
+  title={유도: #1},left=6pt,right=6pt}
+\newtcolorbox{numcheck}[1][숫자로 확인]{enhanced,breakable,colback=colP!3,colframe=colP!50,boxrule=0.5pt,arc=2pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=black,colbacktitle=colP!12,title={#1},fontupper=\small,left=6pt,right=6pt}
+\newtcolorbox{recall}{enhanced,colback=gray!4,colframe=gray!40,boxrule=0.4pt,arc=2pt,
+  fonttitle=\sffamily\bfseries\small,coltitle=black,colbacktitle=gray!12,title={앞에서 가져오는 것},fontupper=\small,left=6pt,right=6pt}
