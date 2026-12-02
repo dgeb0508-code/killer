@@ -56,11 +56,7 @@
 \end{center}
 
 \begin{numcheck}
-\ref{F2:energy}절의 막대: $B=\SI{1}{T}$, $l=\SI{0.3}{m}$, $u=\SI{10}{m/s}$이면 $e=Blu=\SI{3}{V}$.
-\begin{itemize}[leftmargin=12pt]
-  \item 전류 \SI{10}{A}가 $+$ 끝으로 들어가면 막대가 받는 전기 전력은 $3\times10=\SI{30}{W}$, 막대가 내는 기계 일률은 $f\,u=(10\times0.3\times1)\times10=\SI{30}{W}$. 전동기이다.
-  \item 전류 \SI{10}{A}가 $+$ 끝에서 나오면 막대가 내는 전기 전력이 \SI{30}{W}이고, 미는 손이 \SI{30}{W}를 넣는다. 발전기이다.
-\end{itemize}
+\ref{F2:energy}절의 막대($B=\SI{1}{T}$, $l=\SI{0.3}{m}$, $u=\SI{10}{m/s}$)는 $e=Blu=\SI{3}{V}$. 전류 \SI{10}{A}가 $+$ 끝으로 들어가면 전기 \SI{30}{W}를 받아 기계 일률 $f\,u=(10\times0.3\times1)\times10=\SI{30}{W}$를 낸다(전동기). 같은 \SI{10}{A}가 $+$ 끝에서 나오면 손이 \SI{30}{W}를 넣고 막대가 전기 \SI{30}{W}를 낸다(발전기).
 \end{numcheck}
 
 \begin{key}
@@ -235,8 +231,7 @@ f_\text{회전자}=\frac{p}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 첫째 인수는 바퀴당 주기 수, 둘째는 초당 바퀴 수이고, 곱하면 초당 주기 수이다.
 
 \begin{numcheck}
-2극 전동기가 \SI{1150}{rpm}이면 $f=1\times1150/60\approx\SI{19.2}{Hz}$. 4극 전동기가 \SI{1800}{rpm}이면 $f=2\times1800/60=\SI{60}{Hz}$.
-2극 전동기가 \SI{1150}{rpm}에서 \SI{1800}{rpm}으로 빨라지면 $f$가 $1800/1150\approx1.57$배이므로 와전류 손실($\propto f^2$)은 약 $2.45$배, 히스테리시스 손실($\propto f$)은 약 $1.57$배가 된다.
+2극 \SI{1150}{rpm}: $f=1\times1150/60\approx\SI{19.2}{Hz}$. \ 4극 \SI{1800}{rpm}: $f=2\times1800/60=\SI{60}{Hz}$. 2극 전동기가 \SI{1800}{rpm}으로 빨라지면 $f$가 $1800/1150\approx1.57$배이므로 와전류 손실($\propto f^2$)은 약 $2.45$배, 히스테리시스 손실($\propto f$)은 약 $1.57$배이다.
 \end{numcheck}
 
 \paragraph{교류 전동기의 고정자.} 교류 전동기는 고정자 권선에 교류가 흐르므로 고정자 속 $B$가 전원 주파수로 오르내린다. 같은 까닭으로 고정자 철심도 얇은 판으로 만든다.
@@ -269,17 +264,17 @@ f_\text{회전자}=\frac{p}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 \begin{center}
 \small
 \renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}X@{}}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 이름 & 뜻\\
 \midrule
-\textbf{유도}(induction) & 회전자 전류를 전선으로 넣지 않고, 패러데이 법칙(\ref{F2:faraday}절)의 유도로 회전자 속에 만든다.\\
-\textbf{동기}(synchronous) & 회전자가 고정자의 교류가 만드는 자기장과 \emph{같은 빠르기로}(동기하여) 돈다. 그래서 속도가 일정하다.\\
-\textbf{분권}(shunt) & 계자 권선을 전기자와 \emph{병렬}로 같은 전원에 잇는다.\\
-\textbf{직권}(series) & 계자 권선을 전기자와 \emph{직렬}로 잇는다. 전기자 전류가 곧 계자 전류이다.\\
-\textbf{복권}(compound) & 병렬 계자와 직렬 계자를 \emph{둘 다} 가진다.\\
-\textbf{영구 자석}(permanent magnet) & 계자 권선 대신 영구 자석이 $B$를 세운다.\\
-\textbf{분리 여자}(separately excited) & 계자 권선을 전기자와 다른 전원으로 따로 공급한다.\\
+\textbf{유도} {\footnotesize(induction)} & 회전자 전류를 전선으로 넣지 않고, 패러데이 법칙(\ref{F2:faraday}절)의 유도로 회전자 속에 만든다.\\
+\textbf{동기} {\footnotesize(synchronous)} & 회전자가 고정자의 교류가 만드는 자기장과 \emph{같은 빠르기로}(동기하여) 돈다. 그래서 속도가 일정하다.\\
+\textbf{분권} {\footnotesize(shunt)} & 계자 권선을 전기자와 \emph{병렬}로 같은 전원에 잇는다.\\
+\textbf{직권} {\footnotesize(series)} & 계자 권선을 전기자와 \emph{직렬}로 잇는다. 전기자 전류가 곧 계자 전류이다.\\
+\textbf{복권} {\footnotesize(compound)} & 병렬 계자와 직렬 계자를 \emph{둘 다} 가진다.\\
+\textbf{영구 자석} {\footnotesize(permanent magnet)} & 계자 권선 대신 영구 자석이 $B$를 세운다.\\
+\textbf{분리 여자} {\footnotesize(separately excited)} & 계자 권선을 전기자와 다른 전원으로 따로 공급한다.\\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -295,8 +290,7 @@ f_\text{회전자}=\frac{p}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 \end{itemize}
 
 \begin{numcheck}
-마력을 와트로($\SI{1}{hp}=\SI{746}{W}$, \ref{F1:hp}절): \SI{5000}{hp} $=5000\times746=\SI{3.73}{MW}$, \quad $\tfrac{1}{20}$\,\si{hp} $=746/20=\SI{37.3}{W}$, \quad \SI{10}{hp} $=\SI{7460}{W}$.
-삼상 유도 전동기의 범위 위아래 끝은 $5000/1=5000$배, 영구 자석형은 $10/(1/20)=200$배 차이 난다.
+$\SI{1}{hp}=\SI{746}{W}$(\ref{F1:hp}절)로 바꾸면 \SI{5000}{hp} $=\SI{3.73}{MW}$, $\tfrac{1}{20}$\,\si{hp} $=\SI{37.3}{W}$, \SI{10}{hp} $=\SI{7460}{W}$이다.
 \end{numcheck}
 
 % ---------------------------------------------------------------------
@@ -409,10 +403,6 @@ P_\text{out}(\si{hp})=\frac{P_\text{out}(\si{W})}{746} \tag{15.5}\label{P1:eq155
 \end{equation}
 둘째 꼴은 분모의 $P_\text{in}$에 에너지 보존을 대입한 것이다. 손실이 $0$ 이상이므로 $\eta\le\SI{100}{\percent}$이다.
 
-\begin{numcheck}
-축이 \SI{20}{N.m}로 \SI{1800}{rpm}에 돈다. $\omega_m=2\pi\times1800/60\approx\SI{188.5}{rad/s}$, $P_\text{out}=20\times188.5\approx\SI{3770}{W}$, 마력으로 $3770/746\approx\SI{5.05}{hp}$. 손실이 \SI{300}{W}라면 $P_\text{in}=\SI{4070}{W}$, $\eta=3770/4070\approx\SI{92.6}{\percent}$.
-\end{numcheck}
-
 남은 것은 입력 $P_\text{in}$이다. 직류 전동기라면 $P_\text{in}=V\,I$(\ref{F1:power}절)로 끝나지만, 교류, 특히 삼상 전원에서는 한 계단 더 올라가야 한다.
 
 % ---------------------------------------------------------------------
@@ -443,7 +433,7 @@ P=\frac{V_mI_m}{2}=\frac{V_m}{\sqrt2}\cdot\frac{I_m}{\sqrt2}.
 직류에서는 $P=V\,I$였다. 교류도 같은 모양 $P=V\,I$로 쓰고 싶으면 $V=V_m/\sqrt2$, $I=I_m/\sqrt2$로 정하면 된다. 이것을 \textbf{실효값}(rms value)이라 한다. 실효값 \SI{1}{A}의 교류는 저항에서 \SI{1}{A}의 직류와 같은 평균 열을 낸다. 교류의 전압과 전류는 보통 실효값으로 적는다. 교재 예제의 \SI{440}{V}, \SI{6.8}{A}도 실효값이다.
 
 \begin{numcheck}
-실효값 \SI{220}{V}인 교류의 최댓값은 $220\times\sqrt2\approx\SI{311}{V}$. 이 전압을 \SI{100}{\ohm}에 걸면 $I=\SI{2.2}{A}$(실효값), $P=VI=\SI{484}{W}$. 최댓값으로 셈하면 $V_mI_m/2=311\times3.11/2\approx\SI{484}{W}$로 같다.
+실효값 \SI{220}{V}의 최댓값은 $220\sqrt2\approx\SI{311}{V}$. \SI{100}{\ohm}에 걸면 $P=VI=220\times2.2=\SI{484}{W}$, 최댓값으로 $V_mI_m/2=311\times3.11/2\approx\SI{484}{W}$. 같다.
 \end{numcheck}
 
 \paragraph{③ 전류가 어긋나면: 역률.}
@@ -468,16 +458,17 @@ $\cos\theta$를 \textbf{역률}(power factor)이라 한다. 뜻은 1단계에 �
 \begin{tikzpicture}
 \begin{axis}[width=12cm,height=4.5cm,xmin=0,xmax=720,ymin=-1.15,ymax=1.15,
   axis lines=middle,xtick={180,360,540,720},xticklabels={$\tfrac12$,$1$,$\tfrac32$,$2$},
-  ytick=\empty,xlabel={\small 주기},x label style={at={(axis description cs:1.0,0.5)},anchor=west,xshift=3pt},
+  ytick=\empty,xlabel={\small 주기},x label style={at={(axis description cs:1.0,0.5)},anchor=north west,xshift=2pt,yshift=-1pt},
   tick label style={font=\scriptsize},samples=181,domain=0:720,clip=false,
   legend columns=3,legend style={font=\scriptsize\sffamily,at={(axis description cs:0.5,1.04)},anchor=south,draw=none,/tikz/every even column/.append style={column sep=8pt}}]
   \addplot[colV,very thick] {cos(x)}; \addlegendentry{$v$}
   \addplot[colI!85!black,very thick,dashed] {0.8*cos(x-40)}; \addlegendentry{$i$ ($\theta=\ang{40}$ 늦음)}
   \addplot[colP,very thick] {cos(x)*0.8*cos(x-40)}; \addlegendentry{$p=v\,i$}
   \addplot[colP,thick,dotted,domain=0:720] {0.4*cos(40)};
-  \node[font=\scriptsize\sffamily,colP!80!black,anchor=west,align=left] at (axis cs:728,0.306) {평균\\$P$};
+  \node[font=\scriptsize\sffamily,colP!80!black,anchor=west] at (axis cs:728,0.33) {평균 $P$};
   \draw[colN,thick] (axis cs:90,-0.08)--(axis cs:90,0.08); \draw[colN,thick] (axis cs:130,-0.08)--(axis cs:130,0.08);
-  \node[font=\scriptsize\sffamily,colN,anchor=north] at (axis cs:110,-0.25) {$p<0$};
+  \node[font=\scriptsize\sffamily,colN] (Ponepneg) at (axis cs:40,-0.75) {$p<0$ 구간};
+  \draw[colN,thin] (Ponepneg.north east)--(axis cs:108,-0.06);
 \end{axis}
 \end{tikzpicture}
 \Ponecap{전류가 전압보다 $\theta=\ang{40}$ 늦을 때. 순간 전력 $p$는 대부분 양이지만 $v$와 $i$의 부호가 엇갈리는 짧은 구간(빨간 눈금 사이)에서 음이 되어 에너지를 전원으로 돌려준다. 그래서 평균이 $\tfrac12V_mI_m$보다 작은 $\tfrac12V_mI_m\cos\theta$가 된다.}\label{P1:fig:pf}
@@ -527,9 +518,9 @@ $\cos\ang{120}=-\tfrac12$를 넣었다. 따라서 $v_{ab}$의 최댓값은 $\sqr
     \draw[colV,very thick,->] (0,0)--(0:2.0) node[right]{$\vec A$ ($v_{an}$)};
     \draw[colV,very thick,->] (0,0)--(-120:2.0) node[below]{$\vec B$ ($v_{bn}$)};
     \draw[colV!50,thick,->] (0,0)--(120:2.0) node[above]{$v_{cn}$};
-    \draw[colE,very thick,->] (-120:2.0)--(0:2.0) node[midway,right,xshift=3pt]{$\vec A-\vec B$ ($v_{ab}$)};
+    \draw[colE,very thick,->] (-120:2.0)--(0:2.0) node[pos=0.62,below right,yshift=-2pt]{$\vec A-\vec B$ ($v_{ab}$)};
     \draw (0:0.5) arc (0:-120:0.5); \node at (-60:0.8) {\scriptsize\ang{120}};
-    \node[font=\scriptsize\sffamily,align=center] at (0.4,-2.6) {$|\vec A-\vec B|=\sqrt3\,V_m$};
+    \node[font=\scriptsize\sffamily,anchor=west] at (1.0,-1.75) {$|\vec A-\vec B|=\sqrt3\,V_m$};
   \end{scope}
 \end{tikzpicture}
 \Ponecap{왼쪽: Y 결선. 오른쪽: 상전압을 도는 화살표로 그린 것. 두 상전압 화살표의 차가 선간 전압이고, 그 길이는 코사인 법칙으로 $\sqrt3$배이다.}\label{P1:fig:wye}
@@ -565,7 +556,8 @@ $V_L$: 선간 전압(실효값), \ $I_L$: 선 전류(실효값), \ $\cos\theta$:
 \paragraph{열이 쌓이는 빠르기와 빠지는 빠르기.}
 손실 $P_\text{손실}$은 모두 열로 기계 안에 들어온다. 이 열의 일부는 기계를 데우고(쌓이고), 일부는 바깥 공기로 빠져나간다. 기계 전체의 온도를 \SI{1}{K} 올리는 데 드는 에너지를 \textbf{열용량} $C$ [\si{J/K}]라 하면, 기계가 바깥보다 $\Delta T$만큼 뜨거울 때 쌓인 열은 $C\,\Delta T$이다. 빠져나가는 쪽은 다음 경험 법칙으로 쓴다.
 \begin{law}[뉴턴의 냉각 법칙 (근사)]
-뜨거운 물체가 주변으로 내보내는 열의 빠르기는 주변과의 온도 차에 거의 비례한다. \ $P_\text{냉각}=\Delta T/R_\text{th}$.\\
+뜨거운 물체가 주변으로 내보내는 열의 빠르기는 주변과의 온도 차에 거의 비례한다.
+\[ P_\text{냉각}=\frac{\Delta T}{R_\text{th}} \]
 $R_\text{th}$ [\si{K/W}]는 \textbf{열저항}으로, 클수록 열이 잘 빠지지 않는다. 팬으로 바람을 불면 작아진다.
 \textsf{\bfseries 왜 그럴듯한가:} 뜨거운 국은 처음에 빨리 식고 미지근해지면 천천히 식는다. 온도 차가 없으면 열이 흐를 까닭이 없다.
 \textsf{\bfseries 단위:} $\si{K}/(\si{K/W})=\si{W}$.
@@ -584,8 +576,8 @@ C\,\frac{d\,\Delta T}{dt}=P_\text{손실}-\frac{\Delta T}{R_\text{th}}\qquad(\te
 \paragraph{과부하가 특히 위험한 까닭.} 구리 손실은 전류의 제곱에 비례한다(\ref{F1:power}절). 짐이 무거울수록 전기자 전류가 커지므로(\ref{P1:fieldarm}절), 출력을 두 배로 하면 구리 손실은 대략 네 배가 된다.
 
 \begin{numcheck}[숫자로 확인 (가정한 값)]
-예제 15.1의 전동기(손실 \SI{312}{W})가 정격에서 계속 돌면 \SI{80}{K} 올라 멈춘다고 하자: $R_\text{th}=80/312\approx\SI{0.26}{K/W}$. 열용량은 쇠 \SI{50}{kg}에 비열 \SI{460}{J/(kg.K)}로 잡아 $C\approx\SI{23000}{J/K}$. 손실 가운데 구리 손실을 \SI{181}{W}, 나머지를 \SI{131}{W}로 둔다(다음 절의 모형).
-출력을 두 배로 하면 구리 손실이 $4\times181=\SI{724}{W}$, 전체 손실은 약 \SI{854}{W}이다. 계속 그렇게 돌면 $\Delta T_\text{정상}=0.26\times854\approx\SI{219}{K}$로 절연물이 견디지 못한다. 그러나 처음에는 늘어난 $854-312=\SI{542}{W}$가 거의 다 쌓이므로 온도는 매초 $542/23000\approx\SI{0.024}{K}$, 1분에 약 \SI{1.4}{K}씩만 오른다. 몇 분은 버틴다.
+예제 15.1의 전동기(손실 \SI{312}{W})가 정격에서 계속 돌면 \SI{80}{K} 올라 멈춘다고 하자: $R_\text{th}=80/312\approx\SI{0.256}{K/W}$. 열용량은 쇠 \SI{50}{kg}에 비열 \SI{460}{J/(kg.K)}로 잡아 $C\approx\SI{23000}{J/K}$. 손실 가운데 구리 손실을 \SI{181}{W}, 나머지를 \SI{131}{W}로 둔다(다음 절의 모형).
+출력을 두 배로 하면 구리 손실이 $4\times181=\SI{724}{W}$, 전체 손실은 $724+131=\SI{855}{W}$이다. 계속 그렇게 돌면 $\Delta T_\text{정상}=0.256\times855\approx\SI{219}{K}$로 절연물이 견디지 못한다. 그러나 처음에는 늘어난 $855-312=\SI{543}{W}$가 거의 다 쌓이므로 온도는 매초 $543/23000\approx\SI{0.024}{K}$, 1분에 약 \SI{1.4}{K}씩만 오른다. 몇 분은 버틴다.
 \end{numcheck}
 
 % ---------------------------------------------------------------------
@@ -624,12 +616,8 @@ b\,x^{*2}=a\qquad(\text{부하 손실} = \text{고정 손실}),\qquad x^*=\sqrt{
 \end{key}
 
 \begin{numcheck}
-예제 15.1 전동기의 손실 \SI{312}{W}($P_\text{정격}=\SI{3730}{W}$의 약 \SI{8.4}{\percent})를 고정 손실 $a=0.035$(\SI{131}{W})와 정격에서의 구리 손실 $b=0.0485$(\SI{181}{W})로 나누었다고 가정한다.
-\begin{itemize}[leftmargin=12pt]
-  \item $x=1$: $\eta=1/(1+0.035+0.0485)\approx\SI{92.3}{\percent}$ (예제의 값과 같다).
-  \item 꼭대기: $x^*=\sqrt{0.035/0.0485}\approx0.85$, $\eta^*=1/(1+2\sqrt{0.035\times0.0485})\approx\SI{92.4}{\percent}$. 직접 넣어도 $0.85/(0.85+0.035+0.0485\times0.85^2)\approx\SI{92.4}{\percent}$.
-  \item $x=0.25$: $\eta\approx\SI{86.8}{\percent}$, \ $x=0.1$: $\eta\approx\SI{73.8}{\percent}$, \ $x=2$: $\eta\approx\SI{89.7}{\percent}$.
-\end{itemize}
+예제 15.1 전동기의 손실 \SI{312}{W}(정격 \SI{3730}{W}의 약 \SI{8.4}{\percent})를 고정 손실 $a=0.035$(\SI{131}{W})와 정격에서의 구리 손실 $b=0.0485$(\SI{181}{W})로 나누었다고 가정한다.
+$x=1$이면 $\eta=1/(1+0.035+0.0485)\approx\SI{92.3}{\percent}$로 예제의 값과 같다. 꼭대기는 $x^*=\sqrt{0.035/0.0485}\approx0.85$, $\eta^*=1/(1+2\sqrt{0.035\times0.0485})\approx\SI{92.4}{\percent}$이고, 직접 넣은 $0.85/(0.85+0.035+0.0485\times0.85^2)\approx\SI{92.4}{\percent}$와 같다. 작은 출력에서는 $x=0.25$에서 \SI{86.8}{\percent}, $x=0.1$에서 \SI{73.8}{\percent}로 떨어지고, 과부하 $x=2$에서도 \SI{89.7}{\percent}로 내려간다.
 \end{numcheck}
 
 \begin{center}
@@ -641,8 +629,8 @@ b\,x^{*2}=a\qquad(\text{부하 손실} = \text{고정 손실}),\qquad x^*=\sqrt{
   \addplot[gray!70!black,very thick] {0.035}; \addlegendentry{고정 $a$}
   \addplot[colI!85!black,very thick,dashed] {0.0485*x*x}; \addlegendentry{구리 $b x^2$}
   \addplot[colN,very thick] {0.035+0.0485*x*x}; \addlegendentry{합}
-  \draw[colK,thick,dotted] (axis cs:0.8495,0)--(axis cs:0.8495,0.07);
-  \node[font=\scriptsize\sffamily,colK,anchor=south] at (axis cs:0.8495,0.07) {$x^*$};
+  \draw[colK,thick,dotted] (axis cs:0.8495,0)--(axis cs:0.8495,0.11);
+  \node[font=\small,anchor=south,fill=white,inner sep=1pt] at (axis cs:0.8495,0.115) {$x^{*}$};
 \end{axis}
 \begin{axis}[at={(loss.east)},anchor=west,xshift=1.4cm,width=6.6cm,height=4.5cm,xmin=0,xmax=2,ymin=0,ymax=100,
   xlabel={\small $x=P_\text{out}/P_\text{정격}$},ylabel={\small $\eta$ (\%)},
@@ -652,7 +640,8 @@ b\,x^{*2}=a\qquad(\text{부하 손실} = \text{고정 손실}),\qquad x^*=\sqrt{
   \draw[colK,thick,dotted] (axis cs:0.8495,0)--(axis cs:0.8495,92.39);
   \fill[colK] (axis cs:0.8495,92.39) circle (1.6pt);
   \node[font=\scriptsize\sffamily,anchor=north west] at (axis cs:0.87,80) {꼭대기 $x^*\approx0.85$};
-  \node[font=\scriptsize\sffamily,anchor=north west] at (axis cs:0.25,40) {작은 출력: $\eta\approx x/a$};
+  \node[font=\scriptsize\sffamily,anchor=west] (Ponesmall) at (axis cs:0.95,35) {작은 출력: $\eta\approx x/a$};
+  \draw[->,thin] (Ponesmall.west)--(axis cs:0.08,62);
 \end{axis}
 \end{tikzpicture}
 \Ponecap{모형 $a=0.035$, $b=0.0485$로 그린 손실(왼쪽)과 효율(오른쪽). 고정 손실과 구리 손실이 만나는 $x^*$에서 효율이 가장 높다. 주황 띠는 교재가 말하는 정격 근처 효율 \SIrange{85}{95}{\percent}.}\label{P1:fig:eff}
@@ -706,9 +695,7 @@ P_\text{손실} &= 4042-3730 = \SI{312}{W}, \qquad \eta = \frac{3730}{4042}\time
 \end{itemize}
 
 % ---------------------------------------------------------------------
-\subsection{정리와 다음 질문}\label{P1:summary}
-
-이 부에서 세운 것을 한 줄씩 모은다. 같은 기계가 에너지의 방향에 따라 전동기도 발전기도 된다($fu=ei$). 계자는 $B$를 세우고 열만 쓰며, 에너지는 전기자에서 바뀐다. 직류기는 도체가 극을 바꿀 때 전류를 뒤집어야 하므로 전기자가 회전자에 있다. 회전자 쇠는 $B$가 뒤집히므로 얇은 판으로 만든다. 들어간 전력은 손실(구리, 쇠, 마찰, 바람)을 빼고 축으로 나온다: (15.2), (15.5), (15.6). 삼상 입력 (15.1)은 한 상의 $VI\cos\theta$를 세 번 더하고 $V_L=\sqrt3V_\text{ph}$를 넣은 것이다. 정격은 계속 돌 때의 온도가 정하고, 효율은 고정 손실과 구리 손실이 같은 곳에서 가장 높다.
+\subsection{생각해 볼 질문과 다음 부}\label{P1:summary}
 
 \begin{think}
 \begin{enumerate}[leftmargin=*]
