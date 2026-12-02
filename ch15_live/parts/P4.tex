@@ -11,15 +11,10 @@
   \draw[very thick] (#1-0.32,#3)--(#1+0.32,#3);
   \draw[very thick] (#1-0.16,#2)--(#1+0.16,#2);}
 \newcommand{\Pfourhat}[1]{\hat{#1}}
+\newcommand{\Pfourlead}[1]{{\sffamily\bfseries #1}\ }
+\newcommand{\Pfourq}[1]{\par\smallskip{\sffamily\bfseries\color{colP!70!black}문제.}\ #1\par}
 
-이 부에는 새 법칙이 없다. 앞에서 세운 식만으로 영상 15-4, 15-5의 문제를 푼다. 목표는 답을 맞히는 것보다 \textbf{왜 그 식을 고르는지}, 그리고 \textbf{답이 말이 되는지}를 스스로 따질 수 있게 되는 것이다. 그래서 모든 물음을 같은 네 단계로 푼다.
-
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{문제가 묻는 것}: 주어진 것과 구할 것을 상자에 적는다.
-  \item \textbf{쓸 식}: 어느 원리에서 나온 식인지, 왜 이 물음에 맞는지 말한다.
-  \item \textbf{계산}: 한 줄에 한 걸음. 줄마다 무엇을 했는지 적는다.
-  \item \textbf{확인}: 다른 길로 같은 답이 나오는지 보고(전력 수지, 힘 $\times$ 속도 $=$ 전압 $\times$ 전류 등), 답의 물리적 뜻을 적는다.
-\end{enumerate}
+이 부에는 새 법칙이 없다. 앞에서 세운 식만으로 영상 15-4, 15-5의 문제를 푼다. 목표는 답보다 \textbf{왜 그 식을 고르는지}와 \textbf{답이 말이 되는지}를 스스로 따지는 힘이다. 모든 물음을 같은 순서로 푼다: 문제가 묻는 것(주어진 것, 구할 것) $\to$ 쓸 식과 그 이유 $\to$ 한 줄씩 계산 $\to$ 확인(다른 길로 같은 답이 나오는지, 답의 물리적 뜻).
 
 \begin{key}
 전류는 힘을, 움직임은 전압을 만든다.
@@ -29,26 +24,23 @@
 \subsection{레일 위 막대 문제 \normalsize\mdseries(영상 15-4)}\label{P4:rail}
 
 \paragraph{장치와 방향 약속.}
-2부(레일 위 막대)의 장치를 그대로 쓴다(그림~\ref{P4:fig:rail}). 레일 두 줄 위에 막대가 걸쳐 있고, 자기장 $B$는 지면 안쪽($\otimes$)이다. 왼쪽 끝에 배터리 $V_T$(위가 $+$)와 저항 $R_A$가 있다. 부호를 대충 넘기지 않도록 \textbf{방향 약속}을 먼저 정한다.
+2부(레일 위 막대)의 장치를 그대로 쓴다(그림~\ref{P4:fig:rail}). 자기장 $B$는 지면 안쪽($\otimes$), 배터리 $V_T$는 위가 $+$이다. 부호를 대충 넘기지 않도록 약속을 먼저 정한다.
 \begin{itemize}[leftmargin=*]
-  \item \textbf{전류} $i_A$: 배터리 $+$ 단자에서 나와 $R_A$와 위 레일을 지나 \textbf{막대 속을 아래로} 흐르는 쪽을 $+$로 한다(고리를 시계 방향으로 도는 쪽). 계산에서 $i_A<0$이 나오면 실제 전류는 반대(막대 속에서 위로)이다.
-  \item \textbf{힘과 속도}: 오른쪽을 $+$로 한다.
+  \item \textbf{전류} $i_A$: 배터리 $+$ 단자에서 나와 $R_A$와 위 레일을 지나 \textbf{막대 속을 아래로} 흐르는 쪽을 $+$로 한다. 계산에서 $i_A<0$이 나오면 실제 전류는 반대(막대 속에서 위로)이다.
+  \item \textbf{힘과 속도}: 오른쪽이 $+$이다.
   \item \textbf{$l$}: 막대 전체 길이가 아니라 \textbf{두 레일 사이 간격}이다. 전류가 흐르면서 자기장 속에 있는 부분이 거기뿐이기 때문이다(\ref{F2:wireforce}절).
 \end{itemize}
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
-  % 자기장
   \foreach \x in {2.5,3.1,3.7,6.6,7.2} \foreach \y in {0.4,1.0,1.6} \node[colE!70] at (\x,\y) {$\times$};
   \node[colE,anchor=south] at (6.9,2.05) {$B$ (지면 안쪽)};
-  % 회로
   \draw[thick] (0,2) to[R,l=$R_A$] (2,2) -- (7.6,2);
   \draw[thick] (0,0) -- (7.6,0);
   \draw[thick] (0,0) -- (0,0.85); \draw[thick] (0,1.15) -- (0,2);
   \Pfourbat{0}{0.85}{1.15}
   \node at (-0.5,1.4) {$+$}; \node at (-0.5,0.6) {$-$};
   \node[colV,anchor=east] at (-0.7,1) {$V_T$};
-  % 막대
   \fill[colK!70!black] (4.6,-0.2) rectangle (4.9,2.2);
   \node[anchor=south] at (4.75,2.2) {막대};
   \node[colE] at (4.35,1.75) {$+$}; \node[colE] at (4.35,0.25) {$-$};
@@ -57,11 +49,9 @@
   \node[colI!80!black,anchor=west] at (5.2,1.45) {$i_A$};
   \draw[colF,very thick,-{Stealth}] (4.95,0.55)--(5.95,0.55) node[right]{$f$};
   \draw[-{Stealth},thick] (4.75,-0.45)--(5.75,-0.45) node[right]{$u$};
-  % 간격 l
   \draw[{Stealth}-{Stealth}] (7.95,0)--(7.95,2);
   \node[fill=white,inner sep=1pt] at (7.95,1.0) {$l$};
   \node[anchor=north,font=\sffamily\scriptsize] at (7.95,-0.1) {레일 간격};
-  % 등가 회로
   \begin{scope}[xshift=9.6cm]
     \draw[thick] (0,0) -- (0,0.85); \draw[thick] (0,1.15) -- (0,2.2);
     \Pfourbat{0}{0.85}{1.15}
@@ -77,121 +67,95 @@
     \node[font=\sffamily\scriptsize] at (1.3,-0.45) {등가 회로};
   \end{scope}
 \end{tikzpicture}
-\Pfourcap{레일 위 막대와 그 등가 회로. 화살표는 모두 $+$로 정한 방향이다. 막대 속 전류는 아래, 힘과 속도는 오른쪽, 역기전력 $e_A$는 위 끝이 $+$이다. 막대 자리는 등가 회로에서 전압원 $e_A$가 된다.}\label{P4:fig:rail}
+\Pfourcap{레일 위 막대와 그 등가 회로. 화살표는 모두 $+$로 정한 방향이다. 막대 속 전류는 아래, 힘과 속도는 오른쪽, 역기전력 $e_A$는 위 끝이 $+$이다.}\label{P4:fig:rail}
 \end{center}
 
-\paragraph{쓸 식 세 개.}
-새로 유도할 것은 없다. 2부에서 세운 세 식을 가져온다. 각 식이 무엇에서 나왔는지 다시 적어 둔다. 어느 물음에서든 ``이 식을 왜 쓰나''의 답이 여기에 있다.
+\paragraph{쓸 식.}
+새로 유도할 것은 없다. 2부에서 세운 식을 가져오고, 각 식이 어디서 나왔는지 다시 적는다. 어느 물음에서든 ``이 식을 왜 쓰나''의 답이 여기에 있다.
 
 \begin{recall}
 \begin{itemize}[leftmargin=12pt]
-  \item \textbf{힘} $f = i_A\,l\,B$ (15.11): 자기장 속 전류가 받는 힘. 로렌츠 힘을 막대 속 운반자에 대해 더해서 얻었다(\ref{F2:wireforce}절). 전류가 아래로($i_A>0$) 흐르면 $\vec f = i_A\vec l\times\vec B$가 \textbf{오른쪽}이다. $i_A<0$이면 왼쪽이다.
-  \item \textbf{역기전력} $e_A = B\,l\,u$ (15.12): 움직이는 막대 속 전하를 자기력이 막대 끝까지 미는 일(\ref{F2:motional}절). 오른쪽으로 움직이면 $\vec u\times\vec B$가 위를 향하므로 \textbf{위 끝이 $+$}이다. 배터리와 극성이 마주 보아 전류를 거스르므로 ``역''기전력이다.
-  \item \textbf{회로 식} $V_T = R_A\,i_A + e_A$ (15.13): 고리를 한 바퀴 돌며 오름과 내림을 맞춘 KVL(\ref{F1:kvl}절). 풀어 쓰면 $i_A = (V_T - e_A)/R_A$.
-  \item \textbf{힘의 균형}: 속도가 일정하면 알짜힘이 $0$이다(뉴턴 제2법칙, \ref{F1:newton}절).
-  \item \textbf{전력}: 전기 $v\,i$(\ref{F1:power}절), 기계 $F\,u$(\ref{F1:work}절), 그리고 막대에서 $e_A i_A = f u$(\ref{F2:energy}절).
+  \item \textbf{힘} $f = i_A\,l\,B$ (15.11): 로렌츠 힘을 막대 속 운반자에 대해 더한 것(\ref{F2:wireforce}절). $i_A>0$(아래)이면 $\vec f=i_A\vec l\times\vec B$가 \textbf{오른쪽}, $i_A<0$이면 왼쪽.
+  \item \textbf{역기전력} $e_A = B\,l\,u$ (15.12): 자기력이 막대 속 전하를 끝까지 미는 일(\ref{F2:motional}절). 오른쪽으로 움직이면 \textbf{위 끝이 $+$}. 배터리와 극성이 마주 보아 전류를 거스른다.
+  \item \textbf{회로 식} $V_T = R_A\,i_A + e_A$ (15.13): 고리를 따라 쓴 KVL(\ref{F1:kvl}절). 곧 $i_A = (V_T - e_A)/R_A$.
+  \item \textbf{힘의 균형}: 속도가 일정하면 알짜힘이 $0$(\ref{F1:newton}절). \textbf{전력}: $v\,i$(\ref{F1:power}절), $F\,u$(\ref{F1:work}절), 막대에서 $e_A i_A = f u$(\ref{F2:energy}절).
 \end{itemize}
 \end{recall}
 
 \begin{problem}{공통 조건 (물음 1\,--\,5)}
-$B=\SI{0.8}{T}$, \ $l=\SI{0.5}{m}$, \ $V_T=\SI{12}{V}$, \ $R_A=\SI{0.1}{\ohm}$, 마찰 없음.
+$B=\SI{0.8}{T}$, \ $l=\SI{0.5}{m}$, \ $V_T=\SI{12}{V}$, \ $R_A=\SI{0.1}{\ohm}$, 마찰 없음. \quad $B$와 $l$은 늘 곱으로만 나오므로 먼저 구한다: $Bl = 0.8\times0.5 = \SI{0.4}{T.m}$.
 \end{problem}
-
-$B$와 $l$은 위의 세 식에서 늘 곱 $Bl$로만 나온다. 그러니 먼저 구해 둔다.
-\[
-Bl = 0.8\times 0.5 = \SI{0.4}{T.m}.
-\]
-\textsf{\bfseries 단위.} $\si{T.m}$는 두 가지로 읽힌다. $e_A=(Bl)u$에서는 $\si{T.m}\cdot\si{m/s}=\si{V}$이므로 $\si{T.m}=\si{V.s/m}$이고, $f=i_A(Bl)$에서는 $\si{A}\cdot\si{T.m}=\si{N}$이므로 $\si{T.m}=\si{N/A}$이다. 그래서 $Bl=0.4$는 ``\SI{1}{m/s}마다 \SI{0.4}{V}'', 그리고 ``\SI{1}{A}마다 \SI{0.4}{N}''이다. 막대 하나가 전압과 힘에 같은 숫자를 쓴다는 것이 이 장의 핵심 문장의 숫자판이다.
+\Pfourlead{$Bl$의 단위.} $e_A=(Bl)u$에서 $\si{T.m}\cdot\si{m/s}=\si{V}$이므로 $\si{T.m}=\si{V.s/m}$, $f=i_A(Bl)$에서 $\si{A}\cdot\si{T.m}=\si{N}$이므로 $\si{T.m}=\si{N/A}$이다. 그래서 $Bl=0.4$는 ``\SI{1}{m/s}마다 \SI{0.4}{V}''이자 ``\SI{1}{A}마다 \SI{0.4}{N}''이다. 같은 숫자가 전압과 힘을 함께 정한다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 1. 출발하는 순간}
-
-\begin{problem}{문제}
-멈춰 있는 막대에 스위치를 닫는 순간, 전류와 힘은 얼마인가?
-\end{problem}
-\given{$V_T=\SI{12}{V}$, $R_A=\SI{0.1}{\ohm}$, $Bl=0.4$, 출발 순간 $u=0$}{$i_A$, $f$}
+\Pfourq{멈춰 있는 막대에 스위치를 닫는 순간, 전류와 힘은?}
+\given{$V_T$, $R_A$, $Bl$, 출발 순간 $u=0$}{$i_A$, $f$}
 
 \stp{쓸 식}
-전류를 정하는 것은 회로 식 $i_A=(V_T-e_A)/R_A$이다. 그런데 $e_A$가 속도에 달려 있으므로, 먼저 역기전력 식 $e_A=Blu$로 지금의 $e_A$를 구한다. 힘은 전류가 정해진 뒤 $f=i_A\,lB$로 구한다.
+전류는 회로 식 $i_A=(V_T-e_A)/R_A$가 정한다. $e_A$는 속도에 달렸으므로 역기전력 식으로 먼저 구하고, 전류가 정해지면 힘 식으로 힘을 구한다.
 
 \stpd{계산}
 \begin{align*}
 e_A &= Bl\,u = 0.4\times 0 = \SI{0}{V} && \text{막대가 서 있으니 역기전력이 없다}\\
 i_A &= \frac{V_T - e_A}{R_A} = \frac{12 - 0}{0.1} = \ans{\SI{120}{A}} && \text{회로 식에 } e_A=0 \text{ 대입}\\
-f &= i_A\,(Bl) = 120\times 0.4 = \ans{\SI{48}{N}} && \text{힘 식, } i_A>0 \text{이므로 오른쪽}
+f &= i_A\,(Bl) = 120\times 0.4 = \ans{\SI{48}{N}} && \text{힘 식. } i_A>0 \text{이므로 오른쪽}
 \end{align*}
 
 \stp{확인}
-\emph{전력 수지로.} 이 순간 배터리가 내는 전력은 $V_T i_A = 12\times 120 = \SI{1440}{W}$이다. 저항의 열은 $R_A i_A^2 = 0.1\times 120^2 = \SI{1440}{W}$로 같다. 기계 전력은 $f\,u = 48\times 0 = \SI{0}{W}$이다. 출발 순간에는 배터리 전력이 \emph{모두} 열이 된다. 회로 식 양변에 $i_A$를 곱한 $V_T i_A = R_A i_A^2 + e_A i_A$에서 $e_A=0$이니 당연하다.
-
-\emph{해석.} 출발할 때는 역기전력이 전류를 막아 주지 않으므로 전류가 가장 크다. 뒤의 물음 3에서 \SI{8}{N} 짐을 끌 때 전류가 \SI{20}{A}이니, 출발 전류는 그 여섯 배이다. 전류를 막는 것은 $R_A$뿐인데 $R_A$가 작기 때문이다.
+\Pfourlead{전력 수지.} 배터리가 내는 전력 $V_T i_A = 12\times120 = \SI{1440}{W}$, 저항의 열 $R_A i_A^2 = 0.1\times120^2 = \SI{1440}{W}$, 기계 전력 $fu = 48\times0 = 0$. 회로 식에 $i_A$를 곱한 $V_T i_A = R_A i_A^2 + e_A i_A$에서 $e_A=0$이니, 출발 순간에는 배터리 전력이 \textbf{모두} 열이 된다.
+\Pfourlead{해석.} 역기전력이 아직 전류를 막아 주지 않으므로 전류가 가장 크다. 물음 3에서 \SI{8}{N} 짐을 끌 때의 전류(\SI{20}{A})의 여섯 배이다. 전류를 막는 것이 작은 $R_A$뿐이기 때문이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 2. 짐이 없을 때 다가가는 속도}
-
-\begin{problem}{문제}
-짐이 없을 때 막대는 어느 속도까지 빨라지는가?
-\end{problem}
-\given{$V_T=\SI{12}{V}$, $Bl=0.4$, 짐과 마찰 없음}{무부하 속도 $u_\text{무부하}$}
+\Pfourq{짐이 없을 때 막대는 어느 속도까지 빨라지는가?}
+\given{$V_T$, $Bl$, 짐과 마찰 없음}{무부하 속도 $u_\text{무부하}$}
 
 \stp{쓸 식}
-막대를 빨라지게 하는 힘은 자기력 $f$ 하나뿐이다. 그러니 $f>0$인 동안은 계속 빨라진다(뉴턴 제2법칙). 빨라질수록 $e_A=Blu$가 커지고, 회로 식에 따라 $i_A=(V_T-e_A)/R_A$가 줄고, $f=i_A lB$도 준다. 속도가 더 이상 오르지 않는 곳은 $f=0$, 곧 $i_A=0$인 곳이다. 이것을 회로 식에 넣는다.
+막대를 미는 힘은 자기력 $f$ 하나이므로 $f>0$인 동안 계속 빨라진다(뉴턴 제2법칙). 빨라질수록 $e_A=Blu$가 커지고, 회로 식에 따라 $i_A$가 줄고, $f=i_AlB$도 준다. 속도가 더 오르지 않는 곳은 $f=0$, 곧 $i_A=0$이다. 이것을 회로 식에 넣는다.
 
 \stpd{계산}
 \begin{align*}
 0 &= \frac{V_T - Bl\,u}{R_A} && i_A=0 \text{ 을 회로 식에 넣음}\\
-Bl\,u &= V_T && \text{양변에 } R_A \text{를 곱하고 정리}\\
+Bl\,u &= V_T && \text{양변에 } R_A \text{를 곱하고 옮김}\\
 u_\text{무부하} &= \frac{V_T}{Bl} = \frac{12}{0.4} = \ans{\SI{30}{m/s}} && \text{양변을 } Bl \text{로 나눔}
 \end{align*}
-$R_A$가 답에서 지워졌다. 무부하 속도는 ``역기전력이 배터리 전압과 같아지는 속도''이므로 저항과 무관하다.
+$R_A$가 지워졌다. 무부하 속도는 ``역기전력이 배터리 전압과 같아지는 속도''라서 저항과 무관하다.
 
 \stp{확인}
-\emph{거꾸로 넣어 보기.} $u=\SI{30}{m/s}$이면 $e_A = 0.4\times 30 = \SI{12}{V} = V_T$이고, $i_A=(12-12)/0.1=0$, $f=0$이다. 알짜힘이 $0$이니 그 속도를 그대로 지킨다.
-
-\emph{다가갈 뿐 도달하지는 않는다.} 바로 아래 속도를 넣어 보자. $u=\SI{29}{m/s}$이면 $i_A=(12-11.6)/0.1=\SI{4}{A}$, $f=\SI{1.6}{N}$이고, $u=\SI{29.9}{m/s}$이면 $i_A=\SI{0.4}{A}$, $f=\SI{0.16}{N}$이다. \SI{30}{m/s}에 가까울수록 미는 힘이 거의 $0$이 되어 속도가 점점 더 느리게 오른다. 그래서 막대는 \SI{30}{m/s}에 \textbf{한없이 다가가지만}, 유한한 시간에 정확히 닿지는 않는다. ``무부하 속도''는 그 \emph{최종 속도}를 뜻한다(2부의 지수 해, 다음 덧붙인 물음).
-
-\emph{넘어서지도 않는다.} 혹시 $u>\SI{30}{m/s}$가 되면 $e_A>V_T$이므로 $i_A<0$이고, 힘이 왼쪽이 되어 막대를 늦춘다. 그러니 \SI{30}{m/s}는 막대가 저절로 모여드는 속도이다.
+\Pfourlead{거꾸로 넣기.} $u=\SI{30}{m/s}$이면 $e_A=0.4\times30=\SI{12}{V}=V_T$, $i_A=0$, $f=0$이다. 알짜힘이 $0$이니 그 속도를 지킨다.
+\Pfourlead{다가갈 뿐 닿지 않는다.} $u=\SI{29}{m/s}$이면 $i_A=(12-11.6)/0.1=\SI{4}{A}$, $f=\SI{1.6}{N}$이고, $u=\SI{29.9}{m/s}$이면 $i_A=\SI{0.4}{A}$, $f=\SI{0.16}{N}$이다. 가까워질수록 미는 힘이 $0$에 가까워 속도가 점점 느리게 오른다. 그래서 막대는 \SI{30}{m/s}에 \textbf{한없이 다가가지만} 유한한 시간에 정확히 닿지는 않는다. 무부하 속도는 그 \textbf{최종 속도}이다(2부의 지수 해, 바로 다음 물음). 거꾸로 $u>\SI{30}{m/s}$가 되면 $e_A>V_T$라 $i_A<0$, 힘이 왼쪽이 되어 늦춰진다. \SI{30}{m/s}는 막대가 저절로 모여드는 속도이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{덧붙인 물음. 얼마나 빨리 다가가나 \normalsize\mdseries(대본에 없는 추가 문항)}
-
-\begin{problem}{문제 (추가)}
-막대의 질량이 $m=\SI{2}{kg}$이라고 하자(이 값은 대본에 없고, 이 물음을 위해 가정한 것이다). 짐 없이 출발한 막대가 무부하 속도의 \SI{63}{\percent}에 이르는 데 걸리는 시간은?
-\end{problem}
-\given{$m=\SI{2}{kg}$, $R_A=\SI{0.1}{\ohm}$, $Bl=0.4$, $u_\text{무부하}=\SI{30}{m/s}$}{시간 상수 $\tau$, 그때의 속도}
+\Pfourq{막대의 질량을 $m=\SI{2}{kg}$으로 가정하자(대본에 없는 값). 짐 없이 출발한 막대가 무부하 속도의 \SI{63}{\percent}에 이르는 시간은?}
+\given{$m=\SI{2}{kg}$(가정), $R_A$, $Bl$, $u_\text{무부하}=\SI{30}{m/s}$}{시간 상수 $\tau$와 그때의 속도}
 
 \stp{쓸 식}
-속도가 시간에 따라 어떻게 오르는지는 뉴턴 제2법칙에 힘 식과 회로 식을 넣은 미분 방정식이 정한다. 2부(레일 위 막대)에서 이것을 풀었다.
-
+속도가 오르는 모양은 뉴턴 제2법칙에 힘 식과 회로 식을 넣은 미분 방정식이 정한다. 2부에서 이것을 풀었다.
 \begin{recall}
-$m\,\dfrac{du}{dt} = f = Bl\,i_A = Bl\,\dfrac{V_T - Bl\,u}{R_A}$ \ (뉴턴 제2법칙 + 힘 식 + 회로 식). $u(0)=0$으로 풀면
-\[
-u(t) = u_\text{무부하}\bigl(1 - e^{-t/\tau}\bigr),\qquad i_A(t) = i_\text{출발}\,e^{-t/\tau},\qquad \tau = \frac{m\,R_A}{(Bl)^2}.
-\]
+$m\,\dfrac{du}{dt} = Bl\,i_A = Bl\,\dfrac{V_T - Bl\,u}{R_A}$, \ $u(0)=0$ \ $\Longrightarrow$ \
+$u(t) = u_\text{무부하}\bigl(1 - e^{-t/\tau}\bigr)$, \ $i_A(t) = i_\text{출발}\,e^{-t/\tau}$, \ $\tau = \dfrac{m\,R_A}{(Bl)^2}$.
 \end{recall}
-$t=\tau$를 넣으면 $u(\tau) = u_\text{무부하}(1-e^{-1})$이고, $1-e^{-1}=1-0.368=0.632$이다. 그러니 ``\SI{63}{\percent}에 이르는 시간''이 곧 $\tau$이다.
+$t=\tau$를 넣으면 $u(\tau)=u_\text{무부하}(1-e^{-1})=0.632\,u_\text{무부하}$이다. 그러니 \SI{63}{\percent}에 이르는 시간이 곧 $\tau$이다.
 
 \stpd{계산}
 \begin{align*}
 \tau &= \frac{m\,R_A}{(Bl)^2} = \frac{2\times 0.1}{0.4^2} = \frac{0.2}{0.16} = \ans{\SI{1.25}{s}} && \text{식에 대입}\\
-u(\tau) &= 30\times(1-e^{-1}) = 30\times 0.632 = \SI{18.96}{m/s} \approx \SI{19.0}{m/s} && t=\tau \text{ 대입}
+u(\tau) &= 30\times(1-e^{-1}) = 30\times 0.632 = \SI{18.96}{m/s} && t=\tau \text{ 대입}
 \end{align*}
-\textsf{\bfseries 단위 확인:} $\dfrac{\si{kg}\cdot\si{\ohm}}{(\si{N/A})^2} = \dfrac{\si{kg}\cdot(\si{V/A})\cdot\si{A^2}}{\si{N^2}} = \dfrac{\si{kg}\cdot\si{W}}{\si{N^2}} = \dfrac{\si{kg}\cdot\si{N.m/s}}{\si{N}\cdot\si{kg.m/s^2}} = \si{s}$. 초가 맞다. ($Bl$의 단위 \si{N/A}는 위 공통 조건에서 보였다.)
+\Pfourlead{단위.} $\dfrac{\si{kg}\cdot\si{\ohm}}{(\si{N/A})^2} = \dfrac{\si{kg}\cdot(\si{V/A})\cdot\si{A^2}}{\si{N^2}} = \dfrac{\si{kg}\cdot\si{N.m/s}}{\si{N}\cdot\si{kg.m/s^2}} = \si{s}$. ($\si{V.A}=\si{W}=\si{N.m/s}$, $\si{N}=\si{kg.m/s^2}$를 썼다.)
 
 \stp{확인}
-\emph{출발 가속도로 다른 길.} 출발 순간 힘은 \SI{48}{N}(물음 1)이므로 가속도는 $a_0 = 48/2 = \SI{24}{m/s^2}$이다. 이 가속도가 줄지 않고 계속된다면 \SI{30}{m/s}에 이르는 시간은 $30/24 = \SI{1.25}{s}$로 $\tau$와 같다. 이것은 우연이 아니다. 기호로 쓰면
-\[
-\frac{u_\text{무부하}}{a_0} = \frac{V_T/(Bl)}{(V_T/R_A)(Bl)/m} = \frac{m\,R_A}{(Bl)^2} = \tau
-\]
-이다. 그림~\ref{P4:fig:tau}의 점선(출발점의 접선)이 \SI{30}{m/s} 선과 $t=\tau$에서 만나는 것이 이 뜻이다.
-
-\emph{해석.} $\tau$는 질량에 비례하고 $(Bl)^2$에 반비례한다. 무거우면 느리게 빨라지고, $Bl$이 크면 같은 전류로 큰 힘을 내므로 빨리 빨라진다. 실제로는 $3\tau=\SI{3.75}{s}$면 $30\times(1-e^{-3})=\SI{28.5}{m/s}$로 \SI{95}{\percent}에 이르므로, 몇 $\tau$ 뒤에는 ``거의 다 왔다''고 본다.
+\Pfourlead{출발 가속도로 다른 길.} 출발 힘은 \SI{48}{N}(물음 1)이므로 $a_0 = 48/2 = \SI{24}{m/s^2}$. 이 가속도가 그대로 이어진다면 \SI{30}{m/s}까지 $30/24 = \SI{1.25}{s}$가 걸린다. $\tau$와 같다. 우연이 아니다:
+$\dfrac{u_\text{무부하}}{a_0} = \dfrac{V_T/(Bl)}{(V_T/R_A)(Bl)/m} = \dfrac{mR_A}{(Bl)^2} = \tau$. 그림~\ref{P4:fig:tau}의 출발점 접선이 $t=\tau$에서 \SI{30}{m/s} 선에 닿는 것이 이 뜻이다.
+\Pfourlead{해석.} $\tau$는 질량에 비례하고 $(Bl)^2$에 반비례한다. 무거우면 늦게, $Bl$이 크면(같은 전류로 큰 힘) 빨리 빨라진다. $3\tau=\SI{3.75}{s}$면 $30(1-e^{-3})=\SI{28.5}{m/s}$, 곧 \SI{95}{\percent}이다.
 
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=9cm,height=5cm,xmin=0,xmax=6.2,ymin=0,ymax=36,axis lines=left,
+\begin{axis}[width=8.6cm,height=4.4cm,xmin=0,xmax=6.2,ymin=0,ymax=36,axis lines=left,
   xlabel={\small $t$ (\si{s})},ylabel={\small $u$ (\si{m/s})},xtick={0,1.25,2.5,3.75,5},
-  xticklabels={0,$\tau{=}1.25$,2.5,$3\tau{=}3.75$,5},ytick={0,10,18.96,30},yticklabels={0,10,19.0,30},
+  xticklabels={0,$\tau$,2.5,$3\tau$,5},ytick={0,10,18.96,30},yticklabels={0,10,19.0,30},
   ticklabel style={font=\scriptsize},clip=false]
   \addplot[colP,very thick,domain=0:6.2,samples=100]{30*(1-exp(-x/1.25))};
   \addplot[gray,dashed,thick,domain=0:1.5]{24*x};
@@ -199,37 +163,24 @@ u(\tau) &= 30\times(1-e^{-1}) = 30\times 0.632 = \SI{18.96}{m/s} \approx \SI{19.
   \draw[densely dotted] (axis cs:1.25,0)--(axis cs:1.25,30);
   \draw[densely dotted] (axis cs:0,18.96)--(axis cs:1.25,18.96);
   \fill (axis cs:1.25,18.96) circle (1.6pt);
-  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:1.6,33.5) {출발점 접선(기울기 $a_0=\SI{24}{m/s^2}$)};
-  \draw[gray,thin] (axis cs:1.42,33.2)--(axis cs:1.3,31.5);
-  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:4.0,24) {$u(t)=30(1-e^{-t/\tau})$};
+  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:1.6,34) {출발점 접선(기울기 \SI{24}{m/s^2})};
+  \draw[gray,thin] (axis cs:1.62,33.4)--(axis cs:1.32,31.6);
+  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:3.6,23) {$u(t)=30(1-e^{-t/\tau})$};
 \end{axis}
 \end{tikzpicture}
-\Pfourcap{짐 없이 출발한 막대의 속도($m=\SI{2}{kg}$ 가정). 속도는 \SI{30}{m/s}에 다가갈 뿐 닿지 않는다. 출발점의 접선은 $t=\tau$에서 \SI{30}{m/s}에 닿는다.}\label{P4:fig:tau}
+\Pfourcap{짐 없이 출발한 막대의 속도($m=\SI{2}{kg}$ 가정, $\tau=\SI{1.25}{s}$). 속도는 \SI{30}{m/s}에 다가갈 뿐 닿지 않는다.}\label{P4:fig:tau}
 \end{center}
-
-\begin{numcheck}[숫자로 확인: 출발에서 무부하까지의 에너지]
-2부에서 보인 대로, 짐 없이 출발해 무부하 속도에 다가가는 동안 배터리가 낸 에너지의 절반은 운동 에너지, 절반은 열이 된다. 이 숫자로 확인한다. 뉴턴 제2법칙 $m\,du = Bl\,i_A\,dt$를 출발부터 끝까지 더하면 $m\,u_\text{무부하} = Bl\,Q$이므로, 지나간 전하는 $Q = 2\times30/0.4 = \SI{150}{C}$이다. 배터리가 낸 에너지는 $V_T Q = 12\times150 = \SI{1800}{J}$. 운동 에너지는 $\tfrac12\times2\times30^2 = \SI{900}{J}$. 나머지 $1800-900=\SI{900}{J}$가 저항의 열이다.
-\end{numcheck}
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 3. \texorpdfstring{\SI{8}{N}}{8 N} 짐을 걸면}
-
-\begin{problem}{문제}
-막대에 \SI{8}{N}짜리 짐을 걸어(짐은 막대를 왼쪽으로 당긴다) 막대가 일정한 속도로 움직인다. 이때 전류, 역기전력, 속도는?
-\end{problem}
-\given{짐 $F_\text{짐}=\SI{8}{N}$(왼쪽), \textbf{일정한 속도}, $V_T$, $R_A$, $Bl$}{$i_A$, $e_A$, $u$}
+\Pfourq{막대에 \SI{8}{N}짜리 짐을 걸어(짐은 막대를 왼쪽으로 당긴다) 막대가 일정한 속도로 움직인다. 전류, 역기전력, 속도는?}
+\given{$F_\text{짐}=\SI{8}{N}$(왼쪽), \textbf{일정한 속도}, $V_T$, $R_A$, $Bl$}{$i_A$, $e_A$, $u$}
 
 \stp{쓸 식}
-열쇠는 ``일정한 속도''라는 말이다. 속도가 일정하면 가속도가 $0$이므로 막대에 걸린 힘의 합이 $0$이다(\ref{F1:newton}절). 그래서 \textbf{힘의 균형}에서 출발한다. 막대에 걸린 수평 힘은 둘이다(그림~\ref{P4:fig:fbd}의 왼쪽).
-\begin{itemize}[leftmargin=*]
-  \item 자기력 $f = i_A\,lB$: $i_A>0$(막대 속 아래)이면 오른쪽.
-  \item 짐이 당기는 힘 $F_\text{짐}$: 왼쪽.
-\end{itemize}
-힘의 균형으로 전류를 얻고, 회로 식으로 $e_A$를, 역기전력 식으로 $u$를 얻는다. 식 세 개를 차례로 한 번씩 쓴다.
+열쇠는 ``일정한 속도''이다. 가속도가 $0$이므로 막대에 걸린 힘의 합이 $0$이다(\ref{F1:newton}절). 그러니 \textbf{자유 물체도와 힘의 균형}에서 출발한다(그림~\ref{P4:fig:fbd}의 (가)). 수평 힘은 둘이다: 자기력 $f=i_AlB$($i_A>0$이면 오른쪽)와 짐의 힘 $F_\text{짐}$(왼쪽). 힘의 균형으로 $i_A$를, 회로 식으로 $e_A$를, 역기전력 식으로 $u$를 차례로 얻는다.
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
-  % (가) 전동기
   \fill[colK!70!black] (-0.15,0) rectangle (0.15,1.8);
   \draw[colI,very thick,-{Stealth}] (0.35,1.55)--(0.35,0.95);
   \node[colI!80!black,anchor=west] at (0.4,1.3) {$i_A$ (아래)};
@@ -240,7 +191,6 @@ u(\tau) &= 30\times(1-e^{-1}) = 30\times 0.632 = \SI{18.96}{m/s} \approx \SI{19.
   \draw[-{Stealth},thick] (-0.5,2.2)--(0.5,2.2) node[right]{$u$ (일정)};
   \node[colE] at (-0.6,1.4) {$\otimes B$};
   \node[font=\sffamily\small] at (0,-0.45) {(가) 물음 3: 짐을 끄는 전동기};
-  % (나) 발전기
   \begin{scope}[xshift=7.6cm]
   \fill[colK!70!black] (-0.15,0) rectangle (0.15,1.8);
   \draw[colI,very thick,-{Stealth}] (0.35,0.95)--(0.35,1.55);
@@ -254,61 +204,48 @@ u(\tau) &= 30\times(1-e^{-1}) = 30\times 0.632 = \SI{18.96}{m/s} \approx \SI{19.
   \node[font=\sffamily\small] at (0,-0.45) {(나) 물음 5: 끌려가는 발전기};
   \end{scope}
 \end{tikzpicture}
-\Pfourcap{막대의 자유 물체도(수평 힘만). (가) 전류가 아래로 흐르면 자기력이 오른쪽이고 짐이 왼쪽으로 당긴다. (나) 전류가 뒤집혀 위로 흐르면 자기력이 왼쪽이 되고, 바깥에서 오른쪽으로 끌어야 한다. 어느 경우든 속도가 일정하니 두 힘의 크기가 같다.}\label{P4:fig:fbd}
+\Pfourcap{막대의 자유 물체도(수평 힘만). (가) 전류가 아래로 흐르면 자기력이 오른쪽, 짐이 왼쪽. (나) 전류가 위로 흐르면 자기력이 왼쪽이 되어 바깥에서 오른쪽으로 끌어야 한다. 속도가 일정하니 두 경우 모두 두 힘의 크기가 같다.}\label{P4:fig:fbd}
 \end{center}
 
 \stpd{계산}
 \begin{align*}
-\textstyle\sum F_x &= f - F_\text{짐} = 0 && \text{오른쪽 } + \text{, 일정한 속도}\\
-f &= F_\text{짐} = \SI{8}{N} && \text{정리}\\
-i_A &= \frac{f}{Bl} = \frac{8}{0.4} = \ans{\SI{20}{A}} && \text{힘 식 } f=i_A(Bl) \text{을 } i_A \text{에 대해 풂}\\
+\textstyle\sum F_x &= f - F_\text{짐} = 0 \;\Rightarrow\; f = \SI{8}{N} && \text{오른쪽 }+\text{, 일정한 속도}\\
+i_A &= \frac{f}{Bl} = \frac{8}{0.4} = \ans{\SI{20}{A}} && \text{힘 식을 } i_A \text{에 대해 풂}\\
 e_A &= V_T - R_A i_A = 12 - 0.1\times 20 = 12 - 2 = \ans{\SI{10}{V}} && \text{회로 식을 } e_A \text{에 대해 풂}\\
 u &= \frac{e_A}{Bl} = \frac{10}{0.4} = \ans{\SI{25}{m/s}} && \text{역기전력 식을 } u \text{에 대해 풂}
 \end{align*}
-$i_A=+\SI{20}{A}$로 양수이니, 처음 가정대로 전류는 막대 속에서 아래로 흐르고 $f$는 오른쪽이다. 자유 물체도의 방향이 맞았다.
+$i_A=+\SI{20}{A}$가 양수이니 자유 물체도에서 가정한 방향(전류 아래, $f$ 오른쪽)이 맞았다.
 
 \stp{확인}
-\emph{거꾸로 넣어 보기.} $u=\SI{25}{m/s}$에서 시작해 보자. $e_A = 0.4\times25 = \SI{10}{V}$, $i_A = (12-10)/0.1 = \SI{20}{A}$, $f = 20\times0.4 = \SI{8}{N}$. 짐과 같다. 세 식이 한 바퀴 맞물린다.
-
-\emph{해석.} 짐이 없을 때의 \SI{30}{m/s}보다 느리다. 짐과 맞설 힘을 내려면 전류가 흘러야 하고, 전류가 흐르려면 $e_A$가 $V_T$보다 작아야(즉 느려야) 하기 때문이다. 짐을 걸면 막대가 조금 느려지고, 그만큼 $e_A$가 줄어 전류가 \emph{저절로} 짐이 요구하는 만큼 흐른다. 1부에서 ``짐이 무거우면 전기자 전류가 커진다''고 한 것이 이 계산이다.
+\Pfourlead{거꾸로 넣기.} $u=\SI{25}{m/s}$에서 출발하면 $e_A=\SI{10}{V}$, $i_A=(12-10)/0.1=\SI{20}{A}$, $f=20\times0.4=\SI{8}{N}$으로 짐과 같다. 세 식이 한 바퀴 맞물린다.
+\Pfourlead{해석.} 무부하의 \SI{30}{m/s}보다 느리다. 짐과 맞설 힘을 내려면 전류가 흘러야 하고, 전류가 흐르려면 $e_A<V_T$, 곧 느려야 한다. 짐을 걸면 막대가 조금 느려지고, 그만큼 $e_A$가 줄어 전류가 \textbf{저절로} 짐이 요구하는 만큼 흐른다. 1부의 ``짐이 무거우면 전기자 전류가 커진다''가 이 계산이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 3 이어서. 전력은 어디로}
-
-\begin{problem}{문제}
-물음 3의 상태에서 배터리가 내는 전력, 저항의 열, 짐에 가는 기계 전력, 효율은?
-\end{problem}
-\given{$V_T=\SI{12}{V}$, $i_A=\SI{20}{A}$, $e_A=\SI{10}{V}$, $f=\SI{8}{N}$, $u=\SI{25}{m/s}$}{$P_\text{배터리}$, 열, $P_\text{기계}$, $\eta$}
+\Pfourq{물음 3의 상태에서 배터리 전력, 저항의 열, 기계 전력, 효율은?}
+\given{$V_T=\SI{12}{V}$, $i_A=\SI{20}{A}$, $e_A=\SI{10}{V}$, $f=\SI{8}{N}$, $u=\SI{25}{m/s}$}{$P_\text{배터리}$, $P_\text{열}$, $P_\text{기계}$, $\eta$}
 
 \stp{쓸 식}
-회로 식 $V_T = R_A i_A + e_A$의 양변에 $i_A$를 곱하면 전력 수지가 된다(\ref{F1:power}절의 ``KVL에서 전력 수지로'').
+회로 식의 양변에 $i_A$를 곱하면 전력 수지가 된다(\ref{F1:power}절, ``KVL에서 전력 수지로'').
 \[
-\underbrace{V_T\,i_A}_{\text{배터리가 냄}} = \underbrace{R_A\,i_A^2}_{\text{저항이 받음(열)}} + \underbrace{e_A\,i_A}_{\text{막대가 받음}}
+\underbrace{V_T\,i_A}_{\text{배터리가 냄}} = \underbrace{R_A\,i_A^2}_{\text{저항이 받음(열)}} + \underbrace{e_A\,i_A}_{\text{막대가 받음}=fu}
 \]
-$i_A>0$이면 전류가 배터리 $+$ 단자에서 \emph{나오므로} $V_T i_A$는 배터리가 \emph{내는} 전력이다(수동 부호 규약, 그림~\ref{F1:fig:psc}). 그리고 막대가 받는 $e_A i_A$는 $e_A i_A = (Blu)\,i_A = (i_A lB)\,u = f\,u$로 기계 전력과 같다(\ref{F2:energy}절). 효율은 $\eta = P_\text{out}/P_\text{in}$(\ref{F1:eff}절)이다.
+$i_A>0$이면 전류가 배터리 $+$ 단자에서 \textbf{나오므로} $V_Ti_A$는 배터리가 \textbf{내는} 전력이다(수동 부호 규약, 그림~\ref{F1:fig:psc}). 막대가 받는 $e_Ai_A=(Blu)i_A=(i_AlB)u=fu$는 기계 전력이다(\ref{F2:energy}절). 효율은 $\eta=P_\text{out}/P_\text{in}$(\ref{F1:eff}절).
 
 \stpd{계산}
 \begin{align*}
-P_\text{배터리} &= V_T\,i_A = 12\times 20 = \ans{\SI{240}{W}} && \text{배터리가 내는 전력}\\
-P_\text{열} &= R_A\,i_A^2 = 0.1\times 20^2 = \ans{\SI{40}{W}} && \text{저항이 받는 전력}\\
-P_\text{기계} &= e_A\,i_A = 10\times 20 = \ans{\SI{200}{W}} && \text{막대가 받는 전력}\\
-\eta &= \frac{P_\text{기계}}{P_\text{배터리}} = \frac{200}{240} = \ans{\SI{83.3}{\percent}} && \text{효율의 정의}
+P_\text{배터리} &= V_T\,i_A = 12\times 20 = \ans{\SI{240}{W}} &
+P_\text{열} &= R_A\,i_A^2 = 0.1\times 20^2 = \ans{\SI{40}{W}}\\
+P_\text{기계} &= e_A\,i_A = 10\times 20 = \ans{\SI{200}{W}} &
+\eta &= \frac{P_\text{기계}}{P_\text{배터리}} = \frac{200}{240} = \ans{\SI{83.3}{\percent}}
 \end{align*}
 
 \stp{확인}
-\emph{기계 쪽에서 다른 길.} 힘 $\times$ 속도 $= f\,u = 8\times 25 = \SI{200}{W}$. 전기 쪽 $e_A i_A$와 같다.
-
-\emph{수지.} $240 = 40 + 200$. 들어온 것과 나간 것이 맞는다(에너지 보존).
-
-\emph{효율의 다른 길.} $e_A i_A$와 $V_T i_A$에 같은 $i_A$가 곱해져 있으므로 나누면 지워진다.
-\[
-\eta = \frac{e_A\,i_A}{V_T\,i_A} = \frac{e_A}{V_T} = \frac{10}{12} = \SI{83.3}{\percent}.
-\]
-레일 위 막대의 효율은 \textbf{전압의 비}이다. 전압 \SI{12}{V} 가운데 \SI{10}{V}는 막대(쓸모)에, \SI{2}{V}는 저항(열)에 쓰였다.
+\Pfourlead{기계 쪽 다른 길.} $f\,u = 8\times25 = \SI{200}{W}$로 $e_Ai_A$와 같다. 수지 $240 = 40 + 200$도 맞는다(에너지 보존).
+\Pfourlead{효율의 다른 길.} $e_Ai_A$와 $V_Ti_A$에 같은 $i_A$가 곱해져 있어 나누면 지워진다: $\eta = e_A/V_T = 10/12 = \SI{83.3}{\percent}$. 레일 막대의 효율은 \textbf{전압의 비}이다. \SI{12}{V} 가운데 \SI{10}{V}는 막대(쓸모)에, \SI{2}{V}는 저항(열)에 쓰였다(그림~\ref{P4:fig:flow8}).
 
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small]
-  % 띠 두께: 240 W = 1.2 cm
   \fill[colP!60] (0,0) rectangle (2.6,1.2);
   \fill[colP!60] (2.6,0.2) rectangle (4.6,1.2);
   \fill[colP!60] (4.6,0.2)--(4.6,0.0)--(5.4,0.7)--(4.6,1.4)--(4.6,1.2)--cycle;
@@ -317,57 +254,49 @@ P_\text{기계} &= e_A\,i_A = 10\times 20 = \ans{\SI{200}{W}} && \text{막대가
   \node[white] at (1.1,0.6) {\SI{240}{W}};
   \node[white] at (3.6,0.7) {\SI{200}{W}};
   \node[anchor=south] at (1.1,1.25) {배터리 $V_Ti_A$};
-  \node[anchor=south] at (3.6,1.25) {막대 $e_Ai_A=fu$};
+  \node[anchor=south] at (3.7,1.25) {막대 $e_Ai_A=fu$};
   \node[anchor=north] at (2.4,-0.85) {열 $R_Ai_A^2=\SI{40}{W}$};
   \node[anchor=west] at (5.5,0.7) {짐을 끄는 일 \SI{200}{W}};
 \end{tikzpicture}
-\Pfourcap{\SI{8}{N} 짐을 끌 때의 전력 흐름. 띠의 두께는 전력에 비례한다. 배터리의 \SI{240}{W} 가운데 \SI{40}{W}가 저항에서 열로 빠지고 \SI{200}{W}가 짐으로 간다.}\label{P4:fig:flow8}
+\Pfourcap{\SI{8}{N} 짐을 끌 때의 전력 흐름. 띠의 두께가 전력에 비례한다.}\label{P4:fig:flow8}
 \end{center}
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 4. 짐이 두 배(\texorpdfstring{\SI{16}{N}}{16 N})면}
-
-\begin{problem}{문제}
-짐을 두 배인 \SI{16}{N}으로 늘리면 전류, 역기전력, 속도, 배터리 전력, 열, 기계 전력, 효율은 어떻게 되는가? 물음 3과 견주어라.
-\end{problem}
-\given{$F_\text{짐}=\SI{16}{N}$, 일정한 속도, $V_T$, $R_A$, $Bl$}{$i_A$, $e_A$, $u$, $P_\text{배터리}$, 열, $P_\text{기계}$, $\eta$}
+\Pfourq{짐을 \SI{16}{N}으로 늘리면 전류, 역기전력, 속도, 배터리 전력, 열, 기계 전력, 효율은? 물음 3과 견주어라.}
+\given{$F_\text{짐}=\SI{16}{N}$, 일정한 속도, $V_T$, $R_A$, $Bl$}{$i_A$, $e_A$, $u$, 전력들, $\eta$}
 
 \stp{쓸 식}
-물음 3과 같은 순서이다(힘의 균형 → 회로 식 → 역기전력 식 → 전력 수지). 다만 ``왜 열은 네 배인가''를 숫자의 우연이 아니라 식으로 보이기 위해, 먼저 짐 $F$를 기호로 둔 채 풀어 둔다.
+물음 3과 같은 순서이다(힘의 균형 $\to$ 회로 식 $\to$ 역기전력 식 $\to$ 전력 수지). 다만 ``왜 열은 네 배인가''가 숫자의 우연이 아님을 보이려고, 짐 $F$를 기호로 둔 채 먼저 푼다.
 
 \begin{derive}[짐 $F$에 대한 일반 관계]
-\stp{1. 전류} 힘의 균형 $i_A\,Bl = F$를 $i_A$에 대해 푼다.
-\[ i_A = \frac{F}{Bl}. \]
-\stp{2. 속도} 회로 식 $e_A = V_T - R_A i_A$에 1단계를 넣고, $u = e_A/(Bl)$로 바꾼다.
-\[ u = \frac{V_T - R_A F/(Bl)}{Bl} = \frac{V_T}{Bl} - \frac{R_A}{(Bl)^2}\,F = u_\text{무부하} - \frac{R_A}{(Bl)^2}\,F. \]
-\stp{3. 열} $R_A i_A^2$에 1단계를 넣는다.
-\[ P_\text{열} = R_A\Bigl(\frac{F}{Bl}\Bigr)^2 = \frac{R_A}{(Bl)^2}\,F^2 \quad\propto F^2. \]
-\stp{4. 배터리 전력} $V_T i_A$에 1단계를 넣는다: $P_\text{배터리} = \dfrac{V_T}{Bl}\,F \propto F$.
-\stp{5. 효율} $\eta = e_A/V_T = (V_T - R_A i_A)/V_T$에 1단계를 넣는다.
-\[ \eta = 1 - \frac{R_A\,F}{Bl\,V_T}. \]
+\vspace{-8pt}
+\begin{align*}
+i_A &= \frac{F}{Bl} && \text{힘의 균형 } i_ABl=F\\
+u &= \frac{V_T - R_Ai_A}{Bl} = u_\text{무부하} - \frac{R_A}{(Bl)^2}F && \text{회로 식을 } Bl\text{로 나누고 윗줄 대입}\\
+P_\text{열} &= R_Ai_A^2 = \frac{R_A}{(Bl)^2}F^2 \ \propto F^2 && \text{첫 줄 대입}\\
+P_\text{배터리} &= V_Ti_A = \frac{V_T}{Bl}F \ \propto F && \text{첫 줄 대입}\\
+\eta &= \frac{e_A}{V_T} = \frac{V_T - R_Ai_A}{V_T} = 1 - \frac{R_A\,F}{Bl\,V_T} && \text{물음 3의 전압비에 대입}
+\end{align*}
 \end{derive}
-열은 짐의 \textbf{제곱}을, 배터리 전력은 짐의 \textbf{일차}를 따른다. 그래서 짐이 클수록 배터리 전력 중 열의 몫이 커지고 효율이 떨어진다. 속도는 짐에 대해 \textbf{직선으로} 줄어든다.
+열은 짐의 \textbf{제곱}을, 배터리 전력은 짐의 \textbf{일차}를 따른다. 짐이 클수록 열의 몫이 커져 효율이 떨어진다. 속도는 짐에 대해 \textbf{직선으로} 준다. 이 문제의 계수는 $R_A/(Bl)^2 = 0.1/0.16 = 0.625$ (짐 \SI{1}{N}마다 \SI{0.625}{m/s}씩 느려짐), $R_A/(Bl\,V_T) = 0.1/4.8 = 1/48$이다.
 
 \stpd{계산}
-이 문제의 값으로 계수를 먼저 구한다. $\dfrac{R_A}{(Bl)^2} = \dfrac{0.1}{0.16} = 0.625$ (짐 \SI{1}{N}마다 \SI{0.625}{m/s}씩 느려짐), $\dfrac{R_A}{Bl\,V_T} = \dfrac{0.1}{0.4\times12} = \dfrac{1}{48}$.
 \begin{align*}
-i_A &= \frac{16}{0.4} = \ans{\SI{40}{A}} && \text{1단계}\\
+i_A &= \frac{16}{0.4} = \ans{\SI{40}{A}} && \text{힘의 균형}\\
 e_A &= 12 - 0.1\times 40 = 12 - 4 = \ans{\SI{8}{V}} && \text{회로 식}\\
-u &= \frac{8}{0.4} = \ans{\SI{20}{m/s}} \quad(\text{또는 } 30 - 0.625\times16 = 20) && \text{역기전력 식, 2단계}\\
-P_\text{배터리} &= 12\times 40 = \ans{\SI{480}{W}} && V_T i_A\\
-P_\text{열} &= 0.1\times 40^2 = \ans{\SI{160}{W}} && R_A i_A^2\\
-P_\text{기계} &= 480 - 160 = \ans{\SI{320}{W}} && \text{수지에서 뺌}\\
-\eta &= \frac{320}{480} = \ans{\SI{66.7}{\percent}} \quad(\text{또는 } 1 - \tfrac{16}{48} = 1 - 0.333) && \text{정의, 5단계}
+u &= \frac{8}{0.4} = \ans{\SI{20}{m/s}} \quad(=30 - 0.625\times16) && \text{역기전력 식 (일반식으로도)}\\
+P_\text{배터리} &= 12\times 40 = \ans{\SI{480}{W}},\quad P_\text{열} = 0.1\times 40^2 = \ans{\SI{160}{W}} && V_Ti_A,\ R_Ai_A^2\\
+P_\text{기계} &= 480 - 160 = \ans{\SI{320}{W}},\quad \eta = \frac{320}{480} = \ans{\SI{66.7}{\percent}} \quad(=1-\tfrac{16}{48}) && \text{수지, 효율}
 \end{align*}
 
 \stp{확인}
-\emph{기계 쪽 다른 길.} $f\,u = 16\times 20 = \SI{320}{W}$, 그리고 $e_A i_A = 8\times 40 = \SI{320}{W}$. 수지 $480 = 160 + 320$도 맞는다.
-
-\emph{두 경우 견주기.} 물음 3과 나란히 놓는다(표~\ref{P4:tab:compare}).
+\Pfourlead{기계 쪽 다른 길.} $fu = 16\times20 = \SI{320}{W} = e_Ai_A = 8\times40$. 수지 $480 = 160 + 320$.
+\Pfourlead{두 경우 견주기.} 표~\ref{P4:tab:compare}의 모든 칸이 위의 일반 관계를 따른다.
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 짐 $F$ & $i_A$ & $e_A$ & $u$ & $P_\text{배터리}$ & $P_\text{열}$ & $P_\text{기계}$ & $\eta$\\
@@ -376,62 +305,46 @@ P_\text{기계} &= 480 - 160 = \ans{\SI{320}{W}} && \text{수지에서 뺌}\\
 \SI{16}{N} & \SI{40}{A} & \SI{8}{V} & \SI{20}{m/s} & \SI{480}{W} & \SI{160}{W} & \SI{320}{W} & \SI{66.7}{\percent}\\
 \midrule
 변화 & $\times2$ & $-\SI{2}{V}$ & $-\SI{5}{m/s}$ & $\times2$ & $\mathbf{\times4}$ & $\times1.6$ & $1-\tfrac16 \to 1-\tfrac13$\\
-까닭 & $i_A\propto F$ & $R_A i_A$가 늚 & $u$는 $F$에 직선 & $\propto F$ & $\propto F^2$ & $F\times u$ & $\tfrac{R_AF}{BlV_T}$가 두 배\\
+까닭 & $i_A\propto F$ & $R_A i_A$ 늚 & $F$에 직선 & $\propto F$ & $\propto F^2$ & $F\times u$ & $\tfrac{R_AF}{BlV_T}$ 두 배\\
 \bottomrule
 \end{tabular}
 \refstepcounter{table}\label{P4:tab:compare}
 
-{\small\sffamily 표 \thetable. 짐 \SI{8}{N}과 \SI{16}{N}의 비교. 모든 칸이 위 유도의 일반 관계를 따른다.}
+{\small\sffamily 표 \thetable. 짐 \SI{8}{N}과 \SI{16}{N}의 비교.}
 \end{center}
-
-\emph{해석.} 전류는 짐을 따라 두 배가 된다. 힘을 내는 것이 전류이고 $f=i_A lB$가 전류에 정비례하기 때문이다. 그런데 열은 전류의 \textbf{제곱}을 따라 네 배가 된다. 배터리 전력은 두 배밖에 안 늘었는데 열이 네 배가 되니, 열의 몫이 $\tfrac16$에서 $\tfrac13$으로 두 배가 되어 효율이 떨어진다. 기계 전력은 1.6배로 늘었지만(짐은 두 배, 속도는 0.8배), 그 대가로 배터리 전력의 \SI{33.3}{\percent}를 열로 버린다. 무거운 짐을 오래 걸면 전동기가 뜨거워지는 까닭이 이것이다.
+\Pfourlead{해석.} 힘을 내는 것이 전류이고 $f\propto i_A$이므로 전류는 짐을 따라 두 배가 된다. 열은 전류의 제곱이라 네 배가 된다. 배터리 전력은 두 배인데 열이 네 배이니 열의 몫이 $\tfrac16$에서 $\tfrac13$로 커진다. 기계 전력은 1.6배(짐 2배 $\times$ 속도 0.8배)로 늘지만 그 대가로 배터리 전력의 $\tfrac13$을 열로 버린다. 무거운 짐을 오래 걸면 전동기가 뜨거워지는 까닭이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 5. 끌면 발전기}
-
-\begin{problem}{문제}
-짐을 떼고, 바깥에서 막대를 오른쪽으로 끌어 \SI{35}{m/s}의 일정한 속도로 달리게 한다. 역기전력, 전류, 배터리 전력, 끄는 힘, 넣은 기계 전력, 열은?
-\end{problem}
+\Pfourq{짐을 떼고 바깥에서 막대를 오른쪽으로 끌어 \SI{35}{m/s}의 일정한 속도로 달리게 한다. 역기전력, 전류, 배터리 전력, 끄는 힘, 넣은 기계 전력, 열은?}
 \given{$u=\SI{35}{m/s}$(일정), 짐 없음, $V_T$, $R_A$, $Bl$}{$e_A$, $i_A$, 배터리 전력, $F_\text{끌기}$, $P_\text{기계}$, 열}
 
 \stp{쓸 식}
-이번에는 속도가 주어졌다. 그러니 순서가 물음 3과 반대이다. 역기전력 식으로 $e_A$를, 회로 식으로 $i_A$를, 힘 식과 힘의 균형으로 끄는 힘을 구한다. \textbf{부호를 버리지 않는다.} $i_A$의 부호가 전류의 방향, 힘의 방향, 전력의 방향을 모두 알려 준다.
+이번에는 속도가 주어졌으니 순서가 물음 3과 반대이다: 역기전력 식 $\to$ 회로 식 $\to$ 힘 식과 힘의 균형. \textbf{부호를 버리지 않는다.} $i_A$의 부호가 전류, 힘, 전력의 방향을 모두 알려 준다.
 
-\stpd{계산: 전압과 전류}
+\stpd{계산: 전압, 전류, 힘}
 \begin{align*}
-e_A &= Bl\,u = 0.4\times 35 = \ans{\SI{14}{V}} && \text{역기전력 식. } V_T=\SI{12}{V}\text{보다 큼}\\
-i_A &= \frac{V_T - e_A}{R_A} = \frac{12 - 14}{0.1} = \ans{\SI{-20}{A}} && \text{회로 식}
+e_A &= Bl\,u = 0.4\times 35 = \ans{\SI{14}{V}} && \text{역기전력 식. } V_T\text{보다 큼}\\
+i_A &= \frac{V_T - e_A}{R_A} = \frac{12 - 14}{0.1} = \ans{\SI{-20}{A}} && \text{회로 식}\\
+f &= i_A\,(Bl) = (-20)\times 0.4 = \SI{-8}{N} && \text{힘 식에 부호째: 왼쪽 \SI{8}{N}}\\
+\textstyle\sum F_x &= F_\text{끌기} + f = 0 \;\Rightarrow\; F_\text{끌기} = -f = \ans{+\SI{8}{N}} && \text{일정한 속도. 오른쪽 \SI{8}{N}}
 \end{align*}
-$i_A<0$이므로 실제 전류는 약속한 방향의 \emph{반대}, 곧 막대 속에서 \textbf{위로} \SI{20}{A}가 흐르고, 배터리에는 $+$ 단자로 \emph{들어간다}.
+$i_A<0$이므로 실제 전류는 막대 속에서 \textbf{위로} \SI{20}{A}이고, 배터리에는 $+$ 단자로 \textbf{들어간다}. 힘의 방향을 외적으로도 본다. 전류가 위($+\Pfourhat y$), $B$가 안쪽($-\Pfourhat z$)이면 $\vec f = 20\,(0.5\,\Pfourhat y)\times(-0.8\,\Pfourhat z) = -8\,(\Pfourhat y\times\Pfourhat z) = -8\,\Pfourhat x$ \si{N}, 곧 \textbf{왼쪽}이다(\ref{F1:cross}절). 자기력이 움직임을 거스르므로 바깥에서 같은 크기로 끌어야 속도가 유지된다(그림~\ref{P4:fig:fbd}의 (나)).
 
-\stpd{계산: 힘}
-\begin{align*}
-f &= i_A\,(Bl) = (-20)\times 0.4 = \SI{-8}{N} && \text{힘 식에 부호째 넣음: 왼쪽 \SI{8}{N}}\\
-\textstyle\sum F_x &= F_\text{끌기} + f = 0 && \text{일정한 속도}\\
-F_\text{끌기} &= -f = \ans{+\SI{8}{N}} && \text{오른쪽으로 \SI{8}{N}}
-\end{align*}
-자기력의 방향은 외적으로도 확인한다. 전류가 위($+\Pfourhat y$), $B$가 지면 안쪽($-\Pfourhat z$)이면 $\vec f = |i_A|\,(l\,\Pfourhat y)\times(-B\,\Pfourhat z) = -|i_A|\,lB\,(\Pfourhat y\times\Pfourhat z) = -|i_A|\,lB\,\Pfourhat x$, 곧 \textbf{왼쪽}이다(\ref{F1:cross}절의 $\Pfourhat y\times\Pfourhat z=\Pfourhat x$). 자기력이 움직임을 거스르므로, 바깥에서 그만큼 끌어 주어야 속도가 유지된다(그림~\ref{P4:fig:fbd}의 오른쪽).
-
-\stpd{계산: 전력 (부호 있는 수지)}
+\stpd{계산: 전력 (부호째)}
 \begin{align*}
 V_T\,i_A &= 12\times(-20) = \SI{-240}{W} && \text{``배터리가 내는 전력''이 음수}\\
 R_A\,i_A^2 &= 0.1\times(-20)^2 = \ans{\SI{40}{W}} && \text{열은 늘 양수}\\
 e_A\,i_A &= 14\times(-20) = \SI{-280}{W} && \text{``막대가 받는 전력''이 음수}\\
 P_\text{기계} &= F_\text{끌기}\,u = 8\times 35 = \ans{\SI{280}{W}} && \text{끄는 힘이 넣는 일률}
 \end{align*}
-음수를 읽는 법은 수동 부호 규약(\ref{F1:power}절)이다. ``배터리가 내는 전력''이 $-\SI{240}{W}$라는 것은 배터리가 실제로는 \SI{240}{W}를 \textbf{받는다}(\ans{\text{충전 } \SI{240}{W}})는 뜻이다. 전류가 배터리 $+$ 단자로 들어가니, 규약대로 받는 전력을 쓰면 $12\times(+20)=+\SI{240}{W}$로 같은 말이다. 마찬가지로 ``막대가 받는 전력''이 $-\SI{280}{W}$이니 막대는 회로에 \SI{280}{W}를 \textbf{낸다}. 막대는 이제 발전기이다.
+음수는 수동 부호 규약(\ref{F1:power}절)으로 읽는다. 배터리가 ``내는'' 전력이 $-\SI{240}{W}$라는 것은 실제로 \SI{240}{W}를 \textbf{받는다}(\ans{\text{충전 } \SI{240}{W}})는 뜻이다. 전류가 $+$ 단자로 들어가니 규약대로 받는 전력을 쓰면 $12\times(+20)=+\SI{240}{W}$로 같은 말이다. 막대가 ``받는'' 전력이 $-\SI{280}{W}$이니 막대는 회로에 \SI{280}{W}를 \textbf{낸다}. 막대는 이제 발전기이다.
 
 \stp{확인}
-\emph{부호 있는 수지.} 회로 식에 $i_A$를 곱한 $V_T i_A = R_A i_A^2 + e_A i_A$에 넣으면 $-240 = 40 + (-280)$. 맞는다. 받는 쪽, 내는 쪽으로 다시 쓰면
-\[
-\underbrace{\SI{280}{W}}_{\text{막대가 냄(끄는 일)}} = \underbrace{\SI{240}{W}}_{\text{배터리 충전}} + \underbrace{\SI{40}{W}}_{\text{열}}.
-\]
-
-\emph{기계 쪽과 전기 쪽이 같은 크기.} 자기력이 막대에 하는 일률은 $f\,u = (-8)\times 35 = -\SI{280}{W}$이다. 음수이니 자기력은 막대의 운동 에너지를 \SI{280}{W}씩 빼앗고, 끄는 힘이 그만큼을 채운다. 이 값이 전기 쪽 $e_A i_A = -\SI{280}{W}$와 부호까지 같다. $f\,u = e_A\,i_A$(\ref{F2:energy}절)는 전동기에서도 발전기에서도 성립한다.
-
-\emph{발전기 효율.} 넣은 \SI{280}{W} 가운데 배터리에 쌓인 몫은 $240/280 = \SI{85.7}{\percent}$이다. 다른 길로는 전류가 같으니 전압의 비 $V_T/e_A = 12/14 = \SI{85.7}{\percent}$. 전동기의 $e_A/V_T$가 뒤집힌 꼴이다.
-
-\emph{해석: 무부하 속도가 갈림길.} 속도를 수직선에 놓아 보자(그림~\ref{P4:fig:speedline}). $u<\SI{30}{m/s}$이면 $e_A<V_T$, $i_A>0$, 막대는 전동기이다. $u>\SI{30}{m/s}$이면 $e_A>V_T$, $i_A<0$, 막대는 발전기이다. 같은 장치가 속도 하나로 역할을 바꾼다. 전류의 크기도 대칭이다. \SI{25}{m/s}는 무부하보다 \SI{5}{m/s} 느려 \SI{20}{A}, \SI{35}{m/s}는 \SI{5}{m/s} 빨라 $-\SI{20}{A}$. 회로 식이 $i_A = Bl\,(u_\text{무부하}-u)/R_A$로 속도 차에만 달려 있기 때문이다.
+\Pfourlead{부호 있는 수지.} $V_Ti_A = R_Ai_A^2 + e_Ai_A$에 넣으면 $-240 = 40 + (-280)$. 맞는다. 내는 쪽과 받는 쪽으로 쓰면 막대가 냄 \SI{280}{W} $=$ 충전 \SI{240}{W} $+$ 열 \SI{40}{W}.
+\Pfourlead{기계 쪽과 전기 쪽.} 자기력이 막대에 하는 일률은 $f\,u = (-8)\times35 = \SI{-280}{W}$이다. 자기력이 운동 에너지를 \SI{280}{W}씩 빼앗고 끄는 힘이 그만큼 채운다. 이 값이 $e_Ai_A=\SI{-280}{W}$와 부호까지 같다. $fu=e_Ai_A$(\ref{F2:energy}절)는 발전기에서도 성립한다.
+\Pfourlead{발전기 효율.} 넣은 \SI{280}{W} 중 배터리에 쌓인 몫은 $240/280=\SI{85.7}{\percent}$, 다른 길로 전압비 $V_T/e_A = 12/14 = \SI{85.7}{\percent}$. 전동기의 $e_A/V_T$가 뒤집힌 꼴이다.
+\Pfourlead{해석: 무부하 속도가 갈림길.} $u<\SI{30}{m/s}$이면 $e_A<V_T$, $i_A>0$으로 전동기, $u>\SI{30}{m/s}$이면 $e_A>V_T$, $i_A<0$으로 발전기이다(그림~\ref{P4:fig:speedline}). 회로 식을 $i_A = Bl\,(u_\text{무부하}-u)/R_A$로 쓰면 전류는 무부하 속도와의 차에만 달려 있다. 그래서 \SI{5}{m/s} 느린 \SI{25}{m/s}에서 $+\SI{20}{A}$, \SI{5}{m/s} 빠른 \SI{35}{m/s}에서 $-\SI{20}{A}$로 대칭이다.
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
@@ -445,128 +358,106 @@ P_\text{기계} &= F_\text{끌기}\,u = 8\times 35 = \ans{\SI{280}{W}} && \text{
   \node[anchor=south,font=\scriptsize\sffamily] at (5,0.3) {\SI{8}{N}};
   \node[anchor=south,font=\scriptsize\sffamily,colK] at (6,0.5) {무부하};
   \node[anchor=south,font=\scriptsize\sffamily] at (7,0.3) {끌기};
-  \node[font=\sffamily\scriptsize,colV!70!black,align=center] at (1.7,0.85) {전동기: $e_A<V_T$, $i_A>0$};
-  \node[font=\sffamily\scriptsize,colE,align=center] at (7.6,1.05) {발전기:\\$e_A>V_T$, $i_A<0$};
+  \node[font=\sffamily\scriptsize,colV!70!black] at (1.7,0.85) {전동기: $e_A<V_T$, $i_A>0$};
+  \node[font=\sffamily\scriptsize,colE,align=left,anchor=west] at (7.3,0.95) {발전기:\\$e_A>V_T$, $i_A<0$};
 \end{tikzpicture}
 \Pfourcap{속도 수직선. 무부하 속도 \SI{30}{m/s}가 전동기와 발전기를 가른다. 점은 물음 3, 4, 5의 속도이다.}\label{P4:fig:speedline}
 \end{center}
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 6. 흐르는 액체 막대: 자기 유량계}
-
-\begin{problem}{문제}
-지름 $d=\SI{0.05}{m}$인 파이프에 $B=\SI{0.4}{T}$의 자기장을 파이프와 수직으로 걸었더니, 양옆 전극 사이에 \SI{10}{mV}가 나왔다. 유속은? (공통 조건과 다른 새 장치이다.)
-\end{problem}
+\Pfourq{(새 장치) 지름 $d=\SI{0.05}{m}$인 파이프에 $B=\SI{0.4}{T}$를 파이프와 수직으로 걸었더니 양옆 전극 사이에 \SI{10}{mV}가 나왔다. 유속은?}
 \given{$d=\SI{0.05}{m}$, $B=\SI{0.4}{T}$, 전극 사이 전압 $e=\SI{10}{mV}$}{유속 $u$}
 
 \stp{쓸 식}
-흐르는 액체가 전기를 통하면(이온이 녹아 있는 물 등) 액체가 \textbf{움직이는 도체}이다. 두 전극을 잇는 선 위의 액체 기둥이 레일 위 막대 노릇을 하고, 막대 길이 $l$ 자리에 \textbf{파이프 지름} $d$가 들어간다. 그러니 운동 기전력 식(\ref{F2:motional}절)을 그대로 쓴다.
-\[
-e = B\,d\,u .
-\]
-이 식을 쓰려면 다음을 가정한다.
-\begin{itemize}[leftmargin=*]
-  \item $B$가 파이프 단면 안에서 고르고, 흐름 방향, $B$, 전극을 잇는 선이 서로 수직이다(F2의 조건 ``$B$, $\vec l$, $\vec u$가 서로 수직'').
-  \item 실제 유속은 파이프 가운데가 빠르고 벽 쪽이 느리다. 여기서 $u$는 그 \textbf{평균 유속}으로 본다. (흐름이 축 둘레로 고르면 전극 전압이 정확히 평균 유속을 준다는 것을 더 깊은 전자기 계산으로 보일 수 있지만, 이 노트의 범위를 넘으므로 가정으로 둔다.)
-  \item 전압계가 전류를 거의 흘리지 않는다. 그래야 액체 속 저항에서 전압이 떨어지지 않아 전압계가 기전력 $e$를 그대로 읽는다(2부의 유량계 이야기).
-\end{itemize}
+전기가 통하는 액체(이온이 녹은 물 등)는 \textbf{움직이는 도체}이다. 두 전극을 잇는 선 위의 액체 기둥이 레일 위 막대 노릇을 하고, $l$ 자리에 \textbf{파이프 지름} $d$가 들어간다. 그러니 운동 기전력 식(\ref{F2:motional}절) $e = B\,d\,u$를 쓴다. 이때 세 가지를 가정한다. (1) $B$가 단면 안에서 고르고, 흐름, $B$, 전극을 잇는 선이 서로 수직이다(그 식의 조건). (2) 실제 유속은 가운데가 빠르고 벽 쪽이 느리다. 여기서 $u$는 \textbf{평균 유속}으로 본다. (흐름이 축 둘레로 고르면 전극 전압이 정확히 평균 유속을 준다는 것은 더 깊은 계산으로 보일 수 있으나 이 노트의 범위 밖이므로 가정으로 둔다.) (3) 전압계가 전류를 거의 흘리지 않아, 액체의 저항에서 전압이 떨어지지 않고 기전력 $e$가 그대로 읽힌다(2부의 유량계).
 
 \begin{center}
 \begin{tikzpicture}[font=\small]
   \draw[very thick,fill=colV!8] (0,0) circle (1.3);
   \foreach \x/\y in {-0.6/0.5,0/0.6,0.6/0.5,-0.7/-0.1,0/0,0.7/-0.1,-0.5/-0.65,0.5/-0.65} \node[gray!70!black] at (\x,\y) {$\otimes$};
-  \foreach \x in {-2.0,2.0} \draw[colE,thick,-{Stealth}] (\x,-1.5)--(\x,1.5);
-  \node[colE,anchor=south] at (2.0,1.5) {$B$ (위)};
+  \foreach \x in {-3.1,3.1} \draw[colE,thick,-{Stealth}] (\x,-1.5)--(\x,1.5);
+  \node[colE,anchor=south] at (3.1,1.5) {$B$ (위)};
   \fill[colK!70!black] (-1.42,-0.18) rectangle (-1.22,0.18);
   \fill[colK!70!black] (1.22,-0.18) rectangle (1.42,0.18);
-  \draw[thick] (-1.42,0)--(-2.6,0)--(-2.6,-2.1)--(-0.45,-2.1);
-  \draw[thick] (1.42,0)--(2.6,0)--(2.6,-2.1)--(0.45,-2.1);
+  \node[colN] at (1.65,0.4) {$+$}; \node[colS] at (-1.65,0.4) {$-$};
+  \draw[thick] (-1.42,0)--(-2.4,0)--(-2.4,-2.1)--(-0.45,-2.1);
+  \draw[thick] (1.42,0)--(2.4,0)--(2.4,-2.1)--(0.45,-2.1);
   \draw[thick,fill=white] (0,-2.1) circle (0.45); \node at (0,-2.1) {V};
-  \node[colN] at (1.0,0.35) {$+$}; \node[colS] at (-1.0,0.35) {$-$};
   \draw[{Stealth}-{Stealth}] (-1.3,1.6)--(1.3,1.6); \node[fill=white,inner sep=1pt] at (0,1.6) {$d$};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (3.0,0.4) {$\otimes$: 액체가 지면 안으로 흐름\\(유속 $u$)};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (3.0,-0.7) {양옆 전극 사이 거리 $=d$};
+  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (3.6,0.3) {$\otimes$: 액체가 지면 안으로\\흐름(평균 유속 $u$)};
+  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (3.6,-0.8) {전극 사이 거리 $=d$};
 \end{tikzpicture}
-\Pfourcap{자기 유량계의 단면. 액체는 지면 안으로 흐르고 $B$는 위를 향한다. 전극은 $B$와 흐름 모두에 수직인 선의 양 끝에 있다. 오른쪽 전극이 $+$이다.}\label{P4:fig:flowmeter}
+\Pfourcap{자기 유량계의 단면. 액체는 지면 안으로 흐르고 $B$는 위를 향한다. 전극은 $B$와 흐름 모두에 수직인 선의 양 끝에 있다.}\label{P4:fig:flowmeter}
 \end{center}
 
 \stpd{계산}
 \begin{align*}
 e &= \SI{10}{mV} = 10\times 10^{-3}\ \si{V} = \SI{0.01}{V} && \text{밀리볼트를 볼트로}\\
-B\,d &= 0.4\times 0.05 = \SI{0.02}{T.m} && \text{곱을 먼저(레일 막대의 } Bl \text{ 자리)}\\
+B\,d &= 0.4\times 0.05 = \SI{0.02}{T.m} && \text{곱을 먼저 (막대의 } Bl \text{ 자리)}\\
 u &= \frac{e}{B\,d} = \frac{0.01}{0.02} = \ans{\SI{0.5}{m/s}} && e=Bdu \text{를 } u \text{에 대해 풂}
 \end{align*}
 
 \stp{확인}
-\emph{거꾸로 넣어 보기.} $e = 0.4\times0.05\times0.5 = \SI{0.01}{V} = \SI{10}{mV}$. 맞는다.
-
-\emph{극성.} 그림처럼 흐름이 지면 안($\vec u = -u\,\Pfourhat z$), $B$가 위($+B\,\Pfourhat y$)이면 양전하가 받는 힘의 방향은 $\vec u\times\vec B = -uB\,(\Pfourhat z\times\Pfourhat y) = -uB\,(-\Pfourhat x) = +uB\,\Pfourhat x$, 곧 오른쪽이다. 양전하가 오른쪽 전극으로 몰리므로 \textbf{오른쪽 전극이 $+$}이다. 흐름이 거꾸로면 극성도 뒤집히니, 전압의 부호로 흐름 방향까지 읽는다.
-
-\emph{해석.} 전압이 유속에 비례하므로($e = 0.02\,u$, 곧 \SI{1}{m/s}마다 \SI{20}{mV}) 전압계 눈금에 유속을 적어 둘 수 있다. 파이프 안에 움직이는 부품이 하나도 없다는 것이 이 계량기의 장점이다.
-
-\begin{numcheck}[숫자로 확인: 유량]
-유속에 파이프 단면적을 곱하면 1초에 지나는 부피, 곧 유량이다. 단면적 $\pi d^2/4 = \pi\times0.05^2/4 = \SI{1.963e-3}{m^2}$이므로 $Q = 0.5\times\num{1.963e-3} = \SI{9.82e-4}{m^3/s}$, 약 \SI{0.98}{L/s}(분당 약 \SI{59}{L})이다.
-\end{numcheck}
+\Pfourlead{거꾸로 넣기.} $0.4\times0.05\times0.5 = \SI{0.01}{V} = \SI{10}{mV}$.
+\Pfourlead{극성.} 흐름이 지면 안($\vec u=-u\,\Pfourhat z$), $B$가 위($+B\,\Pfourhat y$)이면 $\vec u\times\vec B = -uB\,(\Pfourhat z\times\Pfourhat y) = -uB\,(-\Pfourhat x) = +uB\,\Pfourhat x$. 양전하가 오른쪽으로 몰리므로 \textbf{오른쪽 전극이 $+$}이다. 흐름이 거꾸로면 극성도 뒤집히니, 전압의 부호로 흐름 방향까지 읽는다.
+\Pfourlead{해석.} $e = 0.02\,u$, 곧 \SI{1}{m/s}마다 \SI{20}{mV}로 유속에 비례하므로 전압계 눈금에 유속을 적어 둘 수 있다. 움직이는 부품이 하나도 없다. 덧붙여 유량은 유속 $\times$ 단면적 $= 0.5\times\pi(0.05)^2/4 = \SI{9.82e-4}{m^3/s}$, 약 \SI{0.98}{L/s}(분당 약 \SI{59}{L})이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{풀이 전략 요약: 레일 위 막대}\label{P4:strategy:rail}
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 문제에 나온 말 & 먼저 세울 것과 순서\\
 \midrule
 ``출발하는 순간'' & $u=0 \Rightarrow e_A=0 \Rightarrow i_A=V_T/R_A \Rightarrow f=i_A Bl$\\
 ``짐 없이'', ``최종 속도'' & $f=0 \Rightarrow i_A=0 \Rightarrow e_A=V_T \Rightarrow u=V_T/(Bl)$. 다가갈 뿐 닿지 않는다\\
-``얼마나 빨리'' & 뉴턴 제2법칙의 지수 해, $\tau=mR_A/(Bl)^2$ (질량이 필요하다)\\
-``일정한 속도로 짐을 끈다'' & 자유 물체도 $\to$ 힘의 균형 $\to$ $i_A$ $\to$ 회로 식으로 $e_A$ $\to$ $u$\\
+``얼마나 빨리'' & 지수 해, $\tau=mR_A/(Bl)^2$ (질량이 필요하다)\\
+``일정한 속도로 짐을 끈다'' & 자유 물체도 $\to$ 힘의 균형으로 $i_A$ $\to$ 회로 식으로 $e_A$ $\to$ $u$\\
 ``속도가 주어짐'' & 역기전력 식으로 $e_A$ $\to$ 회로 식으로 $i_A$(부호!) $\to$ 힘\\
-``전력, 효율'' & 회로 식 $\times\, i_A$: $V_Ti_A = R_Ai_A^2 + e_Ai_A$, 그리고 $e_Ai_A = fu$. 효율은 전압의 비\\
-확인 & 거꾸로 넣기, $fu=e_Ai_A$, 수지 합, 무부하 속도와 비교(전동기인가 발전기인가)\\
+``전력, 효율'' & 회로 식 $\times\, i_A$, 그리고 $e_Ai_A = fu$. 효율은 전압의 비\\
+확인 & 거꾸로 넣기, $fu=e_Ai_A$, 수지의 합, 무부하 속도와 비교\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{key}
 ``일정한 속도''라는 말이 나오면 힘의 균형부터 세운다.\\
-음수 전류는 버리지 말고 읽는다: 방향이 뒤집혔고, 전력의 흐름도 뒤집혔다.
+음수 전류는 버리지 말고 읽는다: 전류, 힘, 전력의 방향이 함께 뒤집혔다.
 \end{key}
 
 % =====================================================================
 \subsection{회전 직류기 문제 \normalsize\mdseries(영상 15-5)}\label{P4:dc}
 
-3부(회전 직류기)에서 레일 위 막대를 원통에 두르고, 정류자로 반 바퀴마다 연결을 뒤집어 회전 직류기를 만들었다. 정류자 덕분에 바깥에서는 회전 직류기도 \textbf{직류 회로 하나}로 볼 수 있다. 그래서 레일 막대의 세 식이 이름만 바꾸어 그대로 돌아온다. 먼저 계산 없는 물음 하나로 정류자가 하는 일을 다시 확인하고, 그다음 계산으로 간다.
+3부(회전 직류기)에서 레일 위 막대를 원통에 두르고, 정류자로 반 바퀴마다 연결을 뒤집었다. 그 덕분에 바깥에서는 회전 직류기도 \textbf{직류 회로 하나}로 볼 수 있고, 레일 막대의 세 식이 이름만 바꾸어 돌아온다. 먼저 계산 없는 물음으로 정류자가 하는 일을 확인한다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 1. 파형을 그려 보면 (계산 없음)}
-
-\begin{problem}{문제}
-코일 하나를 일정한 각속도로 돌린다. 코일 두 끝 사이의 전압 $v_{ad}$와, 두 조각 정류자에 닿은 브러시 사이의 단자 전압 $v_T$는 각각 시간에 따라 어떤 모양인가? 조각이 많으면 어떻게 되는가?
-\end{problem}
+\Pfourq{코일 하나를 일정한 각속도로 돌린다. 코일 두 끝 사이의 전압 $v_{ad}$와, 두 조각 정류자에 닿은 브러시 사이의 단자 전압 $v_T$는 각각 어떤 모양인가? 조각이 많으면?}
 \given{각속도 $\omega_m$ 일정, 코일 하나, 정류자 두 조각}{$v_{ad}(t)$, $v_T(t)$의 모양과 그 이유}
 
 \stp{쓸 식}
-코일의 각 변은 회전자 겉면에서 속도 $u=r\,\omega_m$(\ref{F1:rotation}절)으로 움직이는 막대이다. 그러니 각 변의 전압은 운동 기전력 $e = B\,l\,u$(\ref{F2:motional}절)이고, 방향은 $\vec u\times\vec B$이다. 극 아래의 $B$와 극 사이의 $B$만 알면 된다.
-
+코일의 각 변은 회전자 겉면에서 속도 $u=r\,\omega_m$(\ref{F1:rotation}절)으로 움직이는 막대이다. 그러니 변마다 운동 기전력 $e = B\,l\,u$가 생기고 방향은 $\vec u\times\vec B$이다(\ref{F2:motional}절).
 \begin{recall}
 \begin{itemize}[leftmargin=12pt]
-  \item \textbf{코일과 끝의 이름}(이 부의 약속): 코일은 앞쪽 끝 a에서 시작해 변 1을 따라 뒤로 가서(a$\to$b), 뒤에서 건너가(b$\to$c), 변 2를 따라 앞으로 돌아와(c$\to$d) 앞쪽 끝 d에서 끝난다. 두 변은 회전자의 정반대편에 있다. $v_{ad}$는 a의 전위에서 d의 전위를 뺀 값이다. 끝 a, d는 정류자의 두 조각에 하나씩 이어진다.
-  \item \textbf{공기 틈의 $B$}: 자속은 공기 틈을 철 표면에 거의 수직으로 건넌다(\ref{F2:airgap}절). 극 아래에서는 $B$가 거의 고르고, 극 사이에서는 거의 $0$이다(3부).
-  \item \textbf{정류자}: 두 조각은 축과 함께 돌고 브러시는 고정되어 있다. 코일이 극 사이를 지날 때 브러시가 잡는 조각이 바뀐다(3부).
+  \item \textbf{코일의 약속}(이 부): 앞쪽 끝 a에서 변 1을 따라 뒤로(a$\to$b), 뒤에서 건너(b$\to$c), 변 2를 따라 앞으로(c$\to$d) 와서 앞쪽 끝 d에서 끝난다. 두 변은 정반대편에 있다. $v_{ad}$ $=$ (a의 전위) $-$ (d의 전위). a, d는 정류자의 두 조각에 하나씩 이어진다.
+  \item \textbf{공기 틈의 $B$}: 철 표면에 거의 수직(\ref{F2:airgap}절). 극 아래에서 거의 고르고, 극 사이에서 거의 $0$(3부).
+  \item \textbf{정류자}: 두 조각은 축과 함께 돌고 브러시는 고정. 코일이 극 사이를 지날 때 브러시가 잡는 조각이 바뀐다(3부).
 \end{itemize}
 \end{recall}
 
 \begin{center}
-\begin{tikzpicture}[font=\small,scale=1.15]
+\begin{tikzpicture}[font=\small,scale=1.1]
   \fill[gray!30,even odd rule] (0,0) circle (2.3) (0,0) circle (1.9);
   \fill[colN!80] (1.9,0.95) -- (1.9,-0.95) -- (1.42,-0.75) arc (-28:28:1.6) -- cycle;
   \fill[colS!80] (-1.9,0.95) -- (-1.9,-0.95) -- (-1.42,-0.75) arc (208:152:1.6) -- cycle;
   \node[white] at (1.72,0) {N}; \node[white] at (-1.72,0) {S};
   \fill[gray!25] (0,0) circle (1.3);
-  \foreach \y in {0.75,-0.75} \draw[colE,thick,-{Stealth}] (0.95,\y)--(-0.95,\y);
-  \node[colE,font=\scriptsize] at (0,0.95) {$B$ (N$\to$S)};
+  \foreach \y in {0.72,-0.72} \draw[colE,thick,-{Stealth}] (0.95,\y)--(-0.95,\y);
+  \node[colE,font=\scriptsize] at (0,1.02) {$B$ (N$\to$S)};
   \node[fill=white,circle,inner sep=0.3pt] at (1.08,0) {$\odot$};
   \node[fill=white,circle,inner sep=0.3pt] at (-1.08,0) {$\otimes$};
   \node[font=\scriptsize] at (0.68,-0.28) {변 1};
@@ -577,90 +468,79 @@ u &= \frac{e}{B\,d} = \frac{0.01}{0.02} = \ans{\SI{0.5}{m/s}} && e=Bdu \text{를
   \node[colF,font=\scriptsize,anchor=west] at (1.1,0.5) {$u$};
   \draw[colF,thick,-{Stealth}] (-1.08,-0.18)--(-1.08,-0.6);
   \node[colF,font=\scriptsize,anchor=east] at (-1.1,-0.5) {$u$};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (2.6,0.9) {앞(정류자 쪽)에서 본 단면, $\theta=0$};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (2.6,0.3) {변 1: 기전력 $\odot$ (뒤 b$\to$앞 a)};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (2.6,-0.2) {변 2: 기전력 $\otimes$ (앞 d$\to$뒤 c)};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (2.6,-0.7) {코일을 d$\to$c$\to$b$\to$a로 따라가면};
-  \node[anchor=west,align=left,font=\sffamily\scriptsize] at (2.6,-1.05) {두 변이 같은 쪽으로 밀어 더해진다: a가 $+$};
+  \node[anchor=west,font=\sffamily\scriptsize] at (2.6,0.9) {앞(정류자 쪽)에서 본 단면, $\theta=0$};
+  \node[anchor=west,font=\sffamily\scriptsize] at (2.6,0.35) {변 1: 기전력 $\odot$ (뒤 b$\to$앞 a)};
+  \node[anchor=west,font=\sffamily\scriptsize] at (2.6,-0.15) {변 2: 기전력 $\otimes$ (앞 d$\to$뒤 c)};
+  \node[anchor=west,font=\sffamily\scriptsize] at (2.6,-0.65) {d$\to$c$\to$b$\to$a로 따라가면 두 변이};
+  \node[anchor=west,font=\sffamily\scriptsize] at (2.6,-1.0) {같은 쪽으로 밀어 더해진다: a가 $+$};
 \end{tikzpicture}
-\Pfourcap{변 1이 N극 아래에 있는 순간($\theta=0$). 회전자는 반시계로 돈다. 기호 $\odot$, $\otimes$는 각 변에서 기전력이 미는 방향(지면 밖, 안)이다.}\label{P4:fig:coil}
+\Pfourcap{변 1이 N극 아래에 있는 순간($\theta=0$). 회전자는 반시계로 돈다. $\odot$, $\otimes$는 각 변에서 기전력이 미는 방향(지면 밖, 안)이다.}\label{P4:fig:coil}
 \end{center}
 
 \stp{풀이 1: 한 바퀴 동안 $v_{ad}$의 부호}
-변 1의 각 위치를 $\theta$(N극 한가운데에서 반시계로 잰 각)라 하자. $\theta=0$에서 변 1의 속도는 위($+\Pfourhat y$), N극 아래의 $B$는 왼쪽($-\Pfourhat x$, N에서 S로)이므로
-\[
-\vec u\times\vec B = uB\,\bigl(\Pfourhat y\times(-\Pfourhat x)\bigr) = uB\,(\Pfourhat x\times\Pfourhat y) = +uB\,\Pfourhat z ,
-\]
-곧 지면 밖, 앞쪽 끝 a를 향한다. 반대편 변 2는 속도가 아래($-\Pfourhat y$)이고 $B$는 여전히 왼쪽이므로 $\vec u\times\vec B = -uB\,\Pfourhat z$, 곧 뒤쪽 c를 향한다. 코일을 d$\to$c$\to$b$\to$a로 따라가면 변 2는 d에서 c로, 변 1은 b에서 a로 민다. 같은 쪽으로 미니 두 변의 기전력이 \textbf{더해지고}, 전하가 a 쪽으로 몰려 a가 $+$이다. 크기는 변마다 $Blu$이므로 $v_{ad} = +2Blu = 2Blr\,\omega_m$이다. 한 바퀴를 같은 방법으로 따라가면 다음 표가 된다.
+변 1의 자리를 $\theta$(N극 한가운데에서 반시계로 잰 각)로 나타낸다. $\theta=0$에서 변 1의 속도는 위($+\Pfourhat y$), $B$는 왼쪽($-\Pfourhat x$, N에서 S로)이므로 $\vec u\times\vec B = uB\,\Pfourhat y\times(-\Pfourhat x) = +uB\,\Pfourhat z$, 곧 지면 밖, 앞쪽 끝 a를 향한다. 변 2는 속도가 아래($-\Pfourhat y$)이고 $B$는 여전히 왼쪽이므로 $\vec u\times\vec B = -uB\,\Pfourhat z$, 곧 뒤쪽 c를 향한다. 코일을 d$\to$c$\to$b$\to$a로 따라가면 두 변이 같은 쪽으로 밀어 기전력이 \textbf{더해지고}, 전하가 a로 몰려 a가 $+$이다. 그래서 $v_{ad} = +2Blu = 2Blr\,\omega_m$. 한 바퀴를 같은 방법으로 따라가면 다음 표가 된다.
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}cllcl@{}}
 \toprule
-$\theta$ & 변 1의 자리 & 변 1의 기전력 & $v_{ad}$ & + 브러시가 잡은 끝\\
+$\theta$ & 변 1의 자리 & 변 1의 기전력 & $v_{ad}$ & $+$ 브러시가 잡은 끝\\
 \midrule
 \ang{0} & N극 아래 & 지면 밖(a 쪽) & $+2Blu$ & a\\
 \ang{90} & 극 사이(위) & $B\approx0$이라 $\approx0$ & $\approx 0$ & 바뀌는 순간\\
-\ang{180} & S극 아래 & 지면 안(b 쪽) & $-2Blu$ & d\\
+\ang{180} & S극 아래 & 지면 안(b 쪽): 속도가 아래로 뒤집힘 & $-2Blu$ & d\\
 \ang{270} & 극 사이(아래) & $\approx0$ & $\approx 0$ & 바뀌는 순간\\
 \bottomrule
 \end{tabular}
 \end{center}
-$\theta=\ang{180}$에서는 변 1의 속도가 아래, $B$는 여전히 왼쪽이므로 기전력이 뒤집힌다. 변 2도 마찬가지이다. 그래서 $v_{ad}$가 음수가 된다.
 
 \stp{풀이 2: 왜 극 아래에서 평평한가}
-극 아래에서 $v_{ad}$가 거의 일정한 것은 ``자속이 일정해서''가 아니다. 코일을 지나는 자속이 일정하면 패러데이 법칙(\ref{F2:faraday}절)에 따라 기전력은 $0$이다. 평평한 까닭은 \textbf{각 변이 고른 $B$ 속을 일정한 속력 $u=r\omega_m$으로 움직여 $e=Blu$가 일정하기 때문}이다. 같은 말을 패러데이 법칙으로 하면, 변이 극 아래를 지나는 동안 코일이 감싼 자속이 시간에 대해 \emph{직선으로} 바뀌므로 그 변화율(기전력)이 일정하다. 극 사이에서는 $B\approx0$이니 변이 움직여도 기전력이 거의 없다. 그래서 $v_{ad}$는 평평한 양, 영 근처, 평평한 음을 되풀이하는 \textbf{교류}이다(그림~\ref{P4:fig:wave}의 위).
+``자속이 일정해서''가 아니다. 코일을 지나는 자속이 일정하면 패러데이 법칙(\ref{F2:faraday}절)에 따라 기전력은 $0$이다. 평평한 까닭은 \textbf{각 변이 고른 $B$ 속을 일정한 속력 $u=r\omega_m$으로 움직여 $e=Blu$가 일정하기 때문}이다. 패러데이 법칙으로 말하면, 변이 극 아래를 지나는 동안 코일이 감싼 자속이 시간에 대해 \textbf{직선으로} 바뀌므로 그 변화율이 일정하다. 극 사이에서는 $B\approx0$이니 기전력이 거의 없다. 그래서 $v_{ad}$는 평평한 양 $\to$ 영 근처 $\to$ 평평한 음을 되풀이하는 \textbf{교류}이다(그림~\ref{P4:fig:wave} 위).
 
 \stp{풀이 3: 단자 전압}
-정류자의 두 조각 중 하나는 a에, 하나는 d에 붙어 함께 돈다. 브러시는 고정되어 있으므로, 변 1이 N극 아래에 있을 때 $+$ 브러시는 a 조각을 잡고, 반 바퀴 뒤 변 2가 N극 아래에 오면 d 조각을 잡는다(표의 마지막 열). 곧 \textbf{$+$ 브러시는 늘 N극 아래 변의 앞쪽 끝에 이어진다}. 그래서
-\[
-v_T = \begin{cases} v_{ad} & (\text{변 1이 N극 쪽})\\ v_{da} = -v_{ad} & (\text{변 2가 N극 쪽})\end{cases} \quad\Longrightarrow\quad v_T = |v_{ad}| \ge 0 .
-\]
-음의 반쪽이 위로 뒤집혀 늘 양이다(그림~\ref{P4:fig:wave}의 가운데). 조각이 바뀌는 순간은 코일이 극 사이에 있어 $v_{ad}\approx0$일 때이다. 이때 브러시가 두 조각을 잠깐 함께 눌러 코일을 단락해도 큰 전류가 흐르지 않는다.
+$+$ 브러시는 변 1이 N극 아래일 때 a 조각을, 반 바퀴 뒤 변 2가 N극 아래일 때 d 조각을 잡는다(표의 마지막 열). 곧 \textbf{$+$ 브러시는 늘 N극 아래 변의 앞쪽 끝에 이어진다}. 그래서 변 1이 N극 쪽이면 $v_T = v_{ad}$, 변 2가 N극 쪽이면 $v_T = v_{da} = -v_{ad}$, 합쳐 $v_T = |v_{ad}|\ge0$이다. 음의 반쪽이 위로 뒤집힌다(그림~\ref{P4:fig:wave} 가운데). 조각이 바뀌는 것은 $v_{ad}\approx0$인 극 사이에서이므로, 브러시가 두 조각을 잠깐 함께 눌러 코일을 단락해도 큰 전류가 흐르지 않는다.
 
 \stp{풀이 4: 조각이 많으면}
-실제 전기자에는 코일이 여럿이고, 각 코일은 회전자 둘레에 조금씩 엇갈려 놓여 정류자 조각에 차례로 이어진다. 브러시 사이에는 여러 코일이 \textbf{직렬}로 이어져 있으므로 단자 전압은 그 코일들의 (정류된) 전압의 \emph{합}이다. 어느 순간에도 극 사이(전압이 작은 곳)를 지나는 코일은 몇 개뿐이고, 하나가 극 사이로 들어가면 곧 다른 하나가 극 아래로 나온다. 그래서 합은 거의 일정하고, 출렁임은 코일 하나의 몫 정도로 작아진다. 조각이 많을수록 출렁임이 작다(그림~\ref{P4:fig:wave}의 아래).
+실제 전기자에는 코일이 여럿이고, 회전자 둘레에 조금씩 엇갈려 놓여 조각에 차례로 이어진다. 브러시 사이에는 여러 코일이 \textbf{직렬}이므로 단자 전압은 각 코일의 (정류된) 전압의 \textbf{합}이다. 어느 순간에도 극 사이를 지나는 코일은 몇 개뿐이고, 하나가 극 사이로 들어가면 곧 다른 하나가 극 아래로 나온다. 그래서 합이 거의 일정하고, 출렁임은 코일 하나의 몫 정도로 작다. 조각이 많을수록 더 작다(그림~\ref{P4:fig:wave} 아래).
 
 \begin{center}
 \begin{tikzpicture}
-\pgfplotsset{Pfourwave/.style={width=10cm,height=3.0cm,xmin=0,xmax=370,ymin=-1.35,ymax=1.35,axis lines=middle,
-  xtick={0,90,180,270,360},xticklabels={0,90,180,270,360},ytick=\empty,ticklabel style={font=\scriptsize},
-  xlabel={\scriptsize $\theta=\omega_mt$ (도)},
-  every axis x label/.style={at={(ticklabel* cs:1.0)},anchor=north east,yshift=-2pt},
+\pgfplotsset{Pfourwave/.style={width=10.4cm,height=2.7cm,xmin=0,xmax=360,ymin=-1.3,ymax=1.3,axis lines=middle,
+  xtick={90,180,270,360},ytick=\empty,ticklabel style={font=\scriptsize},
+  xticklabel style={fill=white,inner sep=1pt},
   every axis y label/.style={at={(ticklabel* cs:1.0)},anchor=south west}}}
 \begin{axis}[Pfourwave,name=w1,ylabel={\small $v_{ad}$ (코일)}]
   \addplot[colE,very thick,domain=0:360,samples=181]{tanh(3*cos(x))/tanh(3)};
   \addplot[gray,densely dotted] coordinates {(90,-1.3)(90,1.3)};
   \addplot[gray,densely dotted] coordinates {(270,-1.3)(270,1.3)};
 \end{axis}
-\begin{axis}[Pfourwave,at={(w1.south)},anchor=north,yshift=-5mm,name=w2,ylabel={\small $v_T$ (두 조각)}]
+\begin{axis}[Pfourwave,at={(w1.south)},anchor=north,yshift=-4mm,name=w2,ylabel={\small $v_T$ (두 조각)}]
   \addplot[colV,very thick,domain=0:360,samples=181]{abs(tanh(3*cos(x))/tanh(3))};
   \addplot[gray,densely dotted] coordinates {(90,-1.3)(90,1.3)};
   \addplot[gray,densely dotted] coordinates {(270,-1.3)(270,1.3)};
 \end{axis}
-\begin{axis}[Pfourwave,at={(w2.south)},anchor=north,yshift=-5mm,ylabel={\small $v_T$ (코일 여섯 개)}]
+\begin{axis}[Pfourwave,at={(w2.south)},anchor=north,yshift=-4mm,name=w3,ylabel={\small $v_T$ (코일 여섯 개)}]
   \addplot[colV,very thick,domain=0:360,samples=361]{(abs(tanh(3*cos(x)))+abs(tanh(3*cos(x+30)))+abs(tanh(3*cos(x+60)))+abs(tanh(3*cos(x+90)))+abs(tanh(3*cos(x+120)))+abs(tanh(3*cos(x+150))))/5.2325};
 \end{axis}
+\node[font=\scriptsize,anchor=north east] at ($(w3.south east)+(0,-0.05)$) {가로축: $\theta=\omega_m t$ (도)};
 \end{tikzpicture}
-\Pfourcap{한 바퀴 동안의 파형. 위: 코일 전압은 극 아래에서 평평하고 극 사이(점선)에서 부호가 바뀐다. 가운데: 두 조각 정류자는 음의 반쪽을 뒤집는다. 아래: 고르게 엇갈린 코일 여섯 개의 합(높이를 맞추어 그림)은 출렁임이 약 \SI{9}{\percent}로 줄어든다. 코일 하나의 모양은 그림용으로 가정한 것이다.}\label{P4:fig:wave}
+\Pfourcap{한 바퀴 동안의 파형. 위: 코일 전압은 극 아래에서 평평하고 극 사이(점선)에서 부호가 바뀐다. 가운데: 두 조각 정류자가 음의 반쪽을 뒤집는다. 아래: 고르게 엇갈린 코일 여섯 개의 합(높이를 맞추어 그림)은 출렁임이 약 \SI{9}{\percent}로 줄어든다. 코일 하나의 모양은 그림용으로 가정했다.}\label{P4:fig:wave}
 \end{center}
 
 \stp{확인}
-\emph{에너지 쪽에서.} 전동기로 쓸 때도 같은 일이 전류에 일어난다. 바깥 도선의 전류는 한 방향이지만 정류자가 반 바퀴마다 코일 속 전류를 뒤집어, N극 아래 변의 전류 방향이 늘 같다. 그래서 그 변의 힘(토크)이 늘 같은 돌림 방향이다(3부). 전압이 정류되는 것과 토크가 한 방향인 것은 같은 스위칭의 두 얼굴이다.
-
-\emph{정류자가 없다면.} 두 끝을 뒤집지 않는 고리(슬립 링)에 이으면 단자 전압은 $v_{ad}$ 그대로, 곧 교류가 된다. 정류자가 ``교류를 직류로 바꾸는 기계적 스위치''라는 것이 이 비교로 드러난다.
+\Pfourlead{전류 쪽에서.} 전동기로 쓰면 같은 스위칭이 전류에 일어난다. 바깥 전류는 한 방향이지만 정류자가 반 바퀴마다 코일 속 전류를 뒤집어 N극 아래 변의 전류 방향이 늘 같고, 그래서 토크가 늘 한 방향이다(3부). 전압이 정류되는 것과 토크가 한 방향인 것은 같은 스위칭의 두 얼굴이다.
+\Pfourlead{정류자가 없다면.} 끝을 뒤집지 않는 고리(슬립 링)에 이으면 단자 전압은 $v_{ad}$ 그대로인 교류이다. 정류자는 교류를 직류로 바꾸는 기계적 스위치이다.
 
 % ---------------------------------------------------------------------
 \paragraph{계산 문제에 쓸 식.}
-물음 2\,--\,7은 바깥에서 본 직류 회로로 푼다. 3부에서 도체 하나하나의 $e=Blu$와 $f=ilB$를 더해서 세운 식을 가져온다.
-
+물음 2\,--\,7은 바깥에서 본 직류 회로로 푼다. 3부에서 도체마다의 $e=Blu$와 $f=ilB$를 더해 세운 식을 가져온다.
 \begin{recall}
 \begin{itemize}[leftmargin=12pt]
-  \item \textbf{역기전력} $E_A = K\phi\,\omega_m$ (15.15): 직렬로 이어진 도체마다의 $Blu$($u=r\omega_m$)를 더한 것. 속도가 전압을 만든다.
-  \item \textbf{발생 토크} $T_\text{dev} = K\phi\,I_A$ (15.16): 도체마다의 $r\,(ilB)$를 더한 것. 전류가 토크를 만든다. \textbf{두 식의 $K\phi$는 같은 상수}이다. 둘 다 같은 도체 수, 같은 $B$, 같은 반지름 $r$, 같은 길이 $l$을 더했기 때문이다(3부).
-  \item \textbf{전동기의 회로 식} $V_T = E_A + R_A I_A$: $I_A$가 단자 $+$로 들어가는 쪽을 $+$로 잡고 KVL(\ref{F1:kvl}절)을 쓴 것. 레일 막대의 (15.13)과 같은 꼴이다.
-  \item \textbf{출력과 효율}: $P_\text{out} = T_\text{out}\,\omega_m$ (15.2), $\eta = P_\text{out}/P_\text{in}$ (15.6) (\ref{F1:torque}, \ref{F1:eff}절).
+  \item \textbf{역기전력} $E_A = K\phi\,\omega_m$ (15.15): 직렬 도체마다의 $Blu$($u=r\omega_m$)를 더한 것. 속도가 전압을 만든다.
+  \item \textbf{발생 토크} $T_\text{dev} = K\phi\,I_A$ (15.16): 도체마다의 $r\,(ilB)$를 더한 것. 전류가 토크를 만든다. \textbf{두 식의 $K\phi$는 같은 상수}이다. 같은 도체들의 같은 $B$, $l$, $r$을 더했기 때문이다(3부).
+  \item \textbf{전동기 회로 식} $V_T = E_A + R_A I_A$: $I_A$가 단자 $+$로 들어가는 쪽을 $+$로 잡은 KVL(\ref{F1:kvl}절). 레일 막대의 (15.13)과 같은 꼴.
+  \item \textbf{출력과 효율}: $P_\text{out} = T_\text{out}\,\omega_m$ (15.2)(\ref{F1:torque}절), $\eta = P_\text{out}/P_\text{in}$ (15.6)(\ref{F1:eff}절).
 \end{itemize}
 \end{recall}
 
@@ -670,42 +550,34 @@ v_T = \begin{cases} v_{ad} & (\text{변 1이 N극 쪽})\\ v_{da} = -v_{ad} & (\t
   \node[circle,draw,fill=white,inner sep=1.5pt] (am) at (0,0) {};
   \node[anchor=east] at (-0.15,2.4) {$+$}; \node[anchor=east] at (-0.15,0) {$-$};
   \node[anchor=east,colV] at (-0.5,1.2) {$V_T$};
-  \draw[thick] (ap) -- (0.7,2.4) to[R,l=$R_A$] (2.3,2.4) -- (2.8,2.4) -- (2.8,1.6);
+  \draw[thick] (ap) -- (1.0,2.4) to[R,l_=$R_A$] (2.4,2.4) -- (2.8,2.4) -- (2.8,1.6);
   \draw[thick,colE] (2.8,1.2) circle (0.4);
   \node[colE] at (2.8,1.4) {\scriptsize$+$}; \node[colE] at (2.8,1.0) {\scriptsize$-$};
   \node[colE,anchor=east] at (2.3,1.2) {$E_A$};
   \draw[thick] (2.8,0.8) -- (2.8,0) -- (am);
-  \draw[colI,very thick,-{Stealth}] (0.15,2.75)--(0.75,2.75) node[right]{$I_A$};
+  \draw[colI,very thick,-{Stealth}] (0.15,2.7)--(0.85,2.7);
+  \node[colI!80!black,anchor=south] at (0.5,2.75) {$I_A$};
   \draw[-{Stealth},thick,colP] (3.6,0.75) arc (-60:60:0.5);
   \node[colP,anchor=west] at (3.9,1.2) {$\omega_m$, $T_\text{dev}$};
-  \node[anchor=west,font=\sffamily\scriptsize,align=left] at (5.6,1.6) {물음 2\,--\,6의 값};
-  \node[anchor=west,font=\sffamily\scriptsize,align=left] at (5.6,1.15) {$R_A=\SI{0.4}{\ohm}$, $I_A=\SI{25}{A}$};
-  \node[anchor=west,font=\sffamily\scriptsize,align=left] at (5.6,0.7) {$E_A=\SI{180}{V}$, $V_T=\SI{190}{V}$};
+  \node[anchor=west,font=\sffamily\scriptsize] at (5.8,1.6) {물음 2\,--\,6의 값};
+  \node[anchor=west,font=\sffamily\scriptsize] at (5.8,1.15) {$R_A=\SI{0.4}{\ohm}$, $I_A=\SI{25}{A}$};
+  \node[anchor=west,font=\sffamily\scriptsize] at (5.8,0.7) {$E_A=\SI{180}{V}$, $V_T=\SI{190}{V}$};
 \end{tikzpicture}
-\Pfourcap{전동기로 쓰는 회전 직류기의 전기자 등가 회로(계자 회로는 따로). 전류 $I_A$는 단자 $+$로 들어가고, 역기전력 $E_A$는 그것을 거스르는 극성이다. 오른쪽 값은 물음 4에서 구한다.}\label{P4:fig:armature}
+\Pfourcap{전동기로 쓰는 회전 직류기의 전기자 등가 회로(계자 회로는 따로). $I_A$는 단자 $+$로 들어가고, $E_A$는 그것을 거스르는 극성이다. 오른쪽 값은 물음 2, 4에서 구한다.}\label{P4:fig:armature}
 \end{center}
 
 \begin{problem}{공통 조건 (물음 2\,--\,6)}
-$K\phi = \SI{1.5}{V.s/rad}$ $(=\SI{1.5}{N.m/A})$, \ $R_A = \SI{0.4}{\ohm}$, \ $\omega_m = \SI{120}{rad/s}$, \ $I_A = \SI{25}{A}$. 이 기계는 전동기로 돈다. 입력은 \textbf{전기자 회로만} 센다(계자 회로의 전력은 따로 댄다고 보고 넣지 않는다).
+$K\phi = \SI{1.5}{V.s/rad}$ $(=\SI{1.5}{N.m/A})$, \ $R_A = \SI{0.4}{\ohm}$, \ $\omega_m = \SI{120}{rad/s}$, \ $I_A = \SI{25}{A}$, 전동기로 돈다. 입력은 \textbf{전기자 회로만} 센다(계자 회로의 전력은 따로 댄다고 보고 넣지 않는다).
 \end{problem}
-
-\paragraph{$K\phi$의 단위.}
-대본은 $K\phi=1.5$라고만 했다. 단위를 붙여야 계산마다 단위를 확인할 수 있다. 두 식에서 읽는다.
-\[
-[K\phi] = \frac{[E_A]}{[\omega_m]} = \frac{\si{V}}{\si{rad/s}} = \si{V.s/rad},\qquad [K\phi] = \frac{[T_\text{dev}]}{[I_A]} = \si{N.m/A}.
-\]
-둘은 같은 단위이다. 라디안은 길이를 길이로 나눈 비라서 단위가 없고(\ref{F1:rotation}절), $\si{V.s} = \dfrac{\si{J}}{\si{C}}\cdot\si{s} = \dfrac{\si{J}}{\si{C/s}} = \dfrac{\si{J}}{\si{A}} = \si{N.m/A}$이기 때문이다. 레일 막대의 $Bl$이 \si{V.s/m}이자 \si{N/A}였던 것과 같은 짝이다.
+\Pfourlead{$K\phi$의 단위.} 대본은 $K\phi=1.5$라고만 했다. 단위가 있어야 계산마다 단위를 확인할 수 있다. 두 식에서 읽으면 $[K\phi] = [E_A]/[\omega_m] = \si{V}/(\si{rad/s}) = \si{V.s/rad}$, 또 $[K\phi] = [T_\text{dev}]/[I_A] = \si{N.m/A}$이다. 라디안은 길이를 길이로 나눈 비라서 단위가 없고(\ref{F1:rotation}절), $\si{V.s} = (\si{J/C})\cdot\si{s} = \si{J}/(\si{C/s}) = \si{J/A} = \si{N.m/A}$이므로 둘은 같다. 레일 막대의 $Bl$이 \si{V.s/m}이자 \si{N/A}였던 것과 같은 짝이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 2. 역기전력과 발생 토크}
-
-\begin{problem}{문제}
-역기전력 $E_A$와 발생 토크 $T_\text{dev}$는?
-\end{problem}
+\Pfourq{역기전력 $E_A$와 발생 토크 $T_\text{dev}$는?}
 \given{$K\phi=\SI{1.5}{V.s/rad}$, $\omega_m=\SI{120}{rad/s}$, $I_A=\SI{25}{A}$}{$E_A$, $T_\text{dev}$}
 
 \stp{쓸 식}
-역기전력은 속도가 만들므로 $E_A=K\phi\,\omega_m$ (15.15). 토크는 전류가 만들므로 $T_\text{dev}=K\phi\,I_A$ (15.16). 둘 다 주어진 값을 곱하기만 하면 된다.
+역기전력은 속도가 만들므로 $E_A=K\phi\,\omega_m$ (15.15), 토크는 전류가 만들므로 $T_\text{dev}=K\phi\,I_A$ (15.16).
 
 \stpd{계산}
 \begin{align*}
@@ -714,50 +586,37 @@ T_\text{dev} &= K\phi\,I_A = 1.5\ \tfrac{\si{N.m}}{\si{A}}\times 25\ \si{A} = \a
 \end{align*}
 
 \stp{확인}
-\emph{막대 하나로 줄여 보기.} 레일 막대에서는 $e_A=(Bl)u$, $f=(Bl)i_A$로 같은 $Bl$이 두 식에 들어 있었다. 회전기에서는 그 자리를 $K\phi$가 차지한다. 속도는 전압을, 전류는 토크를 만들고, 그 비례 상수가 같다.
-
-\emph{해석.} 이 기계는 \SI{1}{rad/s}마다 \SI{1.5}{V}의 역기전력을, \SI{1}{A}마다 \SI{1.5}{N.m}의 토크를 낸다. $\omega_m=\SI{120}{rad/s}$는 $n_m = 60\omega_m/(2\pi) \approx \SI{1146}{rpm}$(\ref{F1:rpm}절)이다.
+\Pfourlead{막대와 견주기.} 레일 막대는 $e_A=(Bl)u$, $f=(Bl)i_A$로 같은 $Bl$을 썼다. 회전기에서는 그 자리를 $K\phi$가 차지한다. 속도는 전압을, 전류는 토크를 만들고, 비례 상수가 같다.
+\Pfourlead{해석.} \SI{1}{rad/s}마다 \SI{1.5}{V}, \SI{1}{A}마다 \SI{1.5}{N.m}이다. $\omega_m=\SI{120}{rad/s}$는 $n_m=60\omega_m/(2\pi)\approx\SI{1146}{rpm}$(\ref{F1:rpm}절)이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 3. 발생 전력, 두 길}
-
-\begin{problem}{문제}
-발생 전력을 전기 쪽($E_AI_A$)과 기계 쪽($T_\text{dev}\,\omega_m$) 두 길로 구하면 같은가? 같다면 왜인가?
-\end{problem}
+\Pfourq{발생 전력을 전기 쪽($E_AI_A$)과 기계 쪽($T_\text{dev}\,\omega_m$)으로 구하면 같은가? 왜인가?}
 \given{$E_A=\SI{180}{V}$, $I_A=\SI{25}{A}$, $T_\text{dev}=\SI{37.5}{N.m}$, $\omega_m=\SI{120}{rad/s}$}{$E_AI_A$, $T_\text{dev}\,\omega_m$}
 
 \stp{쓸 식}
-전기 쪽은 전압 $\times$ 전류(\ref{F1:power}절), 기계 쪽은 토크 $\times$ 각속도(\ref{F1:torque}절의 $P=T\omega$)이다. 역기전력 $E_A$ 자리가 받는 전기 전력이 그 자리에서 축으로 넘어가는 전력이므로, 이것을 \textbf{발생 전력} $P_\text{dev}$라 부른다.
+전기 쪽은 전압 $\times$ 전류(\ref{F1:power}절), 기계 쪽은 토크 $\times$ 각속도($P=T\omega$, \ref{F1:torque}절)이다. 역기전력 자리가 받는 전기 전력이 그 자리에서 축으로 넘어가므로 이것을 \textbf{발생 전력} $P_\text{dev}$라 부른다.
 
 \stpd{계산}
-\begin{align*}
-E_A\,I_A &= 180\times 25 = \ans{\SI{4500}{W}} && \text{전기 쪽}\\
-T_\text{dev}\,\omega_m &= 37.5\times 120 = \ans{\SI{4500}{W}} && \text{기계 쪽}
-\end{align*}
+\[
+E_A\,I_A = 180\times 25 = \ans{\SI{4500}{W}},\qquad T_\text{dev}\,\omega_m = 37.5\times 120 = \ans{\SI{4500}{W}}.
+\]
 
 \stp{확인: 왜 같은가}
-``전기 에너지가 기계 에너지로 바뀌기 때문''이라고만 하면 같다는 것을 가정하고 같다고 말하는 셈이다. 같아지는 진짜 까닭은 두 식에 \textbf{같은 $K\phi$}가 들어 있다는 데 있다. 한 줄 대수로 보인다.
+``전기 에너지가 기계 에너지로 바뀌기 때문''이라고만 하면, 같다는 것을 가정하고 같다고 말하는 셈이다. 진짜 까닭은 두 식에 \textbf{같은 $K\phi$}가 들어 있다는 것이다.
 \[
 E_A\,I_A \;\overset{\text{(15.15)}}{=}\; (K\phi\,\omega_m)\,I_A \;=\; (K\phi\,I_A)\,\omega_m \;\overset{\text{(15.16)}}{=}\; T_\text{dev}\,\omega_m .
 \]
-가운데 등호는 곱하는 순서를 바꾼 것뿐이다. 두 식의 상수가 같은 것은 3부에서 두 식을 같은 도체들에 대해 $e=Blu$와 $f=ilB$를 더해 세웠기 때문이고, 그 뿌리는 도체 하나에서 $f\,u = e\,i$가 되는 로렌츠 힘의 성질(\ref{F2:energy}절)이다. 숫자로도 $1.5\times120\times25 = 1.5\times25\times120 = 4500$.
-
-\emph{해석.} \SI{4500}{W}는 전기 회로에서 사라져 축의 회전으로 나타나는 전력이다. 레일 막대에서 $e_Ai_A = fu$(물음 3의 \SI{200}{W})였던 것과 같은 자리이다.
+가운데 등호는 곱하는 순서만 바꾼 것이다. 두 식의 상수가 같은 것은 3부에서 같은 도체들에 대해 $e=Blu$와 $f=ilB$를 더했기 때문이고, 그 뿌리는 도체 하나에서 $fu=ei$가 되는 로렌츠 힘의 성질(\ref{F2:energy}절)이다. 숫자로도 $1.5\times120\times25 = 1.5\times25\times120 = 4500$.
+\Pfourlead{해석.} \SI{4500}{W}는 전기 회로에서 사라져 축의 회전으로 나타나는 전력이다. 레일 막대의 $e_Ai_A=fu$(물음 3의 \SI{200}{W})와 같은 자리이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 4. 단자 전압과 입력 전력}
-
-\begin{problem}{문제}
-이 기계를 전동기로 쓰려면 단자 전압은 얼마여야 하는가? 입력 전력은?
-\end{problem}
+\Pfourq{이 기계를 전동기로 쓰려면 단자 전압은 얼마여야 하는가? 입력 전력은?}
 \given{$E_A=\SI{180}{V}$, $R_A=\SI{0.4}{\ohm}$, $I_A=\SI{25}{A}$(단자 $+$로 들어감)}{$V_T$, $P_\text{in}$(전기자만)}
 
 \stp{쓸 식}
-전원은 역기전력을 이기고 저항에도 전압을 걸어야 한다. 그림~\ref{P4:fig:armature}의 고리를 $+$ 단자에서 시작해 전류 방향으로 돌며 KVL을 쓰면, $R_A$에서 $R_AI_A$만큼, $E_A$를 $+$에서 $-$로 지나며 $E_A$만큼 내려가고, 그 합이 단자 사이의 오름 $V_T$와 같다.
-\[
-V_T = R_A I_A + E_A .
-\]
-입력 전력은 단자에서 들어가는 전기 전력 $V_T I_A$이다. $I_A$가 $+$ 단자로 들어가므로 수동 부호 규약(\ref{F1:power}절)에 따라 이것이 기계가 \emph{받는} 전력이다.
+전원은 역기전력을 이기고 저항에도 전압을 걸어야 한다. 그림~\ref{P4:fig:armature}의 고리를 $+$ 단자에서 전류 방향으로 돌면 $R_A$에서 $R_AI_A$, $E_A$를 $+$에서 $-$로 지나며 $E_A$만큼 내려가고, 그 합이 단자 사이의 오름 $V_T$와 같다(KVL): $V_T = R_AI_A + E_A$. 입력 전력은 $V_TI_A$이다. $I_A$가 $+$ 단자로 들어가므로 수동 부호 규약(\ref{F1:power}절)에 따라 이것이 기계가 \textbf{받는} 전력이다.
 
 \stpd{계산}
 \begin{align*}
@@ -767,37 +626,27 @@ P_\text{in} &= V_T\,I_A = 190\times 25 = \ans{\SI{4750}{W}} && \text{전기자 �
 \end{align*}
 
 \stp{확인}
-\emph{전력 수지.} $P_\text{in}-P_\text{dev} = 4750 - 4500 = \SI{250}{W}$. 이것은 저항의 열 $R_AI_A^2 = 0.4\times25^2 = \SI{250}{W}$, 또 $(V_T-E_A)\,I_A = 10\times25 = \SI{250}{W}$와 같다. 회로 식 양변에 $I_A$를 곱한 $V_TI_A = R_AI_A^2 + E_AI_A$ 그대로이다.
-
-\emph{해석.} $V_T > E_A$이므로 전류가 기계 쪽으로 밀려 들어가고, 기계는 전동기이다(레일 막대의 $u<u_\text{무부하}$와 같은 자리). 단자 전압 \SI{190}{V} 가운데 \SI{180}{V}(약 \SI{95}{\percent})를 역기전력이 받고 저항은 \SI{10}{V}만 받는다. 잘 만든 전동기에서 $E_A$가 $V_T$에 가까운 까닭은 $R_A$가 작기 때문이다.
+\Pfourlead{전력 수지.} $P_\text{in}-P_\text{dev} = 4750 - 4500 = \SI{250}{W}$는 저항의 열 $R_AI_A^2 = 0.4\times25^2 = \SI{250}{W}$, 또 $(V_T-E_A)I_A = 10\times25 = \SI{250}{W}$와 같다. 회로 식에 $I_A$를 곱한 $V_TI_A = R_AI_A^2 + E_AI_A$ 그대로이다.
+\Pfourlead{해석.} $V_T > E_A$이므로 전류가 기계 쪽으로 밀려 들어가 전동기이다(레일 막대의 $u<u_\text{무부하}$와 같은 자리). \SI{190}{V} 가운데 \SI{180}{V}(약 \SI{95}{\percent})를 역기전력이, \SI{10}{V}만 저항이 받는다. $R_A$가 작기 때문이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 5. 출력과 효율}
-
-\begin{problem}{문제}
-회전 손실이 \SI{150}{W}라면 출력과 효율은?
-\end{problem}
+\Pfourq{회전 손실이 \SI{150}{W}라면 출력과 효율은?}
 \given{$P_\text{in}=\SI{4750}{W}$(전기자만), $P_\text{dev}=\SI{4500}{W}$, 회전 손실 $P_\text{rot}=\SI{150}{W}$}{$P_\text{out}$, $\eta$}
 
 \stp{쓸 식}
-\textbf{회전 손실}(rotational loss)은 축이 도는 것만으로 생기는 손실이다. 교재에 따르면 베어링 마찰, 회전자가 공기를 휘젓는 바람 손실, 그리고 도는 철심 속에서 자기장이 뒤집히며 생기는 철 손실(히스테리시스와 와전류, \ref{F2:hysteresis}, \ref{F2:eddy}절)이 여기에 든다. 발생 전력 $P_\text{dev}$는 축으로 넘어간 전력이고, 그중 회전 손실을 빼고 남은 것이 축 끝에서 짐에 나가는 출력이다(에너지 보존, \ref{F1:eff}절). 효율은 $\eta = P_\text{out}/P_\text{in}$ (15.6)이다.
+\textbf{회전 손실}(rotational loss)은 축이 도는 것만으로 생기는 손실이다. 교재에 따르면 베어링 마찰, 공기를 휘젓는 바람 손실, 도는 철심 속에서 자기장이 뒤집히며 생기는 철 손실(\ref{F2:hysteresis}, \ref{F2:eddy}절)이 여기에 든다. 축으로 넘어간 $P_\text{dev}$에서 이것을 빼면 축 끝에서 짐에 나가는 출력이다(에너지 보존, \ref{F1:eff}절). 효율은 $\eta = P_\text{out}/P_\text{in}$ (15.6).
 
 \stpd{계산}
 \begin{align*}
-P_\text{out} &= P_\text{dev} - P_\text{rot} = 4500 - 150 = \ans{\SI{4350}{W}} && \text{축에서 회전 손실을 뺌}\\
+P_\text{out} &= P_\text{dev} - P_\text{rot} = 4500 - 150 = \ans{\SI{4350}{W}} && \text{회전 손실을 뺌}\\
 \eta &= \frac{P_\text{out}}{P_\text{in}} = \frac{4350}{4750} = 0.9158 = \ans{\SI{91.6}{\percent}} && \text{효율의 정의}
 \end{align*}
 
 \stp{확인}
-\emph{두 단계 효율의 곱.} 전력은 두 관문을 지난다. 전기 관문(저항)에서 $P_\text{dev}/P_\text{in} = E_AI_A/(V_TI_A) = E_A/V_T = 180/190$이 남고, 기계 관문(회전 손실)에서 $P_\text{out}/P_\text{dev} = 4350/4500$이 남는다.
-\[
-\eta = \frac{P_\text{dev}}{P_\text{in}}\times\frac{P_\text{out}}{P_\text{dev}} = \frac{180}{190}\times\frac{4350}{4500} = 0.9474\times0.9667 = 0.9158 .
-\]
-같은 \SI{91.6}{\percent}이다. 첫째 인수가 레일 막대의 효율 $e_A/V_T$와 같은 꼴이다.
-
-\emph{손실 합.} $250 + 150 = \SI{400}{W} = 4750 - 4350$. 들어온 것 $=$ 나간 것 $+$ 손실(그림~\ref{P4:fig:flowdc}).
-
-\emph{계자를 넣으면.} 이 효율은 전기자 입력만 센 값이다. 계자 회로에도 전력 $P_F = V_FI_F$가 들어가므로 기계 전체의 효율은 $\eta = 4350/(4750 + P_F)$로 더 작다. 예를 들어 계자에 \SI{100}{W}가 든다고 가정하면 $4350/4850 = \SI{89.7}{\percent}$이다(\ref{F1:eff}절: 입력에는 들어간 것을 모두 넣는다).
+\Pfourlead{두 관문의 곱.} 전력은 전기 관문(저항)에서 $P_\text{dev}/P_\text{in} = E_A/V_T = 180/190$이 남고, 기계 관문(회전 손실)에서 $P_\text{out}/P_\text{dev} = 4350/4500$이 남는다. $\eta = \tfrac{180}{190}\times\tfrac{4350}{4500} = 0.9474\times0.9667 = 0.9158$. 같은 \SI{91.6}{\percent}이고, 첫 인수는 레일 막대의 $e_A/V_T$와 같은 꼴이다.
+\Pfourlead{손실 합.} $250 + 150 = \SI{400}{W} = 4750 - 4350$(그림~\ref{P4:fig:flowdc}).
+\Pfourlead{계자를 넣으면.} 계자에도 $P_F = V_FI_F$가 들어가므로 기계 전체 효율은 $4350/(4750+P_F)$로 더 작다. 예를 들어 $P_F=\SI{100}{W}$라고 가정하면 $4350/4850 = \SI{89.7}{\percent}$이다(\ref{F1:eff}절: 입력에는 들어간 것을 모두 넣는다).
 
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small]
@@ -816,45 +665,37 @@ P_\text{out} &= P_\text{dev} - P_\text{rot} = 4500 - 150 = \ans{\SI{4350}{W}} &&
   \node[anchor=north] at (2.4,-0.85) {열 $R_AI_A^2=\SI{250}{W}$};
   \node[anchor=north] at (5.2,-0.85) {회전 손실 \SI{150}{W}};
 \end{tikzpicture}
-\Pfourcap{회전 직류기의 전력 흐름(전기자만). 손실 띠는 눈에 보이도록 실제 비율보다 두껍게 그렸다.}\label{P4:fig:flowdc}
+\Pfourcap{회전 직류기의 전력 흐름(전기자만). 손실 띠는 보이도록 실제 비율보다 두껍게 그렸다.}\label{P4:fig:flowdc}
 \end{center}
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 6. 출력 토크}
-
-\begin{problem}{문제}
-축에서 실제로 나오는 출력 토크 $T_\text{out}$은 발생 토크와 같은가?
-\end{problem}
+\Pfourq{축에서 실제로 나오는 출력 토크 $T_\text{out}$은 발생 토크와 같은가?}
 \given{$P_\text{out}=\SI{4350}{W}$, $\omega_m=\SI{120}{rad/s}$, $T_\text{dev}=\SI{37.5}{N.m}$, $P_\text{rot}=\SI{150}{W}$}{$T_\text{out}$}
 
 \stp{쓸 식}
-출력 전력과 출력 토크는 $P_\text{out} = T_\text{out}\,\omega_m$ (15.2)로 이어진다. 이것을 $T_\text{out}$에 대해 푼다.
+출력 전력과 출력 토크는 $P_\text{out} = T_\text{out}\,\omega_m$ (15.2)로 이어진다. $T_\text{out}$에 대해 푼다.
 
 \stpd{계산}
-\begin{align*}
-T_\text{out} &= \frac{P_\text{out}}{\omega_m} = \frac{4350}{120} = \ans{\SI{36.25}{N.m}} && \text{(15.2)를 } T_\text{out} \text{에 대해 풂}
-\end{align*}
-\textsf{\bfseries 단위:} $\si{W}/(\si{rad/s}) = (\si{N.m/s})\cdot\si{s} = \si{N.m}$.
+\[
+T_\text{out} = \frac{P_\text{out}}{\omega_m} = \frac{4350}{120} = \ans{\SI{36.25}{N.m}}\qquad\bigl(\si{W}/(\si{rad/s}) = \si{N.m/s}\cdot\si{s} = \si{N.m}\bigr).
+\]
 
 \stp{확인: 손실을 토크로 바꾸는 둘째 길}
-회전 손실도 같은 각속도에서 일어나므로 $P=T\omega$로 \textbf{손실 토크}로 바꿀 수 있다. 축을 거꾸로 잡아당기는 이 토크만큼 발생 토크가 깎인다.
+회전 손실도 같은 각속도에서 일어나므로 $P=T\omega$로 \textbf{손실 토크}로 바꾼다. 축을 거꾸로 잡아당기는 이 토크만큼 발생 토크가 깎인다.
 \begin{align*}
 T_\text{손실} &= \frac{P_\text{rot}}{\omega_m} = \frac{150}{120} = \SI{1.25}{N.m} && P=T\omega \text{를 손실에 적용}\\
 T_\text{out} &= T_\text{dev} - T_\text{손실} = 37.5 - 1.25 = \SI{36.25}{N.m} && \text{같은 답}
 \end{align*}
-두 길이 같은 까닭은 $P_\text{out} = P_\text{dev} - P_\text{rot}$의 모든 항이 같은 $\omega_m$을 곱한 꼴이기 때문이다. 양변을 $\omega_m$으로 나누면 $T_\text{out} = T_\text{dev} - T_\text{손실}$이 된다.
-
-\emph{해석.} 출력 토크는 발생 토크보다 \SI{1.25}{N.m}(약 \SI{3}{\percent}) 작다. 자기력이 회전자에 주는 토크 가운데 일부가 마찰, 바람, 철 손실을 이기는 데 쓰이고, 나머지만 축 끝의 짐에 전해진다.
+두 길이 같은 까닭은 $P_\text{out} = P_\text{dev} - P_\text{rot}$의 모든 항이 같은 $\omega_m$을 곱한 꼴이어서, 양변을 $\omega_m$으로 나누면 $T_\text{out} = T_\text{dev} - T_\text{손실}$이 되기 때문이다.
+\Pfourlead{해석.} 출력 토크는 발생 토크보다 \SI{1.25}{N.m}(약 \SI{3}{\percent}) 작다. 자기력이 회전자에 주는 토크 가운데 일부가 마찰, 바람, 철 손실을 이기는 데 쓰이고 나머지만 짐에 전해진다.
 
 % ---------------------------------------------------------------------
 \subsubsection{물음 7. 자화 곡선 표 읽기}
-
-\begin{problem}{문제}
-아래 표는 이 직류기를 \SI{1000}{rpm}으로 돌리며 계자 전류 $I_F$에 따라 잰 역기전력(자화 곡선)이다. 계자 전류가 \SI{2}{A}일 때 \SI{1500}{rpm}에서의 역기전력은? 또 표에서 무엇을 더 읽을 수 있는가?
-\end{problem}
+\Pfourq{아래 표는 이 직류기를 \SI{1000}{rpm}으로 돌리며 계자 전류 $I_F$에 따라 잰 역기전력(자화 곡선)이다. $I_F=\SI{2}{A}$일 때 \SI{1500}{rpm}에서의 역기전력은? 표에서 무엇을 더 읽을 수 있는가?}
 
 \begin{center}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lccccc@{}}
 \toprule
 $I_F$ (\si{A}) & 0 & 1 & 2 & 3 & 4\\
@@ -863,89 +704,90 @@ $E_A$ (\si{V}), \SI{1000}{rpm} & 8 & 100 & \textbf{180} & 220 & 240\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-\given{표(\SI{1000}{rpm}), $I_F=\SI{2}{A}$, $n_m=\SI{1500}{rpm}$}{$E_A$ (\SI{1500}{rpm})}
+\given{표(\SI{1000}{rpm}), $I_F=\SI{2}{A}$, $n_m=\SI{1500}{rpm}$}{$E_A$(\SI{1500}{rpm})}
 
 \stp{쓸 식}
-$E_A = K\phi\,\omega_m$ (15.15)에서 $K$는 감은 방법으로 정해진 상수이고, 극당 자속 $\phi$는 계자 전류 $I_F$가 정한다(3부: 자속은 계자 전류로만 정해진다고 본다). 그러니 $I_F$가 같으면 $K\phi$가 같고, $E_A$는 $\omega_m$에, 곧 회전수에 비례한다. 한 줄씩 보인다.
+$E_A = K\phi\,\omega_m$에서 $K$는 감은 방법으로 정해진 상수이고, 극당 자속 $\phi$는 계자 전류가 정한다(3부: 자속은 계자 전류로만 정해진다고 본다). 그러니 $I_F$가 같으면 $K\phi$가 같고 $E_A$는 회전수에 비례한다.
 \[
-\frac{E_A}{E_{A0}} = \frac{K\phi\,\omega_m}{K\phi\,\omega_{m0}} = \frac{\omega_m}{\omega_{m0}} = \frac{2\pi n_m/60}{2\pi n_{m0}/60} = \frac{n_m}{n_{m0}} \qquad(I_F\text{가 같을 때}). \tag{15.19}
+\frac{E_A}{E_{A0}} = \frac{K\phi\,\omega_m}{K\phi\,\omega_{m0}} = \frac{2\pi n_m/60}{2\pi n_{m0}/60} = \frac{n_m}{n_{m0}} \qquad(I_F\text{가 같을 때}). \tag{15.19}
 \]
-둘째 등호는 같은 $K\phi$를 지운 것, 넷째 등호는 (15.3) $\omega_m = 2\pi n_m/60$을 넣고 $2\pi/60$을 지운 것이다.
+첫 등호 뒤에 같은 $K\phi$를 지우고, (15.3) $\omega_m=2\pi n_m/60$을 넣어 $2\pi/60$을 지웠다.
 
 \stpd{계산}
 \begin{align*}
 E_{A0} &= \SI{180}{V} && \text{표의 } I_F=\SI{2}{A} \text{ 칸 (\SI{1000}{rpm})}\\
-E_A &= E_{A0}\,\frac{n_m}{n_{m0}} = 180\times\frac{1500}{1000} = 180\times1.5 = \ans{\SI{270}{V}} && \text{(15.19)}
+E_A &= 180\times\frac{1500}{1000} = 180\times1.5 = \ans{\SI{270}{V}} && \text{(15.19)}
 \end{align*}
 
 \stp{확인 1: $K\phi$를 거치는 다른 길}
-\SI{1000}{rpm}은 $\omega_{m0} = 2\pi\times1000/60 = \SI{104.72}{rad/s}$이므로 $I_F=\SI{2}{A}$에서 $K\phi = 180/104.72 = \SI{1.719}{V.s/rad}$이다. \SI{1500}{rpm}은 $\omega_m = \SI{157.08}{rad/s}$이므로 $E_A = 1.719\times157.08 \approx \SI{270}{V}$. 같다.
+\SI{1000}{rpm}은 $\omega_{m0} = 2\pi\times1000/60 = \SI{104.72}{rad/s}$이므로 $I_F=\SI{2}{A}$에서 $K\phi = 180/104.72 = \SI{1.719}{V.s/rad}$이다. \SI{1500}{rpm}은 $\SI{157.08}{rad/s}$이므로 $E_A = 1.719\times157.08 \approx \SI{270}{V}$. 같다.
 
 \stp{확인 2: 계자 전류에는 왜 비례하지 않나}
-표에서 $I_F$를 \SI{1}{A}에서 \SI{2}{A}로 두 배로 해도 $E_A$는 \SI{100}{V}에서 \SI{180}{V}로, 두 배(\SI{200}{V})가 되지 않는다. 이것을 곧바로 ``철이 포화되었기 때문''이라고 하면 \textbf{틀린 추론}이다. 두 가지를 갈라 보아야 한다.
+$I_F$를 \SI{1}{A}에서 \SI{2}{A}로 두 배로 해도 $E_A$는 \SI{100}{V}에서 \SI{180}{V}로, 두 배(\SI{200}{V})가 되지 않는다. 이것을 곧바로 ``철이 포화되었기 때문''이라고 하면 \textbf{틀린 추론}이다. 두 가지를 갈라 보아야 한다.
 
-\emph{(가) 원점을 지나지 않는다: 잔류 자기.} $I_F=0$인데도 $E_A=\SI{8}{V}$이다. 계자 극은 철이고, 철은 한 번 자화되면 $H=0$이 되어도 자속 밀도 $B_r$이 남는다(히스테리시스, \ref{F2:hysteresis}절). 그 \textbf{잔류 자속} $\phi_r$이 돌면서 $E_A = K\phi_r\,\omega_m = \SI{8}{V}$를 만든다($K\phi_r = 8/104.72 = \SI{0.076}{V.s/rad}$). 곡선이 원점이 아니라 \SI{8}{V}에서 출발하므로, 곡선이 완전히 \emph{직선}이라도 $I_F$를 두 배로 하면 $E_A$는 두 배가 되지 않는다. 처음 구간의 기울기(\SI{92}{V/A})로 직선을 그으면 $I_F=\SI{2}{A}$에서 $8 + 92\times2 = \SI{192}{V}$이다.
+\Pfourlead{(가) 원점을 지나지 않는다: 잔류 자기.} $I_F=0$인데 $E_A=\SI{8}{V}$이다. 계자 극은 철이고, 철은 한 번 자화되면 $H=0$이어도 자속 밀도 $B_r$이 남는다(히스테리시스, \ref{F2:hysteresis}절). 이 \textbf{잔류 자속} $\phi_r$이 돌며 $E_A = K\phi_r\,\omega_m = \SI{8}{V}$를 만든다($K\phi_r = 8/104.72 = \SI{0.076}{V.s/rad}$). 곡선이 \SI{8}{V}에서 출발하므로, 곡선이 완전한 \textbf{직선}이어도 $I_F$를 두 배로 하면 $E_A$는 두 배가 되지 않는다. 처음 구간 기울기 \SI{92}{V/A}로 직선을 그으면 $I_F=\SI{2}{A}$에서 $8 + 92\times2 = \SI{192}{V}$이다.
 
-\emph{(나) 기울기가 줄어든다: 포화.} 실제 값은 \SI{192}{V}가 아니라 \SI{180}{V}이다. 직선에서 벗어난 이 \SI{12}{V}가 포화의 몫이다. 포화의 증거는 ``두 배가 아니다''가 아니라 \textbf{구간마다의 기울기가 줄어드는 것}이다. 표에서 계산한다.
+\Pfourlead{(나) 기울기가 줄어든다: 포화.} 실제 값은 \SI{192}{V}가 아니라 \SI{180}{V}이다. 직선에서 처진 이 \SI{12}{V}가 포화의 몫이다. 포화의 증거는 ``두 배가 아니다''가 아니라 \textbf{구간 기울기가 줄어드는 것}이다.
 \begin{center}
-\renewcommand{\arraystretch}{1.25}
+\renewcommand{\arraystretch}{1.2}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 구간 $I_F$ (\si{A}) & $0\to1$ & $1\to2$ & $2\to3$ & $3\to4$\\
 \midrule
-기울기 $\Delta E_A/\Delta I_F$ (\si{V/A}) & $\dfrac{100-8}{1}=92$ & $\dfrac{180-100}{1}=80$ & $\dfrac{220-180}{1}=40$ & $\dfrac{240-220}{1}=20$\\
+$E_A$ 늘어난 양 (\si{V}) & $100-8$ & $180-100$ & $220-180$ & $240-220$\\
+기울기 $\Delta E_A/\Delta I_F$ (\si{V/A}) & 92 & 80 & 40 & 20\\
 \bottomrule
 \end{tabular}
 \end{center}
-기울기가 $92\to80\to40\to20$으로 줄어든다. 계자 전류를 같은 \SI{1}{A}씩 늘려도 늘어나는 자속이 점점 작아진다. 철 속 자기 구역이 거의 다 정렬되어 $B$-$H$ 곡선이 눕는 것(\ref{F2:saturation}절)이 자화 곡선에 그대로 나타난 것이다. \SI{1}{A}\,--\,\SI{2}{A}는 포화가 막 시작되는 곳이고, \SI{3}{A}를 넘으면 뚜렷이 포화되었다.
+같은 \SI{1}{A}를 늘려도 늘어나는 역기전력(곧 자속)이 $92\to80\to40\to20$으로 줄어든다. 철 속 자기 구역이 거의 다 정렬되어 $B$-$H$ 곡선이 눕는 것(\ref{F2:saturation}절)이 그대로 나타난 것이다. \SI{1}{A}\,--\,\SI{2}{A}는 포화가 막 시작되는 곳이고, \SI{2}{A}를 넘으면 뚜렷하다.
 
 \begin{center}
 \begin{tikzpicture}
-\begin{axis}[width=10cm,height=6.2cm,xmin=0,xmax=4.6,ymin=0,ymax=380,axis lines=left,
-  xlabel={\small 계자 전류 $I_F$ (\si{A})},ylabel={\small 역기전력 $E_A$ (\si{V})},xtick={0,1,2,3,4},ytick={0,8,100,180,240,270,360},
+\begin{axis}[width=9.6cm,height=5.6cm,xmin=0,xmax=4.6,ymin=0,ymax=380,axis lines=left,
+  xlabel={\small 계자 전류 $I_F$ (\si{A})},ylabel={\small 역기전력 $E_A$ (\si{V})},xtick={0,1,2,3,4},ytick={0,100,180,240,270,360},
   ticklabel style={font=\scriptsize},clip=false]
-  \addplot[colE,very thick,smooth,mark=*,mark size=1.6pt] coordinates {(0,8)(1,100)(2,180)(3,220)(4,240)};
-  \addplot[colE!50,very thick,dashed,smooth,mark=o,mark size=1.6pt] coordinates {(0,12)(1,150)(2,270)(3,330)(4,360)};
+  \addplot[colE,very thick,mark=*,mark size=1.6pt] coordinates {(0,8)(1,100)(2,180)(3,220)(4,240)};
+  \addplot[colE!50,very thick,dashed,mark=o,mark size=1.6pt] coordinates {(0,12)(1,150)(2,270)(3,330)(4,360)};
   \addplot[gray,densely dotted,thick,domain=0:2.6]{8+92*x};
   \fill[colK] (axis cs:2,270) circle (2pt);
   \draw[colK,thick,-{Stealth}] (axis cs:2,186)--(axis cs:2,262);
-  \node[colK,font=\scriptsize,anchor=east] at (axis cs:1.97,228) {$\times1.5$};
+  \node[colK,font=\scriptsize,anchor=east] at (axis cs:1.95,205) {$\times1.5$};
   \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:4.05,240) {\SI{1000}{rpm}};
   \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:4.05,360) {\SI{1500}{rpm}};
   \node[font=\scriptsize\sffamily,anchor=west,gray!70!black] at (axis cs:2.62,247) {직선 + 잔류};
-  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:2.08,170) {\SI{180}{V} (직선이면 \SI{192}{V})};
-  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:0.12,30) {잔류 자기: \SI{8}{V}};
+  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:2.1,168) {\SI{180}{V} (직선이면 \SI{192}{V})};
+  \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:0.6,25) {잔류 자기: $I_F=0$에서 \SI{8}{V}};
+  \draw[thin,-{Stealth}] (axis cs:0.6,23)--(axis cs:0.07,9);
 \end{axis}
 \end{tikzpicture}
-\Pfourcap{표의 자화 곡선(실선, \SI{1000}{rpm})과 그것을 1.5배 한 \SI{1500}{rpm} 곡선(파선). 점선은 처음 기울기로 그은 직선. 실선이 점선 아래로 처지는 것이 포화이고, 원점이 아니라 \SI{8}{V}에서 시작하는 것이 잔류 자기이다.}\label{P4:fig:mag}
+\Pfourcap{표의 자화 곡선(실선, \SI{1000}{rpm}, 잰 점을 이음)과 그것을 1.5배 한 \SI{1500}{rpm} 곡선(파선). 점선은 처음 기울기로 그은 직선. 실선이 점선 아래로 처지는 것이 포화, 원점이 아니라 \SI{8}{V}에서 시작하는 것이 잔류 자기이다.}\label{P4:fig:mag}
 \end{center}
 
-\emph{해석.} 정리하면 역기전력은 \textbf{속도에는 정확히 비례하고}(같은 $K\phi$), \textbf{계자 전류에는 비례하지 않는다}(잔류 자기로 원점을 지나지 않고, 포화로 기울기가 준다). \SI{1500}{rpm} 곡선은 \SI{1000}{rpm} 곡선의 모든 점을 세로로 1.5배 한 것이다(그림~\ref{P4:fig:mag}).
+\Pfourlead{해석.} 역기전력은 \textbf{속도에는 정확히 비례하고}(같은 $I_F$면 같은 $K\phi$), \textbf{계자 전류에는 비례하지 않는다}(잔류 자기로 원점을 지나지 않고, 포화로 기울기가 준다). \SI{1500}{rpm} 곡선은 \SI{1000}{rpm} 곡선의 모든 점을 세로로 1.5배 한 것이다.
 
 % ---------------------------------------------------------------------
 \subsubsection{풀이 전략 요약: 회전 직류기}\label{P4:strategy:dc}
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.3}
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X@{}}
 \toprule
 문제에 나온 것 & 쓸 식과 순서\\
 \midrule
-$K\phi$와 속도 & $E_A=K\phi\,\omega_m$. rpm이면 먼저 $\omega_m=2\pi n_m/60$. $K\phi$에 단위 \si{V.s/rad}$=$\si{N.m/A}\\
+$K\phi$와 속도 & $E_A=K\phi\,\omega_m$. rpm이면 먼저 $\omega_m=2\pi n_m/60$. $K\phi$의 단위는 \si{V.s/rad} $=$ \si{N.m/A}\\
 $K\phi$와 전류 & $T_\text{dev}=K\phi\,I_A$\\
 단자 전압 & KVL: 전동기 $V_T=E_A+R_AI_A$ ($V_T>E_A$)\\
 전력 & $P_\text{in}=V_TI_A$(무엇을 넣었는지 밝힌다) $\to$ $-R_AI_A^2$ $\to$ $P_\text{dev}=E_AI_A=T_\text{dev}\omega_m$ $\to$ $-P_\text{rot}$ $\to$ $P_\text{out}$\\
 출력 토크 & $T_\text{out}=P_\text{out}/\omega_m$ 또는 $T_\text{dev}-P_\text{rot}/\omega_m$\\
-자화 곡선 표 & 같은 $I_F$ 칸을 읽고 $E_A\propto n_m$ (15.19). 다른 $I_F$로는 비례시키지 않는다\\
-확인 & 두 길의 $P_\text{dev}$, 수지 합, $\eta=(E_A/V_T)\times(P_\text{out}/P_\text{dev})$, 단위\\
+자화 곡선 표 & 같은 $I_F$ 칸을 읽고 $E_A\propto n_m$ (15.19). 다른 $I_F$로는 비례시키지 않는다. 포화는 기울기로 판단\\
+확인 & 두 길의 $P_\text{dev}$, 수지의 합, $\eta=(E_A/V_T)(P_\text{out}/P_\text{dev})$, 단위\\
 \bottomrule
 \end{tabularx}
 \end{center}
 
 \begin{key}
 정류자 덕분에 회전 직류기도 직류 회로처럼 푼다.\\
-$E_A=K\phi\,\omega_m$, \ $T_\text{dev}=K\phi\,I_A$: 같은 $K\phi$가 전압과 토크를, 그래서 $E_AI_A=T_\text{dev}\,\omega_m$을 만든다.\\
+같은 $K\phi$가 전압($E_A=K\phi\,\omega_m$)과 토크($T_\text{dev}=K\phi\,I_A$)를 정하고, 그래서 $E_AI_A=T_\text{dev}\,\omega_m$이다.\\
 전류는 힘을, 움직임은 전압을 만든다.
 \end{key}
