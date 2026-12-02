@@ -537,10 +537,10 @@ $f=ilB$와 $e=Blu$ 모두 $B$에 비례한다. 그러니 전동기를 세게 만
   \node[font=\sffamily\scriptsize] at (-1.0,1.75) {$N$번};
   \draw[<->] (5.3,1.62)--(5.3,1.98); \node[anchor=west] at (5.4,1.8) {$g$};
   \node[colE] at (2.5,3.0) {$\Phi$};
-  \node[colE,font=\sffamily\scriptsize] at (2.5,1.8) {중심 길이 $l_\text{Fe}$ (점선)};
+  \node[colE,font=\sffamily\scriptsize,align=center] at (2.6,1.8) {중심 길이 $l_\text{Fe}$\\(점선)};
   \node[font=\sffamily\scriptsize] at (2.5,-0.3) {단면적 $A$};
   \end{scope}
-  \begin{scope}[xshift=8.6cm,yshift=0.6cm]
+  \begin{scope}[xshift=9.3cm,yshift=0.6cm]
   \draw[thick] (0,0)--(0,0.8); \draw[thick] (0,1.6)--(0,2.4);
   \draw[thick] (0,1.2) circle (0.4);
   \node at (0,1.42) {\scriptsize$+$}; \node at (0,0.98) {\scriptsize$-$};
@@ -832,9 +832,9 @@ $B$가 바뀌는 쇳덩어리를 생각한다(돌고 있는 회전자 철심의 
   \foreach \x in {0.75,1.2,1.65} \foreach \y in {1.05,1.5,1.95} \node[colE!70] at (\x,\y) {\scriptsize$\odot$};
   \draw[colI!80!black,very thick,FTmark=0.12,FTmark=0.62,rounded corners=4pt] (0.3,2.4)--(2.1,2.4)--(2.1,0.6)--(0.3,0.6)--cycle;
   \draw[<->] (0,-0.25)--(2.4,-0.25); \node[fill=white,inner sep=1pt] at (1.2,-0.25) {$t$};
-  \node[font=\sffamily\scriptsize,align=center] at (1.2,-0.8) {통쇠: 큰 고리\\뜨겁다};
+  \node[font=\sffamily\scriptsize,align=center] at (1.2,-1.1) {통쇠\\큰 고리};
   \end{scope}
-  \begin{scope}[xshift=4.0cm]
+  \begin{scope}[xshift=3.6cm]
   \foreach \k in {0,...,5} {
     \fill[gray!25] ({0.4*\k},0) rectangle ({0.4*\k+0.34},3.0);
     \draw ({0.4*\k},0) rectangle ({0.4*\k+0.34},3.0);
@@ -843,9 +843,9 @@ $B$가 바뀌는 쇳덩어리를 생각한다(돌고 있는 회전자 철심의 
     \draw[colI!80!black,thick,FTmark=0.3,rounded corners=2pt] ({0.4*\k+0.07},2.45)--({0.4*\k+0.27},2.45)--({0.4*\k+0.27},0.55)--({0.4*\k+0.07},0.55)--cycle;
   }
   \draw[<->] (0,-0.25)--(0.34,-0.25); \node[anchor=west,font=\scriptsize] at (0.38,-0.25) {$t/n$};
-  \node[font=\sffamily\scriptsize,align=center] at (1.2,-0.8) {얇은 판(사이에 절연): 좁은 고리\\손실은 $1/n^2$};
+  \node[font=\sffamily\scriptsize,align=center] at (1.2,-1.1) {얇은 판 $n$장\\좁은 고리};
   \end{scope}
-\end{tikzpicture}
+\end{tikzpicture}\par\smallskip
 {\scriptsize\sffamily $\odot$: $B$는 지면 밖. $B$가 커지는 순간 와전류는 시계 방향\\(렌츠: 고리 안에 지면 안쪽 자속을 만든다).}
 \end{minipage}
 
