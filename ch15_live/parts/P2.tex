@@ -471,8 +471,8 @@ $V_T$를 한 번에 걸지 않고 두 번에 나누어 건다고 하자. 먼저 
 앞 절의 운동 방정식에 짐의 힘을 더한다.
 \begin{derive}[짐이 있을 때의 운동 방정식]
 \Ptwostep{1. 뉴턴 제2법칙} 알짜힘은 $f-F_\text{짐}$: \quad $m\,\dfrac{du}{dt}=f-F_\text{짐}$.
-\Ptwostep{2. $f$를 속도로, $(Bl)^2/R_A$를 묶어 냄} \ref{P2:time}절 4단계와 같이 $f=\frac{(Bl)^2}{R_A}(\Ptwonl-u)$이고, $F_\text{짐}=\frac{(Bl)^2}{R_A}\cdot\frac{R_AF_\text{짐}}{(Bl)^2}$으로 쓴다.
-\[ m\,\frac{du}{dt}=\frac{(Bl)^2}{R_A}\Bigl(\Ptwonl-\frac{R_AF_\text{짐}}{(Bl)^2}-u\Bigr). \]
+\Ptwostep{2. $f$를 속도로, $(Bl)^2/R_A$를 묶어 냄} \ref{P2:time}절 4단계와 같이 $f$를 속도로 쓰고, $F_\text{짐}$도 같은 묶음 $(Bl)^2/R_A$을 앞에 꺼내 쓴다.
+\[ m\,\frac{du}{dt}=\frac{(Bl)^2}{R_A}(\Ptwonl-u)-\frac{(Bl)^2}{R_A}\cdot\frac{R_AF_\text{짐}}{(Bl)^2}=\frac{(Bl)^2}{R_A}\Bigl(\Ptwonl-\frac{R_AF_\text{짐}}{(Bl)^2}-u\Bigr). \]
 \Ptwostep{3. 양변을 $m$으로 나누고 새 이름을 붙인다} \;$\dfrac{du}{dt}=\dfrac{u^\ast-u}{\tau}$, \quad $u^\ast\equiv\Ptwonl-\dfrac{R_A\,F_\text{짐}}{(Bl)^2}$.
 \end{derive}
 짐이 없을 때와 \textbf{똑같은 모양}이다. $\Ptwonl$ 자리에 $u^\ast$가 들어갔을 뿐이다. 그러니 같은 풀이(\ref{P2:time}절)에 따라 막대는 어떤 속도에서 출발하든 같은 시간 상수 $\tau$로 $u^\ast$에 다가간다. 말로 하면 이렇다. 막대가 $u^\ast$보다 느리면 역기전력이 작아 전류가 크고, 자기력이 짐보다 커서 빨라진다. $u^\ast$보다 빠르면 반대로 자기력이 짐보다 작아 느려진다. 어느 쪽으로 벗어나도 되돌아오므로 $u^\ast$는 \textbf{안정한} 자리다. 짐을 건 순간 막대가 ``조금 느려져 전류가 다시 흐르는'' 것이 바로 이 되먹임이다.
@@ -796,7 +796,7 @@ $R_\text{th}=\SI{10}{k\ohm}$(가정)일 때 $v_\text{잰}/e$는 $R_\text{in}=\SI
 \end{derive}
 힘의 화살표는 둘 다 위지만 도체가 원통의 반대편으로 옮겨 갔으므로 돌리는 방향은 반대다. 원통을 기준으로 말하면 $B$의 반지름 방향 성분(N극 밑 안쪽, S극 밑 바깥쪽)의 부호가 뒤집혀 접선 방향의 힘도 뒤집혔다. 전류를 $\odot$로 바꾸면 (가)가 시계, (나)가 반시계가 된다. 영상 15-2처럼 N극을 위에 두고($\vec B=-B\,\Ptwoy$) 전류를 $\odot$($\vec l=l\,\Ptwoz$)로 잡으면, 꼭대기($\vec r=r\,\Ptwoy$)의 힘은 $i\,l\Ptwoz\times(-B\Ptwoy)=ilB\,\Ptwox$, 토크는 $r\Ptwoy\times ilB\Ptwox=-rilB\,\Ptwoz$로 \textbf{시계}다. 영상의 ``북극 밑에서 시계 방향''이 이 경우다. 시계냐 반시계냐는 극의 배치와 전류 방향이 정하고, \textbf{바뀌지 않는 것은, 전류 방향을 그대로 두면 N극 밑과 S극 밑에서 돌림 방향이 반대라는 사실}이다. 두 극 사이에서는 공기 틈 $B$가 거의 $0$이라 힘도 거의 없다.
 
-이대로라면 원통은 반 바퀴는 이쪽으로, 반 바퀴는 저쪽으로 밀려 제자리에서 흔들릴 뿐이다. 3부는 바로 이 질문에서 출발한다.
+이대로라면 원통은 반 바퀴마다 반대로 밀려 제자리에서 흔들릴 뿐이다. 3부는 이 질문에서 출발한다.
 \begin{key}
 반 바퀴마다 힘이 뒤집히는데, 어떻게 한 방향으로 계속 돌게 할까?
 \end{key}
