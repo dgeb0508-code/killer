@@ -214,7 +214,7 @@ $f_\theta=i\,l\,B_g$에서 전류가 $\odot$이면 $\vec l$의 부호가 바뀌�
 $\sum_k B_g(\theta_k)$는 회전자로 들어가는 자속에서 나가는 자속을 뺀 것에 비례하고, 들어간 자속은 모두 나오므로 $0$이다. 곧 \textbf{같은 방향 전류에서는 S극 아래 도체들이 N극 아래 도체들의 토크를 깎아 먹는다}. S극 아래 도체의 전류만 뒤집으면 모든 항이 $+$가 된다(그림~\ref{P3:fig:poles} 가운데, 오른쪽).
 
 \begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small,>=Stealth,scale=0.74]
+\begin{tikzpicture}[font=\small,>=Stealth,scale=0.78]
   \begin{scope}
     \fill[gray!30,even odd rule] (0,0) circle (2.0) (0,0) circle (1.7);
     \fill[colN!75] (-30:1.4) arc[start angle=-30,end angle=30,radius=1.4] -- (30:1.7) arc[start angle=30,end angle=-30,radius=1.7] -- cycle;
@@ -227,9 +227,9 @@ $\sum_k B_g(\theta_k)$는 회전자로 들어가는 자속에서 나가는 자�
        \draw[colF,thick,->] ($(\a:1.02)+(\a+90:0.16)$) -- ++(\a+90:0.34);}
     \foreach \a in {90,270} \draw[gray,thick] (\a:1.02) circle (0.13);
     \draw[->,thick,colK] (60:0.42) arc[start angle=60,end angle=150,radius=0.42];
-    \node[font=\sffamily\scriptsize,align=center] at (0,-2.45) {(가) 2극: N 아래 $\otimes$, S 아래 $\odot$\\ 모두 반시계 (빈 원: 극 사이, 힘 없음)};
+    \node[font=\sffamily\scriptsize,align=center,text width=4.6cm] at (0,-2.55) {(가) 2극: N 아래 $\otimes$, S 아래 $\odot$, 모두 반시계 (빈 원: 극 사이)};
   \end{scope}
-  \foreach \xs/\ttl in {5.0/{(나) 4극, 모두 $\otimes$: 토크 $\approx0$},10.0/{(다) 4극, N 아래 $\otimes$, S 아래 $\odot$\\ 모두 반시계}} {
+  \foreach \xs/\ttl in {5.6/{(나) 4극, 모두 $\otimes$: 토크 $\approx0$},11.2/{(다) 4극, N 아래 $\otimes$, S 아래 $\odot$, 모두 반시계}} {
   \begin{scope}[xshift=\xs cm]
     \fill[gray!30,even odd rule] (0,0) circle (2.0) (0,0) circle (1.7);
     \foreach \c/\pl/\pc in {0/N/colN,90/S/colS,180/N/colN,270/S/colS} {
@@ -237,20 +237,20 @@ $\sum_k B_g(\theta_k)$는 회전자로 들어가는 자속에서 나가는 자�
       \node[white,font=\sffamily\bfseries\scriptsize] at (\c:1.55) {\pl};
     }
     \fill[gray!15] (0,0) circle (1.25); \draw[gray] (0,0) circle (1.25);
-    \node[font=\sffamily\scriptsize,align=center] at (0,-2.45) {\ttl};
+    \node[font=\sffamily\scriptsize,align=center,text width=4.6cm] at (0,-2.55) {\ttl};
   \end{scope}}
-  \begin{scope}[xshift=5.0cm]
+  \begin{scope}[xshift=5.6cm]
   \foreach \c/\s in {0/1,90/-1,180/1,270/-1} \foreach \d in {-17,17} {
     \Pthrcross{\c+\d:1.02}
-    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90*\s:0.16)$) -- ++(\c+\d+90*\s:0.24);}
+    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90*\s:0.16)$) -- ++(\c+\d+90*\s:0.32);}
   \end{scope}
-  \begin{scope}[xshift=10.0cm]
+  \begin{scope}[xshift=11.2cm]
   \foreach \c in {0,180} \foreach \d in {-17,17} {
     \Pthrcross{\c+\d:1.02}
-    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90:0.16)$) -- ++(\c+\d+90:0.24);}
+    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90:0.16)$) -- ++(\c+\d+90:0.32);}
   \foreach \c in {90,270} \foreach \d in {-17,17} {
     \Pthrdot{\c+\d:1.02}
-    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90:0.16)$) -- ++(\c+\d+90:0.24);}
+    \draw[colF,thick,->] ($(\c+\d:1.02)+(\c+\d+90:0.16)$) -- ++(\c+\d+90:0.32);}
   \end{scope}
 \end{tikzpicture}
 \Pthrcap{힘(빨강)을 한 방향으로 모으는 전류 배치. (나) 4극에서 모든 도체에 같은 방향 전류를 흘리면 S극 아래 도체의 힘이 거꾸로 서서 토크가 상쇄된다. (다) S극 아래 도체의 전류를 뒤집으면 모든 힘이 반시계로 모인다.}\label{P3:fig:poles}
@@ -591,7 +591,7 @@ $\omega_m=\SI{105}{rad/s}$: $E_A=\SI{126}{V}$, $I_A=\SI{-20}{A}$, $T_\text{dev}=
 이 관계를 계산으로 정확히 얻으려면 철의 $B$-$H$ 곡선과 자기 회로 모양을 모두 알아야 해서 어렵다. 그래서 기계마다 \textbf{재어서} 쓴다. $\phi$는 직접 재기 어려우므로 대신 $E_A$를 잰다. 속도가 일정하면 (15.15)에 따라 $E_A\propto\phi$이므로 $E_A$ 곡선이 곧 $\phi$ 곡선의 상수배이다. 일정한 속도에서 $E_A$를 $I_F$에 대해 그린 곡선이 \textbf{자화 곡선}(magnetization curve)이다.
 
 \paragraph{어떻게 재나.}
-$E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(단자 전압은 $E_A\pm R_AI_A$). 그래서 (1) 바깥의 원동기로 축을 일정한 속도 $n_{m0}$으로 돌리고, (2) 전기자 단자에는 전압계만 이어 $I_A\approx0$으로 두고(전압계는 전류를 거의 받지 않는다), (3) 회로 식에 $I_A=0$을 넣으면 $V_T=E_A+R_A\cdot0=E_A$이므로 전압계 값이 곧 $E_A$이다. (4) $I_F$를 조금씩 바꾸며 $E_A$를 적는다(그림~\ref{P3:fig:magcurve} 왼쪽). 이 곡선을 운전 중($I_A\ne0$)에도 쓰려면 $\phi$가 $I_F$만으로 정해진다는 가정(\ref{P3:kphi}절의 가정 1)이 필요하다.
+$E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(단자 전압은 $E_A\pm R_AI_A$). 그래서 (1) 바깥의 원동기로 축을 일정한 속도 $n_{m0}$으로 돌리고, (2) 전기자 단자에는 전압계만 이어 $I_A\approx0$으로 두고(전압계는 전류를 거의 받지 않는다), (3) 회로 식에 $I_A=0$을 넣으면 $V_T=E_A+R_A\cdot0=E_A$이므로 전압계 값이 곧 $E_A$이다. (4) $I_F$를 조금씩 바꾸며 $E_A$를 적는다(그림~\ref{P3:fig:magcurve} 왼쪽). 운전 중($I_A\ne0$)에도 이 곡선을 쓰는 것은 \ref{P3:kphi}절의 가정 1 덕분이다.
 
 \paragraph{곡선의 모양.}
 처음에는 공기 틈이 기자력을 거의 다 쓰므로 거의 곧게 오른다. 철(특히 이빨)이 포화되면 \emph{기울기가 줄어}든다. 이것이 포화의 증거이다. $I_F=0$에서도 잔류 자속 때문에 작은 $E_A$가 나오므로 곡선은 원점에서 조금 위로 떠서 시작한다. 그래서 곧은 부분에서도 $I_F$를 두 배로 하면 $E_A$가 정확히 두 배가 되지는 않는다. ``두 배가 아니다''만으로 포화라고 판단하면 안 된다.
@@ -618,19 +618,19 @@ $E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(�
     xlabel={\small $I_F$ (\si{A})},ylabel={\small $E_A$ (\si{V})},xtick={0,1,2,2.5,3,4},ytick={0,50,96.67,145},
     yticklabels={0,50,96.67,145},
     yticklabel style={font=\scriptsize},xticklabel style={font=\scriptsize},clip=false]
-    \addplot[colE,very thick,domain=0:4.2,samples=80]{6+167.32*tanh(x/2.1)} node[pos=1,anchor=south east,font=\scriptsize\sffamily]{\SI{1200}{rpm}};
-    \addplot[colE!50,very thick,dashed,domain=0:4.2,samples=80]{(6+167.32*tanh(x/2.1))*2/3} node[pos=1,anchor=north east,font=\scriptsize\sffamily]{\SI{800}{rpm}};
+    \addplot[colE,very thick,domain=0:4.2,samples=80]{6+167.32*tanh(x/2.1)} node[pos=1,anchor=west,font=\scriptsize\sffamily]{\SI{1200}{rpm}};
+    \addplot[colE!50,very thick,dashed,domain=0:4.2,samples=80]{(6+167.32*tanh(x/2.1))*2/3} node[pos=1,anchor=west,font=\scriptsize\sffamily]{\SI{800}{rpm}};
     \draw[densely dotted] (axis cs:2.5,0)--(axis cs:2.5,145)--(axis cs:0,145);
     \draw[densely dotted] (axis cs:2.5,96.67)--(axis cs:0,96.67);
     \fill (axis cs:2.5,145) circle (1.6pt); \fill (axis cs:2.5,96.67) circle (1.6pt);
     \draw[-{Stealth},thick,colK] (axis cs:2.62,140)--(axis cs:2.62,102);
-    \node[font=\small,anchor=west] at (axis cs:2.68,121) {$\times\dfrac{800}{1200}$};
-    \node[font=\scriptsize\sffamily,anchor=west,align=left] at (axis cs:1.15,20) {$I_F=0$에서도\\ 잔류 자기로 작은 $E_A$};
-    \draw[->,thin] (axis cs:1.12,20)--(axis cs:0.05,7);
+    \node[font=\scriptsize,anchor=west] at (axis cs:2.68,124) {$\times800/1200$};
+    \node[font=\scriptsize\sffamily,anchor=west] at (axis cs:0.9,22) {잔류 자기 몫};
+    \draw[->,thin] (axis cs:0.88,22)--(axis cs:0.05,7);
   \end{axis}
   \end{scope}
 \end{tikzpicture}
-\Pthrcap{왼쪽: 자화 곡선 재기($I_A\approx0$이라 단자 전압 $=E_A$). 오른쪽: 교재 그림 15.15를 흉내 낸 \textbf{그림용 곡선}. 교재 값 중 $I_F=\SI{2.5}{A}$, \SI{1200}{rpm}, \SI{145}{V} 한 점만 맞추었다. 문제에서는 교재 곡선을 읽는다.}\label{P3:fig:magcurve}
+\Pthrcap{왼쪽: 자화 곡선 재기($I_A\approx0$이라 단자 전압 $=E_A$). 오른쪽: 교재 그림 15.15를 흉내 낸 \textbf{그림용 곡선}($I_F=0$에서도 잔류 자기로 작은 $E_A$). 교재 값 중 $I_F=\SI{2.5}{A}$, \SI{1200}{rpm}, \SI{145}{V} 한 점만 맞추었다. 문제에서는 교재 곡선을 읽는다.}\label{P3:fig:magcurve}
 \end{figure}
 
 \paragraph{다른 속도에서 읽기.}
@@ -643,7 +643,7 @@ $E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(�
 \frac{E_A}{E_{A0}}=\frac{n_m}{n_{m0}}\qquad(I_F\text{가 같을 때}) \tag{15.19}\label{P3:speed}
 \end{equation}
 \end{derive}
-다른 속도의 곡선은 잰 곡선을 세로로 $n_m/n_{m0}$배 한 것이다(그림~\ref{P3:fig:magcurve}의 점선, \SI{145}{V}$\times800/1200=\SI{96.67}{V}$).
+곧 다른 속도의 곡선은 잰 곡선을 세로로 $n_m/n_{m0}$배 한 것이다(그림~\ref{P3:fig:magcurve}의 점선).
 
 % ---------------------------------------------------------------------
 \subsection{예제로 확인 \normalsize\mdseries(교재 예제 15.3)}\label{P3:ex153}
@@ -689,9 +689,9 @@ V_T &= E_A+R_AI_A=96.67+0.3\times30=96.67+9=\ans{\SI{105.67}{V}} && \text{KVL}
 
 \begin{think}
 \begin{enumerate}[leftmargin=*]
-  \item 브러시를 극 아래에서 조각을 넘어가게 잘못 놓으면 무슨 일이 생길까? 단락되는 코일의 기전력으로 답해 보라.
-  \item 병렬 경로 수 $a$를 두 배로 하면 같은 $\phi$, $\omega_m$에서 $E_A$는? 같은 $I_A$에서 도체 하나의 전류는? 직렬과 병렬로 설명해 보라.
-  \item 예제 15.3의 기계를 같은 $V_T$, 같은 $I_F$로 두고 짐을 모두 떼면 몇 rpm으로 다가갈까(회전 손실 무시)? 바깥에서 그보다 빨리 돌리면 $I_A$의 부호는?
-  \item 계자 전류를 두 배로 하면 역기전력도 두 배가 될까? 자화 곡선의 어느 부분에서 운전하느냐에 따라 답하라.
+  \item 브러시가 극 아래에서 조각을 넘어가게 놓이면 단락되는 코일에 무슨 일이 생길까?
+  \item 병렬 경로 수 $a$를 두 배로 하면 같은 $\phi$, $\omega_m$에서 $E_A$는? 같은 $I_A$에서 도체 하나의 전류는?
+  \item 예제 15.3의 기계($V_T$, $I_F$ 그대로)에서 짐을 모두 떼면 몇 rpm에 다가갈까? 더 빨리 돌리면?
+  \item 계자 전류를 두 배로 하면 역기전력도 두 배일까? 자화 곡선의 어느 부분인지에 따라 답하라.
 \end{enumerate}
 \end{think}
