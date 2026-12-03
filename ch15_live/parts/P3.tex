@@ -178,7 +178,7 @@ $g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0
 % ---------------------------------------------------------------------
 \subsection{도체 하나의 토크는 \texorpdfstring{$B_g$}{Bg}를 그대로 닮는다}\label{P3:onecond}
 
-\ref{P3:cyl}절의 생각 실험을 아무 자리 $\theta$에서 다시 한다. 도체 하나에 $\otimes$ 전류 $i$를 \textbf{일정하게} 흘린 채 원통을 돌린다(정류자가 없는 생각 실험. 미끄러지는 고리로 일정한 전류를 넣는다고 생각한다).
+2부 끝(\ref{P2:cylinder}절)의 생각 실험을 아무 자리 $\theta$에서 다시 한다. 도체 하나에 $\otimes$ 전류 $i$를 \textbf{일정하게} 흘린 채 원통을 돌린다(정류자가 없는 생각 실험. 돌면서도 연결이 뒤집히지 않는 미끄럼 고리로 일정한 전류를 넣는다고 생각한다).
 
 \begin{derive}[자리 $\theta$의 도체가 받는 힘과 토크]
 \stp{1. 대입} $\vec l=-l\,\Pthrz$, $\vec B=-B_g(\theta)\,\Pthrr$.
@@ -188,7 +188,10 @@ $g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0
 \stp{4. 토크} $f_\theta=i\,l\,B_g(\theta)$이므로
 \[ T(\theta)=r\,f_\theta=r\,i\,l\,B_g(\theta)\qquad(\otimes\text{ 전류, 반시계 }+). \]
 \end{derive}
-$r$, $i$, $l$은 일정하므로 \textbf{토크 그래프는 $B_g(\theta)$ 그래프와 모양이 같고 눈금만 $r\,i\,l$배}이다(그림~\ref{P3:fig:onecond}). N극 아래에서 반시계, 극 사이에서 $0$, S극 아래에서 시계이다. 한 바퀴 평균은 $r\,i\,l\times(B_g\text{의 평균})=0$이다. 전류 방향을 그대로 두면 원통은 앞뒤로 흔들릴 뿐 계속 돌지 못한다.
+$r$, $i$, $l$은 일정하므로 \textbf{토크 그래프는 $B_g(\theta)$ 그래프와 모양이 같고 눈금만 $r\,i\,l$배}이다(그림~\ref{P3:fig:onecond}). N극 아래에서 반시계, 극 사이에서 $0$, S극 아래에서 시계이다. $\theta=0$, \ang{180}에서는 2부의 두 결과(반시계, 시계)가 그대로 나온다. 한 바퀴 평균은 $r\,i\,l\times(B_g\text{의 평균})=0$이다. 전류 방향을 그대로 두면 원통은 앞뒤로 흔들릴 뿐 계속 돌지 못한다.
+\begin{numcheck}
+$i=\SI{10}{A}$, $l=\SI{0.2}{m}$, 극 아래 $B_p=\SI{0.9}{T}$, $r=\SI{0.1}{m}$: $f=ilB_p=10\times0.2\times0.9=\SI{1.8}{N}$, 토크 $rf=\SI{0.18}{N.m}$. N극 아래에서 $+\SI{0.18}{N.m}$, 극 사이에서 $0$, S극 아래에서 $-\SI{0.18}{N.m}$.
+\end{numcheck}
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}
@@ -211,9 +214,7 @@ $r$, $i$, $l$은 일정하므로 \textbf{토크 그래프는 $B_g(\theta)$ 그�
 $f_\theta=i\,l\,B_g$에서 전류가 $\odot$이면 $\vec l$의 부호가 바뀌어 $f_\theta=-i\,l\,B_g$이다. 그러니 \textbf{S극 아래 도체에는 $\odot$ 전류를 흘리면} $B_g<0$과 $\odot$의 두 부호가 곱해져 다시 반시계가 된다. 대표 자리 둘에서 직접 계산한다.
 
 \begin{derive}[N극 아래 $\otimes$, S극 아래 $\odot$: 둘 다 반시계]
-\stp{1. $\theta=0$, N극 아래, $\otimes$} 자속이 회전자로 들어가므로 $\vec B=-B\,\Pthrx$.
-\[ \vec f=i\,(-l\,\Pthrz)\times(-B\,\Pthrx)=i\,l\,B\,\Pthry . \]
-오른쪽 끝의 반시계 접선 방향은 $\Pthrt(0)=\Pthry$. 반시계이다.
+\stp{1. $\theta=0$, N극 아래, $\otimes$} 2부(\ref{P2:cylinder})에서 계산한 그대로 $\vec B=-B\,\Pthrx$, $\vec f=i\,(-l\,\Pthrz)\times(-B\,\Pthrx)=i\,l\,B\,\Pthry$. 오른쪽 끝의 반시계 접선 방향이 $\Pthrt(0)=\Pthry$이므로 반시계이다.
 \stp{2. $\theta=\ang{180}$, S극 아래, $\odot$} 자속이 회전자에서 왼쪽 S극으로 나가므로 역시 $\vec B=-B\,\Pthrx$.
 \[ \vec f=i\,(l\,\Pthrz)\times(-B\,\Pthrx)=-i\,l\,B\,(\Pthrz\times\Pthrx)=-i\,l\,B\,\Pthry . \]
 왼쪽 끝의 반시계 접선 방향은 $\Pthrt(\ang{180})=-\sin\ang{180}\,\Pthrx+\cos\ang{180}\,\Pthry=-\Pthry$. 반시계이다.
@@ -291,11 +292,11 @@ a, d를 열어 둔 채(전류 $0$) 원통을 바깥에서 $\omega_m$으로 반�
 \stp{1. 한 변에서 전하를 미는 쪽} $\vec u=r\omega_m\Pthrt$, $\vec B=-B_g\Pthrr$를 넣고, $\Pthrr\times\Pthrt=\Pthrz$의 순서를 바꾼 $\Pthrt\times\Pthrr=-\Pthrz$를 쓴다.
 \[ \vec u\times\vec B=-r\,\omega_m\,B_g\,(\Pthrt\times\Pthrr)=r\,\omega_m\,B_g(\theta)\,\Pthrz . \]
 N극 아래 변($B_g>0$)은 전하를 지면 밖으로, S극 아래 변($B_g<0$)은 지면 안으로 민다.
-\stp{2. 코일을 d → c → b → a로 따라가며 더한다} 끝이 열려 있으면 기전력이 민 쪽 끝이 $+$가 되므로(\ref{F2:motional}의 ``배터리처럼'') 이 합이 $v_a-v_d=v_{ad}$이다.
+\stp{2. 코일을 d → c → b → a로 걸으며 더한다} 끝이 열려 있으면 기전력이 전하를 민 쪽 끝이 그만큼 높아지므로(\ref{F2:motional}: 끝을 열어 둔 막대는 그 끝이 $+$인 배터리) 걸음마다 (걷는 방향의 $\vec u\times\vec B$ 성분)$\times$(길이)를 더한 합이 $v_a-v_d=v_{ad}$이다.
 \begin{itemize}[leftmargin=12pt]
-  \item 변 cd를 d에서 c로($-\Pthrz$, 자리 $\theta+\ang{180}$): $e_{dc}=(\vec u\times\vec B)\cdot(-l\Pthrz)=-r\omega_m l\,B_g(\theta+\ang{180})$. 2극 기계에서 반 바퀴 떨어진 자리는 반대 극의 같은 자리이므로 $B_g(\theta+\ang{180})=-B_g(\theta)$. 따라서 $e_{dc}=+r\omega_m l\,B_g(\theta)$.
-  \item 뒤쪽 이음 c → b: $\vec u\times\vec B$는 $\Pthrz$ 방향인데 이음 도선은 지면에 나란하므로 내적이 $0$.
-  \item 변 ab를 b에서 a로($+\Pthrz$): $e_{ba}=(\vec u\times\vec B)\cdot(l\Pthrz)=r\omega_m l\,B_g(\theta)$.
+  \item 변 cd를 d에서 c로: 걷는 방향 $-\Pthrz$, 자리 $\theta+\ang{180}$. 성분은 $-r\omega_m B_g(\theta+\ang{180})$이므로 $e_{dc}=-r\omega_m l\,B_g(\theta+\ang{180})$. 2극 기계는 반 바퀴 돌리면 N, S만 바뀌는 같은 모양이라 $B_g(\theta+\ang{180})=-B_g(\theta)$. 따라서 $e_{dc}=+r\omega_m l\,B_g(\theta)$.
+  \item 뒤쪽 이음 c → b: 철심 밖이라 $B$가 거의 없고, 있더라도 $\vec u\times\vec B$는 $\Pthrz$ 방향인데 이음 도선은 지면에 나란하므로 걷는 방향 성분이 $0$.
+  \item 변 ab를 b에서 a로: 걷는 방향 $+\Pthrz$, 자리 $\theta$. $e_{ba}=+r\omega_m l\,B_g(\theta)$.
 \end{itemize}
 \stp{3. 더한다}
 \[ v_{ad}=e_{dc}+e_{ba}=2\,B_g(\theta)\,l\,r\,\omega_m . \]
@@ -367,7 +368,7 @@ $\theta$ & 변 ab의 자리 & 오른쪽 브러시 & 왼쪽 브러시 & 코일 �
 \paragraph{전동기로 쓸 때: 같은 스위칭이 전류를 뒤집는다.}
 바깥 전원이 오른쪽 브러시($+$)로 전류 $I$를 넣는다. 오른쪽 브러시는 늘 N극 아래 변의 끝에 이어져 있으므로 전류는 언제나 N극 아래 변으로 먼저 들어간다. $\theta=0$에서는 a로 들어가 a → b(지면 안 $\otimes$, N극 아래) → c → d(지면 밖 $\odot$, S극 아래)로 흐른다. $\theta=\ang{180}$에서는 변 cd가 N극 아래이고, d로 들어가 d → c($\otimes$, N극 아래) → b → a($\odot$, S극 아래)로 흐른다. 어느 경우나 ``N극 아래 $\otimes$, S극 아래 $\odot$''이므로 \ref{P3:oneway}절의 규칙이 저절로 지켜져 토크는 늘 반시계이다. 코일 속 전류(a → b → c → d를 $+$로)는 반 바퀴마다 $\pm I$를 오가는 교류이고, 바깥 도선의 전류는 늘 $I$인 직류이다.
 \begin{numcheck}
-앞의 코일에 $I=\SI{10}{A}$를 넣고 두 변이 극 아래에 있을 때: 토크 $2\times0.18=\SI{0.36}{N.m}$, 기계 일률 $0.36\times125.66=\SI{45.24}{W}$. 전기 쪽: \SI{4.524}{V}를 거슬러 \SI{10}{A}를 넣는 전력 $\SI{45.24}{W}$. 2부의 $e\,i=f\,u$가 코일에서도 맞다.
+앞의 코일에 $I=\SI{10}{A}$를 넣고 두 변이 극 아래에 있을 때: 토크 $2\times0.18=\SI{0.36}{N.m}$, 기계 일률 $0.36\times125.66=\SI{45.24}{W}$. 전기 쪽: \SI{4.524}{V}를 거슬러 \SI{10}{A}를 넣는 전력 $4.524\times10=\SI{45.24}{W}$. 2부의 $e\,i=f\,u$(\ref{P2:energy})가 코일에서도 맞다.
 \end{numcheck}
 
 \begin{figure}[htbp]\centering
@@ -382,13 +383,13 @@ $\theta$ & 변 ab의 자리 & 오른쪽 브러시 & 왼쪽 브러시 & 코일 �
 \begin{axis}[Pthrwave,at={(Pthrwa.south)},anchor=north,yshift=-2mm,name=Pthrwb,xlabel={\small $\theta$},ylabel={\small $v_T$ (두 조각)}]
   \addplot[colV,very thick] coordinates {(0,1)(45,1)(70,0)(110,0)(135,1)(225,1)(250,0)(290,0)(315,1)(405,1)(430,0)(470,0)(495,1)(585,1)(610,0)(650,0)(675,1)(720,1)};
 \end{axis}
-\begin{axis}[Pthrwave,at={(Pthrwb.south)},anchor=north,yshift=-3mm,xlabel={\small $\theta$},ylabel={\small $v_T$ (조각 많음)},
+\begin{axis}[Pthrwave,at={(Pthrwb.south)},anchor=north,yshift=-3mm,xlabel={\small $\theta$},ylabel={\small $v_T/N$ (코일 $N$개)},
   xticklabels={\ang{180},\ang{360},\ang{540},\ang{720}},ticklabel style={font=\scriptsize}]
   \addplot[colV,very thick,domain=0:720,samples=400] {0.64+0.025*cos(24*x)};
   \addplot[gray,dashed] coordinates {(0,1)(720,1)};
 \end{axis}
 \end{tikzpicture}
-\Pthrcap{가로축은 $\theta=\omega_m t$. 위: 코일 전압은 $B_g$를 닮은 교류. 가운데: 두 조각 정류자를 거친 단자 전압은 늘 $+$이지만 극 사이마다 $0$. 아래: 코일과 조각이 많으면 거의 평평하다(출렁임은 과장해 그림. 점선은 가운데 그래프의 꼭대기 높이).}\label{P3:fig:wave}
+\Pthrcap{가로축은 $\theta=\omega_m t$. 위: 코일 전압은 $B_g$를 닮은 교류. 가운데: 두 조각 정류자를 거친 단자 전압은 늘 $+$이지만 극 사이마다 $0$. 아래: 코일 $N$개를 직렬로 이은 단자 전압을 $N$으로 나눈 것(\ref{P3:realcomm}절). 거의 평평하고 높이는 가운데 그래프 꼭대기(점선)의 약 $0.64$배이다(출렁임은 과장해 그림).}\label{P3:fig:wave}
 \end{figure}
 
 \begin{key}
@@ -404,7 +405,7 @@ $\theta$ & 변 ab의 자리 & 오른쪽 브러시 & 왼쪽 브러시 & 코일 �
 \[ v_T(\theta)=2\,l\,r\,\omega_m\sum_{k=0}^{N-1}\Bigl|B_g\Bigl(\theta+k\,\frac{\ang{180}}{N}\Bigr)\Bigr| . \]
 합을 $N$으로 나눈 것은 반 바퀴 위에 고르게 찍은 $N$개 점에서 $|B_g|$를 읽어 낸 평균이다. $N$이 크면 이것은 반 바퀴 전체의 평균 $\langle|B_g|\rangle$에 다가가고, 그 평균은 $\theta$와 상관없는 한 숫자이다. 그래서 $v_T\approx2\,l\,r\,\omega_m\,N\langle|B_g|\rangle$로 일정하다. 직관적으로, 어느 순간이든 극 사이를 지나며 바뀌는 코일은 몇 개뿐이고 나머지는 극 아래에서 평평한 전압을 낸다.
 \begin{numcheck}
-극 아래 \ang{90} 폭에서 평평하고 극 끝에서 매끄럽게 줄어 극 가운데에서 \ang{70} 밖은 $0$인 $B_g$를 가정하고 python으로 계산한 출렁임((최대$-$최소)/평균): $N=1$: \SI{157}{\percent}, $N=2$: \SI{78}{\percent}, $N=4$: \SI{37}{\percent}, $N=12$: \SI{0.7}{\percent}, $N=24$: \SI{0.08}{\percent}. 평균은 어느 경우나 극 아래 값의 $0.64$배로 같다. 코일을 늘리면 평균은 그대로이고 출렁임만 준다.
+극 아래 \ang{90} 폭에서 평평하고 극 끝에서 코사인 모양으로 매끄럽게 줄어 극 가운데에서 \ang{70} 밖은 $0$인 $B_g$를 가정하고 python으로 계산한 출렁임((최대$-$최소)/평균): $N=1$: \SI{157}{\percent}, $N=2$: \SI{78}{\percent}, $N=4$: \SI{37}{\percent}, $N=12$: \SI{0.7}{\percent}, $N=24$: \SI{0.08}{\percent}. 평균은 어느 경우나 극 아래 값의 $0.64$배로 같다. 코일을 늘리면 평균은 그대로이고 출렁임만 준다.
 \end{numcheck}
 
 \paragraph{브러시가 코일을 잠깐 단락시킨다.}
@@ -413,8 +414,7 @@ $\theta$ & 변 ab의 자리 & 오른쪽 브러시 & 왼쪽 브러시 & 코일 �
 앞의 코일이 극 아래에서 \SI{4.524}{V}를 내는 순간 단락된다면, 고리 저항 \SI{0.01}{\ohm}에서 순환 전류는 $4.524/0.01\approx\SI{452}{A}$, 평소 코일 전류 \SI{10}{A}의 45배이다.
 \end{numcheck}
 
-\paragraph{브러시는 닳는다.}
-브러시는 흑연(탄소)이라 구리 위를 미끄럽게 미끄러지며 전기를 통하지만, 늘 문지르므로 닳는다. 브러시를 갈아 줘야 하는 것이 직류기의 약점이다.
+끝으로, 흑연(탄소) 브러시는 늘 문지르므로 닳는다. 갈아 줘야 하는 것이 직류기의 약점이다(\ref{P1:commutator}).
 
 % ---------------------------------------------------------------------
 \subsection{전기자 권선: 직렬로 전압을, 병렬로 전류를}\label{P3:winding}
@@ -455,7 +455,7 @@ $\theta$ & 변 ab의 자리 & 오른쪽 브러시 & 왼쪽 브러시 & 코일 �
 % ---------------------------------------------------------------------
 \subsection{두 핵심 식: \texorpdfstring{$E_A=K\phi\,\omega_m$}{EA=K phi omega}, \texorpdfstring{$T_\text{dev}=K\phi\,I_A$}{T=K phi IA}}\label{P3:kphi}
 
-이제 전기자 전체의 기전력과 토크를 도체 하나에서 쌓아 올린다. 이 절에서 $P$는 \textbf{극 수}이다(전력에는 늘 아래 첨자를 붙여 구별한다). 가정은 셋이다. (1) 공기 틈의 $B_g$는 계자만으로 정해진다(전기자 전류가 만드는 자기장은 무시). (2) 도체가 아주 많고, 경로 하나의 도체들은 극 간격 여러 개에 걸쳐 고르게 놓인다. (3) 정류자가 모든 도체의 전류를 \ref{P3:oneway}절의 규칙대로 맞추고, 브러시는 극 사이에서 조각을 넘어간다.
+이제 전기자 전체의 기전력과 토크를 도체 하나에서 쌓아 올린다. 이 절에서 $P$는 \textbf{극 수}이다(전력에는 늘 아래 첨자를 붙여 구별한다). 가정은 셋이다. (1) 공기 틈의 $B_g$는 계자만으로 정해진다(전기자 전류가 만드는 자기장은 무시). (2) 도체가 아주 많고, 경로 하나의 도체들도 극 간격 안의 여러 자리(극 아래, 극 끝, 극 사이)에 고르게 퍼져 있다. (3) 정류자가 모든 도체의 전류를 \ref{P3:oneway}절의 규칙대로 맞추고, 브러시는 극 사이에서 조각을 넘어간다.
 
 \paragraph{극당 자속 $\phi$와 평균 자속 밀도.}
 \textbf{극당 자속} $\phi$는 극 하나 아래에서 공기 틈을 건너는 자속이다. 회전자 겉넓이 $2\pi r\,l$을 극 $P$개가 똑같이 나누어 맡으므로 극 하나의 넓이(극 간격 넓이)는 $A_p=2\pi r\,l/P$이다. 이 넓이 위의 $|B_g|$ 평균을 $B_\text{avg}$라 하면 자속은 (평균 밀도)$\times$(넓이)이므로 $\phi=B_\text{avg}A_p$, 곧
@@ -488,11 +488,11 @@ T_\text{dev} &= K\phi\,I_A &&\text{전류가 토크를 만든다} \tag{15.16}\la
 \end{align}
 $K=PZ/(2\pi a)$ ($P$ 극 수, $Z$ 전체 도체 수, $a$ 병렬 경로 수). $T_\text{dev}$는 \textbf{발생 토크}(developed torque), 곧 자기력이 전기자 도체에 주는 토크이다.
 \end{formula}
-막대의 $e_A=(Bl)\,u$, $f=(Bl)\,i_A$와 같은 모양이다. $Bl$ 자리에 $K\phi$, $u$ 자리에 $\omega_m$, $f$ 자리에 $T_\text{dev}$가 들어갔다. $r$과 $l$이 지워진 것에도 뜻이 있다. 같은 $\phi$라면 원통이 클수록 $B$가 묽어지고(넓이로 나누므로) 대신 속도와 지레팔이 커져 정확히 상쇄된다.
+막대의 $e_A=(Bl)\,u$, $f=(Bl)\,i_A$와 같은 모양이다. $Bl$ 자리에 $K\phi$, $u$ 자리에 $\omega_m$, $f$ 자리에 $T_\text{dev}$가 들어갔다. $r$과 $l$이 지워진 것에도 뜻이 있다. 같은 $\phi$라면 원통이 클수록 $B_\text{avg}=\phi/A_p$가 묽어지지만, 그만큼 도체가 길어지고($l$) 속도($E_A$에서)와 지레팔($T_\text{dev}$에서)이 커져($r$) 정확히 상쇄된다.
 
 \paragraph{같은 $K$는 우연이 아니다: 에너지로 교차 확인.}
 \begin{derive}[$E_A I_A=T_\text{dev}\,\omega_m$를 도체 하나에서 쌓기]
-\stp{1. 도체 하나} 2부와 \ref{F2:energy}에서 로렌츠 힘으로 보인 대로 (기전력)$\times$(전류)$=$(힘)$\times$(속도). 여기서도
+\stp{1. 도체 하나} 2부(\ref{P2:energy})와 기초 ②(\ref{F2:energy})에서 보인 대로 (기전력)$\times$(전류)$=$(힘)$\times$(속도). 여기서도
 $e_k\,i_k=\bigl(|B_g|\,l\,u\bigr)\frac{I_A}{a}=\bigl(\frac{I_A}{a}\,l\,|B_g|\bigr)u=f_k\,u$.
 \stp{2. 왼쪽을 모두 더한다} 경로 하나에서 $\sum e_k\,(I_A/a)=E_A I_A/a$, 경로가 $a$개이므로 합은 $E_A I_A$.
 \stp{3. 오른쪽을 모두 더한다} 모든 도체의 속력이 $r\omega_m$이므로 $\sum f_k\,r\,\omega_m=\omega_m\sum r f_k=\omega_m T_\text{dev}$.
@@ -559,7 +559,7 @@ $K$는 개수의 비라서 단위가 없으므로 $K\phi$의 단위는 \si{Wb}�
 \stp{발전기} $I_A$를 $+$ 단자에서 \emph{나가는} 쪽으로 정한다. $-$ 단자에서 출발해 $E_A$ → $R_A$ → 바깥 회로로 돈다. 기전력은 $-$에서 $+$로 올라가 $+E_A$, 저항은 가정한 전류 방향으로 지나 $-R_AI_A$, 바깥 회로는 $+$ 단자에서 $-$ 단자로 내려가 $-V_T$.
 \[ E_A-R_AI_A-V_T=0\quad\Rightarrow\quad V_T=E_A-R_A\,I_A . \]
 \end{derive}
-전동기 식은 2부의 (15.13)과 같은 모양이다. $E_A$의 $+$가 위쪽인 것은 정류자가 기전력을 늘 같은 극성으로 단자에 보내기 때문이고(\ref{P3:comm2}절), 전동기에서는 그 극성이 바깥 전원과 마주 보아 전류를 거스른다. 그래서 \textbf{역기전력}(back emf)이다. 두 식은 따로 외울 것이 없다. 전동기 식에서 $I_A$를 $-I_A$로 바꾸면(화살표를 뒤집으면) 발전기 식이다.
+전동기 식은 2부의 (15.13)(\ref{P2:circuit})과 같은 모양이다. $E_A$의 $+$가 위쪽인 것은 정류자가 기전력을 늘 같은 극성으로 단자에 보내기 때문이고(\ref{P3:comm2}절), 전동기에서는 그 극성이 바깥 전원과 마주 보아 전류를 거스른다. 그래서 \textbf{역기전력}(back emf)이다. 두 식은 따로 외울 것이 없다. 전동기 식에서 $I_A$를 $-I_A$로 바꾸면(화살표를 뒤집으면) 발전기 식이다.
 
 \paragraph{전력의 흐름.}
 전동기 식의 양변에 $I_A$를 곱하면 $V_TI_A=R_AI_A^2+E_AI_A$. 왼쪽은 바깥 전원이 전기자에 넣는 전력, 오른쪽은 $R_A$의 열과 발생 전력 $P_\text{dev}=E_AI_A=T_\text{dev}\omega_m$이다. $V_TI_A$는 \textbf{전기자 쪽 입력만}이다. 계자 전력 $V_FI_F$는 따로 들므로, 기계 전체의 효율을 따질 때 빼먹으면 효율이 실제보다 크게 나온다.
@@ -567,10 +567,10 @@ $K$는 개수의 비라서 단위가 없으므로 $K\phi$의 단위는 \si{Wb}�
 \paragraph{발생 토크와 출력 토크.}
 축이 짐에 실제로 주는 토크가 \textbf{출력 토크} $T_\text{out}$이다. 마찰, 바람 저항, 쇠 손실처럼 돌기만 하면 생기는 손실을 \textbf{회전 손실} $P_\text{rot}$이라 한다. 전동기의 축에서 에너지 보존(\ref{F1:energy})은 $P_\text{dev}=P_\text{out}+P_\text{rot}$. $P=T\omega$(\ref{F1:torque})로 쓰면 $T_\text{dev}\,\omega_m=T_\text{out}\,\omega_m+P_\text{rot}$, 양변을 $\omega_m$으로 나누어
 \[ T_\text{out}=T_\text{dev}-\frac{P_\text{rot}}{\omega_m}\qquad(\text{전동기}). \]
-그래서 \emph{전동기에서는} $T_\text{out}<T_\text{dev}$이다. 발전기에서는 거꾸로, 원동기가 축에 넣는 토크가 전기로 바뀌는 몫과 회전 손실 몫을 함께 대야 하므로 $T_\text{축}=|T_\text{dev}|+P_\text{rot}/\omega_m$, 발생 토크보다 크다. (예: $P_\text{dev}=\SI{2900}{W}$, $\omega_m=\SI{83.78}{rad/s}$, $P_\text{rot}=\SI{200}{W}$로 가정하면 $T_\text{dev}=\SI{34.62}{N.m}$, $T_\text{out}=34.62-2.39=\SI{32.23}{N.m}$.)
+그래서 \emph{전동기에서는} $T_\text{out}<T_\text{dev}$이다. 발전기에서는 거꾸로, \textbf{원동기}(prime mover: 축을 돌려 주는 바깥 기계, 예컨대 엔진이나 터빈)가 축에 넣는 토크가 전기로 바뀌는 몫과 회전 손실 몫을 함께 대야 하므로 $T_\text{축}=|T_\text{dev}|+P_\text{rot}/\omega_m$, 발생 토크보다 크다. (예: $P_\text{dev}=\SI{2900}{W}$, $\omega_m=\SI{83.78}{rad/s}$, $P_\text{rot}=\SI{200}{W}$로 가정하면 $T_\text{dev}=\SI{34.62}{N.m}$, $T_\text{out}=34.62-2.39=\SI{32.23}{N.m}$.)
 
 \paragraph{무부하 속도와 전동기/발전기의 갈림.}
-2부의 레일 위 막대와 같은 논리를 회전기에 쓴다.
+2부의 레일 위 막대(\ref{P2:start}, \ref{P2:generator}절)와 같은 논리를 회전기에 쓴다.
 \begin{derive}[$\omega_\text{무부하}=V_T/(K\phi)$와 갈림 조건]
 \stp{1. 전류를 속도로} 전동기 식에 (15.15)를 넣고 $I_A$로 푼다. \quad $I_A=\dfrac{V_T-K\phi\,\omega_m}{R_A}$.
 \stp{2. 전류가 $0$인 속도} 분자가 $0$이면 $I_A=0$, (15.16)으로 $T_\text{dev}=0$. \quad $\omega_\text{무부하}=V_T/(K\phi)$. 회전 손실이 없다면 짐 없이 돌 때 이 속도로 다가간다.
@@ -583,21 +583,6 @@ $\omega_m=\SI{95}{rad/s}$이면 $E_A=\SI{114}{V}$, $I_A=\SI{20}{A}$, $T_\text{de
 $\omega_m=\SI{105}{rad/s}$이면 $E_A=\SI{126}{V}$, $I_A=\SI{-20}{A}$, $T_\text{dev}=\SI{-24}{N.m}$. $V_TI_A=\SI{-2400}{W}$(전원이 받음), $E_AI_A=\SI{-2520}{W}$(기계 → 전기), $R_AI_A^2=\SI{120}{W}$, 확인 $-2400=120-2520$. 발전기.
 \end{numcheck}
 
-\begin{center}
-\renewcommand{\arraystretch}{1.2}
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-& 레일 위 막대 (2부) & 회전 직류기 (이 부)\\
-\midrule
-움직임 / 기전력 & $u$, \ $e_A=(Bl)\,u$ & $\omega_m$, \ $E_A=(K\phi)\,\omega_m$\\
-힘 / 토크 & $f=(Bl)\,i_A$ & $T_\text{dev}=(K\phi)\,I_A$\\
-회로 식 (전동기) & $V_T=R_Ai_A+e_A$ & $V_T=R_AI_A+E_A$\\
-발생 전력 & $e_Ai_A=f\,u$ & $E_AI_A=T_\text{dev}\,\omega_m$\\
-무부하 & $u_\text{무부하}=V_T/(Bl)$ & $\omega_\text{무부하}=V_T/(K\phi)$\\
-\bottomrule
-\end{tabular}
-\end{center}
 
 % ---------------------------------------------------------------------
 \subsection{자화 곡선}\label{P3:magcurve}
@@ -610,7 +595,7 @@ $\omega_m=\SI{105}{rad/s}$이면 $E_A=\SI{126}{V}$, $I_A=\SI{-20}{A}$, $T_\text{
 이 관계를 계산으로 정확히 얻으려면 철의 $B$-$H$ 곡선과 자기 회로 모양을 모두 알아야 해서 어렵다. 그래서 기계마다 \textbf{재어서} 쓴다. $\phi$는 직접 재기 어려우므로 대신 $E_A$를 잰다. 속도가 일정하면 (15.15)에 따라 $E_A\propto\phi$이므로 $E_A$ 곡선이 곧 $\phi$ 곡선의 상수배이다. 일정한 속도에서 $E_A$를 $I_F$에 대해 그린 곡선이 \textbf{자화 곡선}(magnetization curve)이다.
 
 \paragraph{어떻게 재나.}
-$E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(단자 전압은 $E_A\pm R_AI_A$). 그래서 (1) 바깥의 \textbf{원동기}로 축을 일정한 속도 $n_{m0}$으로 돌리고, (2) 전기자 단자에는 전압계만 이어 $I_A\approx0$으로 두고(전압계는 전류를 거의 받지 않는다), (3) 회로 식에 $I_A=0$을 넣으면 $V_T=E_A+R_A\cdot0=E_A$이므로 전압계 값이 곧 $E_A$이다. (4) $I_F$를 조금씩 바꾸며 $E_A$를 적는다(그림~\ref{P3:fig:magcurve} 왼쪽). 이 곡선을 운전 중($I_A\ne0$)에도 쓰려면 $\phi$가 $I_F$만으로 정해진다는 가정(\ref{P3:kphi}절의 가정 1)이 필요하다.
+$E_A$는 기계 안의 전압이라 단자에서 곧바로 보이지 않는다(단자 전압은 $E_A\pm R_AI_A$). 그래서 (1) 바깥의 원동기로 축을 일정한 속도 $n_{m0}$으로 돌리고, (2) 전기자 단자에는 전압계만 이어 $I_A\approx0$으로 두고(전압계는 전류를 거의 받지 않는다), (3) 회로 식에 $I_A=0$을 넣으면 $V_T=E_A+R_A\cdot0=E_A$이므로 전압계 값이 곧 $E_A$이다. (4) $I_F$를 조금씩 바꾸며 $E_A$를 적는다(그림~\ref{P3:fig:magcurve} 왼쪽). 이 곡선을 운전 중($I_A\ne0$)에도 쓰려면 $\phi$가 $I_F$만으로 정해진다는 가정(\ref{P3:kphi}절의 가정 1)이 필요하다.
 
 \paragraph{곡선의 모양.}
 처음에는 공기 틈이 기자력을 거의 다 쓰므로 거의 곧게 오른다. 철(특히 이빨)이 포화되면 \emph{기울기가 줄어}든다. 이것이 포화의 증거이다. $I_F=0$에서도 잔류 자속 때문에 작은 $E_A$가 나오므로 곡선은 원점에서 조금 위로 떠서 시작한다. 그래서 곧은 부분에서도 $I_F$를 두 배로 하면 $E_A$가 정확히 두 배가 되지는 않는다. ``두 배가 아니다''만으로 포화라고 판단하면 안 된다.
@@ -701,12 +686,25 @@ V_T &= E_A+R_AI_A=96.67+0.3\times30=96.67+9=\ans{\SI{105.67}{V}} && \text{KVL}
 \subsection{정리}\label{P3:summary}
 
 \begin{itemize}[leftmargin=*]
-  \item 원통 위 도체 하나: $\vec u=r\omega_m\Pthrt$, 공기 틈의 $B$는 반지름 방향, 힘은 접선 방향, $T=r\,i\,l\,B_g(\theta)$. 전류를 그대로 두면 반 바퀴마다 뒤집힌다.
-  \item 한 방향 조건: N극 아래 $\otimes$, S극 아래 $\odot$. 정류자가 극 사이에서 연결을 바꿔 이를 지킨다. 코일 안은 교류 $v_{ad}=2B_g lr\omega_m$, 단자는 정류된 $v_T=2|B_g|lr\omega_m$. 조각이 많으면 거의 평평하다.
-  \item 도체를 모두 더하면 $E_A=K\phi\omega_m$ (15.15), $T_\text{dev}=K\phi I_A$ (15.16), $K=PZ/(2\pi a)$. 같은 $K\phi$는 도체마다의 $e\,i=f\,u$에서 나온다.
-  \item 등가 회로: $V_F=R_FI_F$, 전동기 $V_T=E_A+R_AI_A$, 발전기 $V_T=E_A-R_AI_A$, $\omega_\text{무부하}=V_T/(K\phi)$, $T_\text{out}=T_\text{dev}-P_\text{rot}/\omega_m$(전동기).
+  \item 원통 위 도체 하나: $\vec u=r\omega_m\Pthrt$, 공기 틈의 $B$는 반지름 방향, 힘은 접선 방향, $T=r\,i\,l\,B_g(\theta)$. 극 아래 $B_g\approx\mu_0N_FI_F/g$로 평평, 극 사이 $\approx0$.
+  \item 한 방향 조건 ``N극 아래 $\otimes$, S극 아래 $\odot$''을 정류자가 극 사이에서 연결을 바꿔 지킨다. 코일 안은 교류 $v_{ad}=2B_g lr\omega_m$, 단자는 정류된 $2|B_g|lr\omega_m$. 조각이 많으면 거의 평평하다.
   \item 자화 곡선은 단자를 열고 잰 $E_A$ 대 $I_F$. 다른 속도는 $E_A/E_{A0}=n_m/n_{m0}$ (15.19).
 \end{itemize}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+& 레일 위 막대 (2부) & 회전 직류기 (이 부)\\
+\midrule
+움직임 / 기전력 & $u$, \ $e_A=(Bl)\,u$ & $\omega_m$, \ $E_A=(K\phi)\,\omega_m$ \ (15.15)\\
+힘 / 토크 & $f=(Bl)\,i_A$ & $T_\text{dev}=(K\phi)\,I_A$ \ (15.16), \ $K=PZ/(2\pi a)$\\
+회로 식 (전동기) & $V_T=R_Ai_A+e_A$ & $V_T=R_AI_A+E_A$ \ (발전기 $V_T=E_A-R_AI_A$)\\
+발생 전력 & $e_Ai_A=f\,u$ & $E_AI_A=T_\text{dev}\,\omega_m$, \ $T_\text{out}=T_\text{dev}-P_\text{rot}/\omega_m$\\
+무부하 & $u_\text{무부하}=V_T/(Bl)$ & $\omega_\text{무부하}=V_T/(K\phi)$\\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \begin{key}
 전류는 힘을, 움직임은 전압을 만든다. 그리고 정류자가 반 바퀴마다 전류를 뒤집는다.\\
