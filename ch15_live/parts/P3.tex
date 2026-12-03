@@ -16,72 +16,47 @@
 \newcommand{\Pthrcross}[1]{\draw[thick,fill=white] (#1) circle (0.13);
   \draw[thick] ($(#1)+(-0.08,-0.08)$)--($(#1)+(0.08,0.08)$); \draw[thick] ($(#1)+(-0.08,0.08)$)--($(#1)+(0.08,-0.08)$);}
 
-2부(레일 위 막대)에서 직류기의 뼈대를 막대 하나로 세웠다. 전류가 흐르는 막대는 힘을 받고, 움직이는 막대는 전압을 만든다. 이 부에서는 그 막대를 \textbf{원통 둘레에 여러 개 둘러 붙인다}. 힘이 모여 원통을 돌리고, 레일처럼 끝에 닿아 멈추지도 않는다. 그런데 막대 하나를 따라가 보면 두 문제가 생긴다.
+2부(레일 위 막대)에서 직류기의 뼈대를 막대 하나로 세웠다. 전류가 흐르는 막대는 힘을 받고, 움직이는 막대는 전압을 만든다. 2부 끝(\ref{P2:cylinder}절)에서는 그 막대를 원통 겉면에 붙여 보았고, 전류 방향을 그대로 두면 반 바퀴마다 원통을 거꾸로 돌린다는 것을 외적으로 확인했다. 이 부는 거기서 출발해 두 질문에 답한다.
 \begin{enumerate}[leftmargin=*]
-  \item 반 바퀴마다 힘이 원통을 거꾸로 돌린다. 어떻게 한 방향으로 계속 돌게 할까?
+  \item 반 바퀴마다 뒤집히는 힘으로 어떻게 한 방향으로 계속 돌게 할까?
   \item 이름은 \emph{직류}기인데, 도는 도체 속 전압은 반 바퀴마다 뒤집힌다. 직류는 어디서 나올까?
 \end{enumerate}
-두 질문의 답은 같은 부품, \textbf{정류자}(commutator)이다. 순서는 이렇다. 원통 위 도체 하나 → 공기 틈의 자기장 → 힘을 한 방향으로 모으는 조건 → 코일 하나와 정류자 → 실제 정류자와 권선 → 두 핵심 식 → 등가 회로 → 자화 곡선 → 교재 예제 15.3.
+두 질문의 답은 같은 부품, \textbf{정류자}(commutator)이다. 순서는 이렇다. 원통 위 도체의 자리와 속도 → 공기 틈의 자기장 → 도체 하나의 토크 → 힘을 한 방향으로 모으는 조건 → 코일 하나와 정류자 → 실제 정류자와 권선 → 두 핵심 식 → 등가 회로 → 자화 곡선 → 교재 예제 15.3.
 
 \begin{recall}
-\textbf{2부(레일 위 막대)에서 세운 것}\quad ($l$: 막대에서 자기장 속에 있는 부분의 길이, $u$: 막대 속도)
+\textbf{2부(레일 위 막대)}\quad ($l$: 막대에서 자기장 속에 있는 부분의 길이, $u$: 막대 속도)
 \begin{itemize}[leftmargin=12pt]
-  \item 힘 $f=i_A\,l\,B$ (15.11), 방향은 $i_A\vec l\times\vec B$. \quad 역기전력 $e_A=B\,l\,u$ (15.12), $\vec u\times\vec B$ 쪽 끝이 $+$.
-  \item 회로 식 $V_T=R_A\,i_A+e_A$ (15.13). 무부하 속도 $u_\text{무부하}=V_T/(Bl)$에서 $i_A=0$. 더 느리면 $e_A<V_T$, $i_A>0$으로 전동기, 더 빠르면 $e_A>V_T$, $i_A<0$으로 발전기.
-  \item $e_A\,i_A=f\,u$: 역기전력이 받는 전기 전력이 그대로 기계 일률이다(\ref{F2:energy}).
+  \item 힘 $f=i_A\,l\,B$ (15.11), 방향은 $i_A\vec l\times\vec B$ (\ref{P2:force}). \quad 역기전력 $e_A=B\,l\,u$ (15.12), $\vec u\times\vec B$ 쪽 끝이 $+$ (\ref{P2:emf}).
+  \item 회로 식 $V_T=R_A\,i_A+e_A$ (15.13) (\ref{P2:circuit}). 무부하 속도 $u_\text{무부하}=V_T/(Bl)$에서 $i_A=0$ (\ref{P2:start}). 더 느리면 $e_A<V_T$, $i_A>0$으로 전동기(\ref{P2:motor}), 더 빠르면 $e_A>V_T$, $i_A<0$으로 발전기(\ref{P2:generator}).
+  \item $e_A\,i_A=f\,u$: 역기전력이 받는 전기 전력이 그대로 기계 일률이다(\ref{P2:energy}).
+  \item 원통의 오른쪽에 N극, 왼쪽에 S극, 도체 전류 $\otimes$: N극 밑(오른쪽)에서 힘은 위, 반시계로 돌리고, S극 밑(왼쪽)에서 힘은 여전히 위지만 시계로 돌린다(\ref{P2:cylinder}). \textbf{이 부도 이 배치(N 오른쪽, S 왼쪽)를 쓴다.}
 \end{itemize}
-\textbf{기초 ①, ②에서 가져오는 것}
+\textbf{1부와 기초 ①, ②}
 \begin{itemize}[leftmargin=12pt]
-  \item 좌표 $\Pthrx$ 오른쪽, $\Pthry$ 위, $\Pthrz$ 지면 밖. $\odot$ 지면 밖, $\otimes$ 지면 안. $\Pthrx\times\Pthry=\Pthrz$, $\Pthry\times\Pthrz=\Pthrx$, $\Pthrz\times\Pthrx=\Pthry$, 순서를 바꾸면 부호가 바뀐다(\ref{F1:cross}).
-  \item 원 위의 점의 속력 $u=r\,\omega$, 방향은 접선(\ref{F1:rotation}). $\omega_m=2\pi n_m/60$ (15.3) (\ref{F1:rpm}). 토크 $T=r\,F_t$, 일률 $P=T\,\omega$ (\ref{F1:torque}).
-  \item $\vec f=i\,\vec l\times\vec B$ (\ref{F2:wireforce}), \ 운동 기전력 $e=(\vec u\times\vec B)\cdot\vec l$ (\ref{F2:motional}).
+  \item 고정자, 회전자, 공기 틈(\ref{P1:parts}). 직류기에서 계자는 고정자의 자극, 전기자는 회전자 겉면 홈에 넣은 도체들이다(\ref{P1:fieldarm}).
+  \item 좌표 $\Pthrx$ 오른쪽, $\Pthry$ 위, $\Pthrz$ 지면 밖. $\odot$ 지면 밖, $\otimes$ 지면 안. $\Pthrx\times\Pthry=\Pthrz$, $\Pthry\times\Pthrz=\Pthrx$, $\Pthrz\times\Pthrx=\Pthry$, 순서를 바꾸면 부호가 바뀐다. 토크 $\vec T=\vec r\times\vec F$, 반시계 토크는 $+\Pthrz$ (\ref{F1:cross}).
+  \item 원 위의 점의 속력 $u=r\,\omega$, 방향은 접선(\ref{F1:rotation}). $\omega_m=2\pi n_m/60$ (15.3) (\ref{F1:rpm}). 일률 $P=T\,\omega$ (\ref{F1:torque}).
+  \item $\vec f=i\,\vec l\times\vec B$ (\ref{F2:wireforce}). 운동 기전력: 도선을 따라 한 방향으로 걸을 때, 단위 전하가 받는 $\vec u\times\vec B$의 \emph{걷는 방향 성분}에 길이 $l$을 곱한 만큼 걷는 쪽 끝의 전위가 높다(\ref{F2:motional}. 셋이 수직이 아니면 도선을 따르는 성분만 전하를 민다).
 \end{itemize}
 \end{recall}
 
 % ---------------------------------------------------------------------
 \subsection{막대를 원통에 두르기}\label{P3:cyl}
 
-\paragraph{장치와 이름.}
-쇠 원통의 겉면에 축과 나란한 홈을 길게 파고, 홈마다 구리 도체(2부의 막대)를 넣는다. 원통 바깥은 움직이지 않는 자극이 둘러싼다. 움직이지 않는 바깥 부분이 \textbf{고정자}(stator), 안에서 도는 원통이 \textbf{회전자}(rotor)이다. 자기장을 만드는 부분을 \textbf{계자}(field)라 하는데, 직류기에서는 고정자의 자극이 계자이다(\textbf{계자 권선}에 직류를 흘린 전자석이나 영구 자석). 기전력이 생기고 큰 전류가 흐르는 도체 묶음은 \textbf{전기자}(armature)라 하며, 직류기에서는 회전자의 도체들이다.
+쇠 원통(회전자)의 겉면에 축과 나란한 홈을 파고, 홈마다 구리 도체(2부의 막대)를 넣는다. 원통의 축을 $\Pthrz$(지면 밖)로 잡고 단면을 앞에서 본다. 도체는 축과 나란하므로 점으로 보이고, 전류가 지면 밖이면 $\odot$, 지면 안이면 $\otimes$로 그린다. 도체가 놓인 원의 반지름은 $r$, 도체에서 자기장 속에 있는 부분의 길이(원통 철심의 축 방향 길이)는 $l$이다.
 
-원통의 축을 $\Pthrz$(지면 밖)로 잡고 단면을 앞에서 본다. 도체는 축과 나란하므로 점으로 보이고, 전류가 지면 밖이면 $\odot$, 지면 안이면 $\otimes$로 그린다. 원통 반지름은 $r$, 도체에서 자기장 속에 있는 부분의 길이(원통의 축 방향 길이)는 $l$이다.
-
+\noindent
+\begin{minipage}[c]{0.6\linewidth}
 \paragraph{도체의 자리에서 쓸 두 단위 벡터.}
-도체가 오른쪽 수평선에서 반시계로 각 $\theta$만큼 돌아간 자리에 있다(그림~\ref{P3:fig:geom} 왼쪽).
+도체가 오른쪽 수평선에서 반시계로 각 $\theta$만큼 돌아간 자리에 있다(그림~\ref{P3:fig:geom}).
 \begin{itemize}[leftmargin=*]
-  \item \textbf{반지름 방향} $\Pthrr=\cos\theta\,\Pthrx+\sin\theta\,\Pthry$: 축에서 도체 쪽, 바깥을 향한다.
-  \item \textbf{접선 방향} $\Pthrt=-\sin\theta\,\Pthrx+\cos\theta\,\Pthry$: 원통이 \emph{반시계}로 돌 때 도체가 움직이는 방향.
+  \item \textbf{반지름 방향} $\Pthrr=\cos\theta\,\Pthrx+\sin\theta\,\Pthry$: 축에서 도체 쪽, 바깥을 향하는 길이 1인 화살표.
+  \item \textbf{접선 방향} $\Pthrt=-\sin\theta\,\Pthrx+\cos\theta\,\Pthry$: $\Pthrr$를 반시계로 \ang{90} 돌린 화살표. $\cos(\theta+\ang{90})=-\sin\theta$, $\sin(\theta+\ang{90})=\cos\theta$이므로 $\Pthrr$의 식에 $\theta+\ang{90}$을 넣은 것과 같다.
 \end{itemize}
-성분끼리 곱해 더하면 $-\cos\theta\sin\theta+\sin\theta\cos\theta=0$이므로 둘은 수직이다. $\theta=0$(오른쪽 끝)에서 $\Pthrt=\Pthry$, 곧 오른쪽 끝의 점이 반시계로 돌면 위로 움직인다. 맞다.
-
-\begin{derive}[뒤에서 쓸 두 외적: $\Pthrz\times\Pthrr=\Pthrt$, \ $\Pthrr\times\Pthrt=\Pthrz$]
-\stp{1.} $\Pthrr$를 성분으로 쓰고 숫자는 밖으로 뺀 뒤, 표의 $\Pthrz\times\Pthrx=\Pthry$, $\Pthrz\times\Pthry=-\Pthrx$를 넣는다.
-\[ \Pthrz\times\Pthrr=\cos\theta\,(\Pthrz\times\Pthrx)+\sin\theta\,(\Pthrz\times\Pthry)=\cos\theta\,\Pthry-\sin\theta\,\Pthrx=\Pthrt . \]
-\stp{2.} 두 벡터를 펼치면 $\Pthrx\times\Pthrx=\Pthry\times\Pthry=0$이라 엇갈린 두 항만 남고, $\Pthry\times\Pthrx=-\Pthrz$이다.
-\[ \Pthrr\times\Pthrt=\cos^2\theta\,(\Pthrx\times\Pthry)-\sin^2\theta\,(\Pthry\times\Pthrx)=(\cos^2\theta+\sin^2\theta)\,\Pthrz=\Pthrz . \]
-\end{derive}
-둘째 식의 뜻: 도체에 접선 방향 힘 $f_\theta\,\Pthrt$가 걸리면 토크는 $\vec r\times\vec f=r\,f_\theta\,(\Pthrr\times\Pthrt)=r\,f_\theta\,\Pthrz$, 곧 \textbf{반시계 토크} $r\,f_\theta$이다(반시계를 $+$로 센다). 반지름 방향 힘은 축을 밀거나 당길 뿐 돌리지 못한다.
-
-\paragraph{속도.}
-원통이 $\omega_m$으로 반시계로 돌면 겉면의 도체는 원을 따라 움직이므로 기초 ①의 $u=r\omega$를 그대로 쓴다: $\vec u=r\,\omega_m\,\Pthrt$.
-\begin{numcheck}
-$r=\SI{0.1}{m}$, \SI{1200}{rpm}: $\omega_m=2\pi\times1200/60=\SI{125.66}{rad/s}$, $u=0.1\times125.66=\SI{12.57}{m/s}$. 레일 위 막대라면 1초에 \SI{12.57}{m}의 레일이 필요하다. 원통은 제자리에서 이 속도를 끝없이 낸다.
-\end{numcheck}
-
-\paragraph{반 바퀴 뒤에 무슨 일이 생기나.}
-가장 단순한 그림으로 시작한다. 오른쪽에 N극, 왼쪽에 S극이 있다. 자기장선은 N에서 나와 S로 들어가므로(\ref{F2:field}) 원통 속을 대략 오른쪽에서 왼쪽으로 지난다. 오른쪽 끝($\theta=0$)과 왼쪽 끝($\theta=\ang{180}$) 근처에서 $\vec B\approx-B\,\Pthrx$로 둔다. 도체 하나에 지면 안쪽($\otimes$) 전류 $i$를 \emph{일정하게} 흘린다. 곧 $\vec l=-l\,\Pthrz$.
-
-\begin{derive}[같은 도체, 반 바퀴 차이: 토크의 부호가 뒤집힌다]
-\stp{1. 힘} 두 자리에서 $\vec l$과 $\vec B$가 같으므로 힘도 같다.
-\[ \vec f=i\,(-l\,\Pthrz)\times(-B\,\Pthrx)=i\,l\,B\,(\Pthrz\times\Pthrx)=i\,l\,B\,\Pthry\qquad((-1)(-1)=+1,\ \text{위쪽}). \]
-\stp{2. 토크} $\theta=0$에서는 $\vec r=r\,\Pthrx$, $\theta=\ang{180}$에서는 $\vec r=-r\,\Pthrx$를 쓴다.
-\[ \vec T_{0}=r\,\Pthrx\times i\,l\,B\,\Pthry=+r\,i\,l\,B\,\Pthrz\ (\text{반시계}),\qquad \vec T_{180}=-r\,\Pthrx\times i\,l\,B\,\Pthry=-r\,i\,l\,B\,\Pthrz\ (\text{시계}). \]
-\end{derive}
-바퀴의 오른쪽 가장자리를 위로 밀면 반시계로, 왼쪽 가장자리를 위로 밀면 시계로 돈다. 힘은 같은 위쪽인데 원통의 \emph{반대편}에서 밀기 때문에 돌리는 방향이 뒤집힌다(그림~\ref{P3:fig:geom} 오른쪽).
-
-\begin{figure}[htbp]\centering
-\begin{tikzpicture}[font=\small,>=Stealth,scale=0.9]
-  \begin{scope}
+그래서 $\Pthrt$는 $\Pthrr$에 수직이고, 원통이 \emph{반시계}로 돌 때 도체가 움직이는 방향이다. 확인: $\theta=0$(오른쪽 끝)에서 $\Pthrt=\Pthry$, 오른쪽 끝의 점이 반시계로 돌면 위로 간다.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.37\linewidth}\centering
+\begin{tikzpicture}[font=\small,>=Stealth,scale=0.85]
     \draw[thick,fill=gray!12] (0,0) circle (1.6);
     \Pthrdot{0,0}
     \node[anchor=north,font=\scriptsize\sffamily,fill=gray!12,inner sep=1pt] at (0,-0.2) {축 ($\Pthrz$)};
@@ -95,31 +70,26 @@ $r=\SI{0.1}{m}$, \SI{1200}{rpm}: $\omega_m=2\pi\times1200/60=\SI{125.66}{rad/s}$
     \draw[colS,very thick,->] ($(40:1.45)+(130:0.18)$)--($(40:1.45)+(130:0.95)$) node[anchor=south east,inner sep=1pt]{$\Pthrt$};
     \draw[colP,thick,->] (-60:1.95) arc[start angle=-60,end angle=-20,radius=1.95];
     \node[colP,anchor=north west] at (-45:1.95) {$\omega_m$};
-  \end{scope}
-  \begin{scope}[xshift=7.0cm]
-    \fill[colN!75] (2.0,-1.0) rectangle (2.5,1.0); \node[white,font=\sffamily\bfseries] at (2.25,0) {N};
-    \fill[colS!75] (-2.5,-1.0) rectangle (-2.0,1.0); \node[white,font=\sffamily\bfseries] at (-2.25,0) {S};
-    \draw[thick,fill=gray!12] (0,0) circle (1.6);
-    \foreach \y in {-1.2,1.2} \draw[colE,thick,->] (1.95,\y)--(-1.95,\y);
-    \node[colE,font=\scriptsize,fill=gray!12,inner sep=1pt] at (0,0.95) {$\vec B\approx -B\,\Pthrx$};
-    \Pthrcross{1.35,0}
-    \Pthrcross{-1.35,0}
-    \draw[colF,very thick,->] (1.35,0.16)--(1.35,0.7) node[anchor=north east,inner sep=1pt]{$\vec f$};
-    \draw[colF,very thick,->] (-1.35,0.16)--(-1.35,0.7) node[anchor=north west,inner sep=1pt]{$\vec f$};
-    \draw[colK,thick,->] (0.55,-0.35) arc[start angle=-30,end angle=60,radius=0.55];
-    \node[colK,font=\scriptsize\sffamily] at (0.65,-0.7) {반시계};
-    \draw[colK,thick,->] (-0.55,-0.35) arc[start angle=210,end angle=120,radius=0.55];
-    \node[colK,font=\scriptsize\sffamily] at (-0.65,-0.7) {시계};
-  \end{scope}
 \end{tikzpicture}
-\Pthrcap{왼쪽: 원통 단면과 도체 자리의 두 단위 벡터($\vec u=r\omega_m\Pthrt$). 오른쪽: 같은 $\otimes$ 전류, 같은 위쪽 힘이 오른쪽에서는 반시계로, 왼쪽에서는 시계로 돌린다.}\label{P3:fig:geom}
-\end{figure}
+\Pthrcap{원통 단면과 도체 자리의 두 단위 벡터.}\label{P3:fig:geom}
+\end{minipage}
 
+\begin{derive}[뒤에서 쓸 두 외적: $\Pthrz\times\Pthrr=\Pthrt$, \ $\Pthrr\times\Pthrt=\Pthrz$]
+\stp{1.} $\Pthrr$를 성분으로 쓰고 숫자는 밖으로 뺀 뒤, 표의 $\Pthrz\times\Pthrx=\Pthry$와 순서를 바꾼 $\Pthrz\times\Pthry=-\Pthrx$를 넣는다.
+\[ \Pthrz\times\Pthrr=\cos\theta\,(\Pthrz\times\Pthrx)+\sin\theta\,(\Pthrz\times\Pthry)=\cos\theta\,\Pthry-\sin\theta\,\Pthrx=\Pthrt . \]
+\stp{2.} 두 벡터를 펼치면 $\Pthrx\times\Pthrx=\Pthry\times\Pthry=0$이라 엇갈린 두 항만 남고, $\Pthry\times\Pthrx=-\Pthrz$이다.
+\[ \Pthrr\times\Pthrt=\cos^2\theta\,(\Pthrx\times\Pthry)-\sin^2\theta\,(\Pthry\times\Pthrx)=(\cos^2\theta+\sin^2\theta)\,\Pthrz=\Pthrz . \]
+\end{derive}
+둘째 식의 뜻: 도체에 접선 방향 힘 $f_\theta\,\Pthrt$가 걸리면 토크는 $\vec r\times\vec f=r\,f_\theta\,(\Pthrr\times\Pthrt)=r\,f_\theta\,\Pthrz$, 곧 \textbf{반시계 토크} $r\,f_\theta$이다(이 부에서는 반시계를 $+$로 센다). 반지름 방향 힘은 $\Pthrr\times\Pthrr=0$이라 돌리지 못한다.
+
+\paragraph{속도.}
+원통이 $\omega_m$으로 반시계로 돌면 겉면의 도체는 원을 따라 움직이므로 기초 ①의 $u=r\omega$를 그대로 쓴다: $\vec u=r\,\omega_m\,\Pthrt$.
 \begin{numcheck}
-$i=\SI{10}{A}$, $l=\SI{0.2}{m}$, 극 아래 $B=\SI{0.9}{T}$, $r=\SI{0.1}{m}$: $f=ilB=\SI{1.8}{N}$, 토크의 크기 $rf=\SI{0.18}{N.m}$. 오른쪽에서 $+\SI{0.18}{N.m}$, 왼쪽에서 $-\SI{0.18}{N.m}$.
+$r=\SI{0.1}{m}$, \SI{1200}{rpm}: $\omega_m=2\pi\times1200/60=\SI{125.66}{rad/s}$, $u=0.1\times125.66=\SI{12.57}{m/s}$. 레일 위 막대라면 1초에 \SI{12.57}{m}의 레일이 필요하다. 원통은 제자리에서 이 속도를 끝없이 낸다.
 \end{numcheck}
 
-그러면 극 사이에서는 어떻게 될까? 도체가 한 바퀴 도는 동안 만나는 $B$를 정확히 알아야 한다. 다음 절에서 공기 틈의 자기장을 세운다.
+\paragraph{2부의 두 자리에서 모든 자리로.}
+2부(\ref{P2:cylinder}절)는 도체가 N극 바로 밑($\theta=0$)과 S극 바로 밑($\theta=\ang{180}$)에 있을 때만 계산했다. 그 사이, 특히 두 극 사이에서는 어떻게 될까? 도체가 한 바퀴 도는 동안 만나는 $B$를 알아야 한다. 다음 절에서 공기 틈의 자기장을 세운다.
 
 % ---------------------------------------------------------------------
 \subsection{고정자, 회전자, 공기 틈}\label{P3:gap}
@@ -127,10 +97,9 @@ $i=\SI{10}{A}$, $l=\SI{0.2}{m}$, 극 아래 $B=\SI{0.9}{T}$, $r=\SI{0.1}{m}$: $f
 \paragraph{고정자: 극은 짝수 개.}
 회전자 겉면 전체를 닫힌 면으로 보자. 자기장선에는 끝이 없으므로(\ref{F2:field}) N극 아래에서 회전자로 \emph{들어간} 자속은 회전자 속에서 사라지지 못하고 어딘가에서 \emph{나와야} 한다. 나오는 곳이 S극 아래이다. 극마다 자속 $\phi$가 같도록 똑같이 만들면 $(\text{N극 수})\,\phi=(\text{S극 수})\,\phi$, 곧 N극 수와 S극 수가 같다. 따라서 극 수 $P$는 짝수이다. 번갈아 놓는 것은 들어간 자속이 바로 옆 S극으로 짧게 나가게 하려는 것이다.
 
-\paragraph{회전자: 왜 얇은 철판을 겹치나.}
-고정자의 자기장은 일정한데 왜 회전자에서 와전류를 걱정할까? 회전자 쇠의 한 점을 따라가 보자. 그 점은 회전자와 함께 돌며 N극 아래(자속이 들어옴)와 S극 아래(자속이 나감)를 번갈아 지난다. 그 점에서 보면 $B$가 주기적으로 \emph{뒤집힌다}. N극 하나와 S극 하나를 지나면 한 주기이고, 한 바퀴에 N극을 $P/2$개 지나며, 1초에 $n_m/60$바퀴 도므로
+\paragraph{회전자 쇠가 보는 주파수.}
+1부(\ref{P1:lamination}절)에서 보았듯 회전자 쇠의 한 점은 N극 아래(자속이 들어옴)와 S극 아래(자속이 나감)를 번갈아 지나므로, 그 점에서 보면 $B$가 주기적으로 뒤집힌다. 그래서 회전자는 얇은 철판을 절연해 겹친다. 몇 번 뒤집히는지 세어 보자. N극 하나와 S극 하나를 지나면 한 주기이고, 한 바퀴에 N극을 $P/2$개 지나며, 1초에 $n_m/60$바퀴 돌므로
 \[ f_\text{회전자}=\frac{P}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}]\qquad(\text{예: }P=4,\ \SI{1200}{rpm}\text{이면 }2\times20=\SI{40}{Hz}). \]
-$B$가 바뀌는 쇠에서는 와전류가 돌고(\ref{F2:eddy}) 히스테리시스 손실이 생긴다(\ref{F2:hysteresis}). 와전류 손실은 판 두께의 제곱에 비례하므로 회전자는 절연한 얇은 철판을 겹쳐 만든다. 고정자 쇠의 $B$는 (전기자 전류의 영향을 무시하면) 시간에 따라 바뀌지 않으므로 같은 이유가 없다.
 
 \paragraph{공기 틈의 $B$: 방향과 부호.}
 회전자와 극 사이의 좁은 틈이 \textbf{공기 틈}이다. 철의 투자율이 크면 공기 쪽 자기장선은 철 표면에 거의 수직이다(\ref{F2:airgap}). 회전자 표면은 원통이므로 공기 틈의 $B$는 \textbf{반지름 방향}이고, 수 하나로 나타낼 수 있다. 자리 $\theta$의 공기 틈 자속 밀도를 $B_g(\theta)$로 쓰고 \textbf{고정자에서 회전자 쪽(안쪽)으로 향하면 $+$}로 센다.
@@ -145,12 +114,15 @@ N극 아래에서는 자속이 회전자로 들어가므로 $B_g>0$, S극 아래
 \[ H_\text{Fe}\,l_\text{Fe}+2\,H_g\,g=2\,N_FI_F . \]
 \stp{3. 철의 몫을 버린다} 철은 $\mu$가 수천 배 커서 $H_\text{Fe}l_\text{Fe}$가 공기 틈 항보다 훨씬 작다(포화 전, \ref{F2:saturation}). 버리고 $B=\mu_0H$를 쓰면
 \[ B_g\approx\frac{\mu_0\,N_F\,I_F}{g}. \]
-\stp{4. 결론} 극 아래의 어느 관이든 같은 권선을 뚫고 같은 $g$를 건너므로 $B_g$가 같다. \textbf{극 아래에서는 $B_g$가 거의 평평하다}.
+\stp{4. 극 아래는 평평} 극 아래의 어느 관이든 같은 권선을 뚫고 같은 $g$를 건너므로 $B_g$가 같다. \textbf{극 아래에서는 $B_g$가 거의 평평하다}.
+\stp{5. 극 사이: 고리를 반으로} 이번에는 그림~\ref{P3:fig:gap}의 점선 고리를 잡는다. 회전자 속 $\theta=\ang{90}$ 근처에서 극 사이 공기를 지나 요크로 나가고, 요크를 따라 N극 뿌리로 가서 N극 몸통 → N극 아래 공기 틈 → 회전자 속으로 처음 점에 돌아온다. 1단계의 고리에서 S극 쪽 절반을 극 사이 길로 바꾼 것이라, 이번에는 N극 권선만 뚫어 감싼 전류가 $N_FI_F$이다. 철의 몫을 버리면
+\[ (\text{극 사이 공기 길의 }H\times\text{길이})+H_g\,g=N_FI_F . \]
+3단계에서 $H_g\,g\approx N_FI_F$이므로 첫 항은 거의 $0$이다. 극 사이 공기 길의 $H$, 곧 $B=\mu_0H$가 거의 $0$이다.
 \end{derive}
-\textbf{극 사이에서는 거의 영.} 두 극 사이에서는 회전자 표면이 마주 보는 철이 멀리 떨어진 요크뿐이다. 거기서 자속이 드나들려면 긴 공기 길을 건너야 하고, 공기 길이 길면 자기 저항 $l/(\mu_0A)$가 크다(\ref{F2:iron}). 같은 기자력이 공기 길이에 반비례하는 $B$를 만든다고 어림하면, 공기 길이가 수십 배면 $B$는 수십 분의 일이다. 극 끝 근처에서는 자기장선이 조금 퍼지므로 $B_g$가 뚝 끊기지 않고 비탈을 그리며 줄어든다.
+\textbf{극 사이에서 $B_g\approx0$인 까닭}은 공기 길이 길어서만이 아니다. 극 사이 공기 길의 두 끝(회전자와 요크) 사이에는 감싸는 권선이 없어 밀어 줄 기자력이 남지 않기 때문이다. 극 끝 근처에서는 회전자가 극 머리의 모서리와 비스듬히 마주 보며 자기장선이 옆으로 퍼지므로 $B_g$가 뚝 끊기지 않고 비탈을 그리며 줄어든다.
 
 \begin{numcheck}
-$g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0.0015/(4\pi\times10^{-7})\approx\SI{1194}{A}$($N_F=500$이면 $I_F\approx\SI{2.39}{A}$). 같은 기자력이 \SI{30}{mm} 공기 길에 걸린다면 $B\approx\mu_0\times1194/0.03\approx\SI{0.05}{T}$, 극 아래의 $1/20$.
+$g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0.0015/(4\pi\times10^{-7})\approx\SI{1194}{A}$. $N_F=500$번이면 $I_F\approx\SI{2.39}{A}$이다.
 \end{numcheck}
 
 \begin{figure}[htbp]\centering
@@ -175,6 +147,9 @@ $g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0
     \draw[dashed,gray!50!black] (0,0)--(65:1.6);
     \draw[gray!50!black] (0.3,0) arc[start angle=0,end angle=65,radius=0.3];
     \node[gray!30!black,font=\scriptsize] at (52:0.62) {$\theta$};
+    \Pthrcross{29:2.16} \Pthrdot{-29:2.16} \Pthrcross{151:2.16} \Pthrdot{209:2.16}
+    \draw[colK,very thick,dashed] (95:1.3)--(95:2.43) arc[start angle=95,end angle=8,radius=2.43] -- (8:1.3) arc[start angle=8,end angle=95,radius=1.3];
+    \node[colK,font=\scriptsize\sffamily,fill=white,inner sep=1pt] at (72:1.98) {고리};
     \node[font=\scriptsize\sffamily,fill=gray!18,inner sep=1pt] at (0,-0.6) {회전자};
     \node[font=\scriptsize\sffamily,anchor=west] (Pthrgl) at (2.95,-1.5) {공기 틈 $g$};
     \draw[thin] (Pthrgl.west)--(-35:1.69);
@@ -195,7 +170,7 @@ $g=\SI{1.5}{mm}$에서 $B_g=\SI{1}{T}$이려면 극마다 $N_FI_F=B_g\,g/\mu_0=0
   \end{axis}
   \end{scope}
 \end{tikzpicture}
-\Pthrcap{2극 직류기의 공기 틈(계자 권선은 생략). 왼쪽: 자속은 N극 아래에서 공기 틈을 반지름 방향으로 건너 회전자로 들어가고, S극 아래에서 나와 요크를 따라 N극으로 돌아온다. 오른쪽: 공기 틈을 따라 잰 $B_g(\theta)$(고정자 → 회전자가 $+$). 극 아래에서 거의 평평한 $\pm B_p$, 극 사이에서 거의 $0$. 모양은 어림이다.}\label{P3:fig:gap}
+\Pthrcap{2극 직류기의 공기 틈. 왼쪽: $\otimes$, $\odot$는 계자 권선이 극 몸통 위아래를 지나는 자리. 주황 점선은 5단계의 고리. 자속은 N극 아래에서 공기 틈을 반지름 방향으로 건너 회전자로 들어가고, S극 아래에서 나와 요크를 따라 N극으로 돌아온다. 오른쪽: 공기 틈을 따라 잰 $B_g(\theta)$(고정자 → 회전자가 $+$). 극 아래에서 거의 평평한 $\pm B_p$, 극 사이에서 거의 $0$. 모양은 어림이다.}\label{P3:fig:gap}
 \end{figure}
 
 \textbf{한 바퀴의 합은 영.} 그래프에서 $+$ 넓이와 $-$ 넓이가 같다. N극 아래로 들어간 자속이 S극 아래로 모두 나오기 때문이다(극 수가 짝수인 것과 같은 이유).

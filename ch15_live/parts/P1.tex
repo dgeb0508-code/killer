@@ -8,6 +8,7 @@
 \renewcommand{\thePonefig}{P1-\arabic{Ponefig}}
 \newcommand{\Ponecap}[1]{\par\smallskip\refstepcounter{Ponefig}\begin{minipage}{0.94\linewidth}\small\raggedright{\sffamily\bfseries 그림 \thePonefig.}\ #1\end{minipage}\par}
 \newcommand{\Ponerel}{\mathcal{R}}
+\newcommand{\Ponehead}[1]{\par\addvspace{4pt}\noindent{\sffamily\bfseries #1}\ \ignorespaces}% 짧은 단락 머리
 
 냉장고, 세탁기, 선풍기, 자동차 와이퍼 속에서는 모두 \textbf{전동기}(motor)가 돈다. 이 부는 전동기를 \emph{바깥에서} 본다. 어떤 부품으로 되어 있는지, 어떤 종류가 있는지, 전력이 어디로 들어가 어디로 빠지는지, 이름판의 숫자를 어떻게 읽는지를 다룬다. 전류가 \emph{어떻게} 도는 힘이 되는지는 2부(레일 위 막대)와 3부(회전 직류기)에서 유도한다. 이 부의 도구는 모두 기초 ①, ②에서 세웠고, 필요한 곳마다 회색 상자로 다시 적는다.
 
@@ -19,7 +20,7 @@
 % ---------------------------------------------------------------------
 \subsection{전동기와 발전기: 에너지가 들어오는 쪽이 정한다}\label{P1:motorgen}
 
-\paragraph{정의.} \textbf{전동기}는 전기 에너지를 받아 축을 돌리는(기계 에너지를 내는) 기계이다. 거꾸로 축을 돌려 받은 기계 에너지를 전기 에너지로 내는 기계를 \textbf{발전기}(generator)라 한다. 둘을 함께 \textbf{전기 기계}(electric machine)라 부른다.
+\Ponehead{정의.} \textbf{전동기}는 전기 에너지를 받아 축을 돌리는(기계 에너지를 내는) 기계이다. 거꾸로 축을 돌려 받은 기계 에너지를 전기 에너지로 내는 기계를 \textbf{발전기}(generator)라 한다. 둘을 함께 \textbf{전기 기계}(electric machine)라 부른다.
 
 교재에 따르면 전기 기계는 대부분 \emph{같은 기계가 둘 다} 된다. 왜 그럴 수 있는지는 기초 ②에서 세운 것만으로 설명된다.
 
@@ -32,7 +33,7 @@
 \end{itemize}
 \end{recall}
 
-\paragraph{한 도체 안의 두 방향.}
+\Ponehead{한 도체 안의 두 방향.}
 자기장 속에서 움직이는 도체 하나를 생각한다. 이 도체에는 기전력 $e$가 생겨 있으므로, 도체는 작은 배터리처럼 $+$ 끝을 가진다. 이 도체에 전류 $i$가 흐르는 방향은 두 가지뿐이다.
 \begin{itemize}[leftmargin=*,itemsep=1pt,parsep=0pt]
   \item \textbf{전류가 $+$ 끝으로 들어간다.} 바깥 전원이 기전력을 거슬러 전류를 밀어 넣는 경우이다. 수동 부호 규약에 따라 도체는 전기 전력 $e\,i$를 \emph{받는다}. 받은 전력은 사라지지 않고, $f\,u=e\,i$에 따라 같은 크기의 기계 일률로 나간다. 이것이 \textbf{전동기}이다.
@@ -78,7 +79,7 @@
   \draw (0,0) circle (2.3);
   \fill[colN!80] (45:1.8) arc (45:-45:1.8) -- (-45:1.42) arc (-45:45:1.42) -- cycle;
   \fill[colS!80] (135:1.8) arc (135:225:1.8) -- (225:1.42) arc (225:135:1.42) -- cycle;
-  \node[white,font=\sffamily\bfseries\small] at (-4:1.62) {N};
+  \node[white,font=\sffamily\bfseries\small] at (9:1.62) {N};
   \node[white,font=\sffamily\bfseries\small] at (180:1.62) {S};
   \fill[gray!60] (0,0) circle (1.12);
   \fill[gray!15] (0,0) circle (0.2);
@@ -96,7 +97,7 @@
 
 고정자와 회전자의 몸통은 철이다. 같은 $H$에서 철 속의 $B$는 공기의 수천 배이다(비투자율 $\mu_r$이 수천, \ref{F2:iron}절). 그래서 자속이 지나는 길을 거의 다 철로 채우면 같은 계자 전류로 큰 $B$를 얻는다. $f=ilB$와 $e=Blu$가 모두 $B$에 비례하므로 $B$가 클수록 같은 크기의 기계가 더 센 힘과 더 큰 전압을 낸다.
 
-\paragraph{공기 틈은 왜 좁게 만드나.} 기초 ②의 자기 회로를 다시 적는다.
+\Ponehead{공기 틈은 왜 좁게 만드나.} 기초 ②의 자기 회로를 다시 적는다.
 \begin{recall}
 철 고리에 길이 $g$인 공기 틈이 있으면 $\Phi = N I/(\Ponerel_\text{Fe}+\Ponerel_g)$, 자기 저항 $\Ponerel=l/(\mu A)$. 공기의 $\mu_0$은 철의 수천 분의 일이라 \SI{1}{mm} 틈의 자기 저항이 \SI{30}{cm} 철의 10배였고, $B=\SI{1}{T}$에 기자력 $NI\approx\SI{875}{A}$가 필요했다(\ref{F2:iron}절).
 \end{recall}
@@ -118,27 +119,19 @@ $\Ponerel_g$가 두 배인 \SI{159200}{A/Wb}가 되므로 $NI=\Phi(\Ponerel_\tex
   \item \textbf{전기자}(armature) \textbf{권선}: 자기장 속에서 움직이며 전류가 흘러, 전기 에너지와 기계 에너지가 서로 바뀌는 권선. ``일하는 전류''가 흐르는 곳이다.
 \end{itemize}
 
-\paragraph{왜 둘로 나누나.}
+\Ponehead{왜 둘로 나누나.}
 힘 $f=ilB$와 기전력 $e=Blu$는 모두 \emph{두 가지의 곱}이다. 하나는 자기장 $B$, 다른 하나는 도체의 전류 $i$ 또는 움직임 $u$이다. 두 몫을 나누어 맡기면 각각을 따로 설계하고 조절할 수 있다.
 
 계자 권선이 \emph{에너지를 바꾸지 않는다}는 것은 기초 ②로 보일 수 있다.
 \begin{recall}
 코일의 단자 전압은 $v=L\,di/dt$에 도선 저항의 $R\,i$를 더한 것이다. 전류가 일정하면 $di/dt=0$이라 $R\,i$만 남는다(\ref{F2:inductance}절).
 \end{recall}
-직류기의 계자는 직류 전원으로 공급하므로 계자 전류 $I_F$가 일정하다. 그러면 계자 권선 단자에 걸리는 전압은 저항 몫 $R_F I_F$뿐이고, 계자에 들어가는 전력은
-\[
-V_F\,I_F = (R_F I_F)\,I_F = R_F I_F^2
-\]
-로 전부 열이 된다. 첫 등호는 $V_F=R_FI_F$를 대입한 것이다. 계자는 무대의 조명처럼 $B$를 켜 둘 뿐, 축의 일로 바뀌는 전력은 없다. 전기 전력이 기계 일률로 바뀌는 곳은 $e\,i=f\,u$가 성립하는 곳, 곧 \emph{자기장 속에서 움직이면서 전류가 흐르는 도체}이다. 그것이 전기자이다. 그래서 발전기로 쓸 때도 전기는 전기자에서 나온다.
+직류기의 계자는 직류 전원으로 공급하므로 계자 전류 $I_F$가 일정하다. 그러면 계자 권선 단자 전압은 저항 몫 $V_F=R_F I_F$뿐이고, 이것을 대입하면 계자에 들어가는 전력은 $V_FI_F=(R_FI_F)I_F=R_FI_F^2$로 전부 열이 된다. 계자는 무대의 조명처럼 $B$를 켜 둘 뿐, 축의 일로 바뀌는 전력은 없다. 전기 전력이 기계 일률로 바뀌는 곳은 $e\,i=f\,u$가 성립하는 곳, 곧 \emph{자기장 속에서 움직이면서 전류가 흐르는 도체}이다. 그것이 전기자이다. 그래서 발전기로 쓸 때도 전기는 전기자에서 나온다.
 
-\paragraph{짐이 무거워지면 전기자 전류가 커진다(미리 보기).}
-전기자 도체가 일정한 속도로 짐을 끌고 있다고 하자. 속도가 일정하면 알짜힘이 $0$이므로(\ref{F1:newton}절) 도체가 받는 자기력 $f$는 짐이 당기는 힘 $F_\text{짐}$과 같아야 한다.
-\[
-i\,l\,B = F_\text{짐}\quad\Longrightarrow\quad i=\frac{F_\text{짐}}{l\,B}.
-\]
-양변을 $lB$로 나누었다. $l$과 $B$는 기계가 정하므로, 짐이 무거울수록 전기자 전류가 크다. 전원이 어떻게 그 전류를 \emph{알아서} 더 보내 주는지는 2부에서 역기전력으로 유도한다.
+\Ponehead{짐이 무거워지면 전기자 전류가 커진다(미리 보기).}
+전기자 도체가 일정한 속도로 짐을 끌고 있다고 하자. 속도가 일정하면 알짜힘이 $0$이므로(\ref{F1:newton}절) 도체가 받는 자기력 $f=ilB$는 짐이 당기는 힘 $F_\text{짐}$과 같아야 한다. $ilB=F_\text{짐}$의 양변을 $lB$로 나누면 $i=F_\text{짐}/(lB)$이다. $l$과 $B$는 기계가 정하므로, 짐이 무거울수록 전기자 전류가 크다. 전원이 어떻게 그 전류를 \emph{알아서} 더 보내 주는지는 2부에서 역기전력으로 유도한다.
 
-\paragraph{계자와 전기자의 자리는 기계마다 다르다.}
+\Ponehead{계자와 전기자의 자리는 기계마다 다르다.}
 \begin{itemize}[leftmargin=*,itemsep=1pt,parsep=0pt]
   \item \textbf{직류기}: 계자는 고정자, 전기자는 회전자에 있다. 전기자 전류를 극이 바뀔 때마다 뒤집어야 하고(아래), 그 스위치인 정류자가 코일과 함께 돌아야 하기 때문이다(\ref{P1:commutator}절, 3부).
   \item \textbf{삼상 동기기}: 교재에 따르면 거꾸로 계자가 회전자에, 전기자가 고정자에 있다. 그럴듯한 까닭은 아래.
@@ -166,12 +159,9 @@ i\,l\,B = F_\text{짐}\quad\Longrightarrow\quad i=\frac{F_\text{짐}}{l\,B}.
 \end{recall}
 두 손실 모두 \emph{$B$가 바뀔 때만} 생긴다($f=0$이면 $0$). 그러니 물어야 할 것은 ``전동기의 어느 쇠에서 $B$가 바뀌는가''이다.
 
-\paragraph{직류기 고정자의 쇠.} 계자 전류가 일정하므로 고정자 속 $B$도 거의 일정하다. 원리상 이 쇠에는 와전류가 거의 생기지 않는다. (실제로는 회전자 홈이 지나갈 때마다 극 표면의 $B$가 조금씩 출렁이므로, 극 끝도 얇은 판으로 만드는 일이 많다.)
+\Ponehead{직류기 고정자의 쇠.} 계자 전류가 일정하므로 고정자 속 $B$도 거의 일정하다. 원리상 이 쇠에는 와전류 손실도 히스테리시스 손실도 거의 없다. (실제로는 회전자 홈이 지나갈 때마다 극 표면의 $B$가 조금씩 출렁이므로, 극 끝도 얇은 판으로 만드는 일이 많다.)
 
-\paragraph{회전자의 쇠.} 고정자의 자기장은 가만히 있어도, 회전자는 그 속에서 돈다. 회전자 철심 위의 한 점 P를 따라가 보자(그림~\ref{P1:fig:rotorpoint}).
-P가 N극 아래에 있으면 자기장선이 N극에서 나와 공기 틈을 건너 회전자로 들어오므로, P에서 $B$는 회전자의 \emph{안쪽}을 향한다. 반 바퀴 뒤 S극 아래에서는 자기장선이 회전자에서 나와 S극으로 들어가므로 \emph{바깥쪽}을 향한다.
-그림의 두 굵은 보라 화살표는 공간에서는 똑같이 왼쪽(N에서 S 쪽)을 향한다. 바뀐 것은 자기장이 아니라 P의 자리이다. P가 반 바퀴 돌아 P의 ``안쪽''이 반대 방향이 되었다. 그래서 P와 함께 도는 쪽에서 보면 $B$가 한 바퀴에 한 번 뒤집혔다가 돌아온다. 곧 회전자 쇠는 \textbf{바뀌는 자기장}을 본다. 그래서 회전자 철심은 축에 수직인 얇은 원판을 절연해 겹쳐 만든다. 회전자 속 $B$는 단면(축에 수직인 면) 안에 있으므로 판 면과 나란하여, 기초 ②의 조건을 만족한다.
-
+\Ponehead{회전자의 쇠.} 고정자의 자기장은 가만히 있어도, 회전자는 그 속에서 돈다. 회전자 철심 위의 한 점 P를 따라가 보자(그림~\ref{P1:fig:rotorpoint}).
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small,>=Stealth,scale=0.75]
   \foreach \sx in {0,6.2} {
@@ -204,8 +194,11 @@ P가 N극 아래에 있으면 자기장선이 N극에서 나와 공기 틈을 �
 \end{tikzpicture}
 \Ponecap{회전자 위의 점 P(주황)가 보는 자기장. 고정자 자기장은 그대로인데, P에서 본 $B$(보라 굵은 화살표)는 반 바퀴마다 안쪽과 바깥쪽으로 뒤집힌다.}\label{P1:fig:rotorpoint}
 \end{center}
+P가 N극 아래에 있으면 자기장선이 N극에서 나와 공기 틈을 건너 회전자로 들어오므로, P에서 $B$는 회전자의 \emph{안쪽}을 향한다. 반 바퀴 뒤 S극 아래에서는 자기장선이 회전자에서 나와 S극으로 들어가므로 \emph{바깥쪽}을 향한다.
+그림의 두 굵은 보라 화살표는 공간에서는 똑같이 왼쪽(N에서 S 쪽)을 향한다. 바뀐 것은 자기장이 아니라 P의 자리이다. P가 반 바퀴 돌아 P의 ``안쪽''이 반대 방향이 되었다. 그래서 P와 함께 도는 쪽에서 보면 $B$가 한 바퀴에 한 번 뒤집혔다가 돌아온다. 곧 회전자 쇠는 \textbf{바뀌는 자기장}을 본다. 그래서 회전자 철심은 축에 수직인 얇은 원판을 절연해 겹쳐 만든다. 회전자 속 $B$는 단면(축에 수직인 면) 안에 있으므로 판 면과 나란하여, 기초 ②의 조건을 만족한다.
 
-\paragraph{얼마나 빨리 바뀌나.}
+
+\Ponehead{얼마나 빨리 바뀌나.}
 극이 2개이면 P는 한 바퀴에 N, S를 한 번씩 지나므로 $B$가 한 주기 오르내린다. 극이 4개이면 한 바퀴에 N, S, N, S를 지나 두 주기이다. 곧 한 바퀴에 (극 수)$/2$주기이고, 회전수 $n_m$(rpm)은 1초에 $n_m/60$바퀴이므로
 \[
 f_\text{회전자}=\frac{\text{극 수}}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
@@ -216,7 +209,7 @@ f_\text{회전자}=\frac{\text{극 수}}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 2극 \SI{1150}{rpm}: $f=1\times1150/60\approx\SI{19.2}{Hz}$. 4극 \SI{1800}{rpm}: $f=2\times1800/60=\SI{60}{Hz}$. 2극이 \SI{1150}{rpm}에서 \SI{1800}{rpm}으로 빨라지면 $f$가 $1.57$배이므로, $B_m$이 같을 때 와전류 손실($\propto f^2$)은 $2.45$배, 히스테리시스 손실($\propto f$)은 $1.57$배.
 \end{numcheck}
 
-\paragraph{교류 전동기의 고정자.} 교류 전동기는 고정자 권선에 교류가 흐르므로 고정자 속 $B$가 전원 주파수로 오르내린다. 같은 까닭으로 고정자 철심도 얇은 판으로 만든다.
+\Ponehead{교류 전동기의 고정자.} 교류 전동기는 고정자 권선에 교류가 흐르므로 고정자 속 $B$가 전원 주파수로 오르내린다. 같은 까닭으로 고정자 철심도 얇은 판으로 만든다.
 
 % ---------------------------------------------------------------------
 \subsection{전동기의 종류}\label{P1:types}
@@ -252,7 +245,7 @@ f_\text{회전자}=\frac{\text{극 수}}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 \end{itemize}
 유도 전동기와 동기 전동기가 \emph{왜} 그렇게 도는지는 교재의 뒤 장(교류 기계)에서 다루고, 이 노트의 범위 밖이다. 이 노트의 2--4부는 \textbf{분리 여자 직류기}만 다룬다. 영구 자석형은 계자 자속을 바꿀 수 없다는 것만 다르므로, 분리 여자기의 식에서 계자 자속을 고정된 값으로 두면 된다. 분권, 직권, 복권과 교류 전동기의 속은 다루지 않는다.
 
-\paragraph{어디에 얼마나 쓰이나.} 아래는 유도한 것이 아니라 모두 교재에 실린 사실이다.
+\Ponehead{어디에 얼마나 쓰이나.} 아래는 유도한 것이 아니라 모두 교재에 실린 사실이다.
 \begin{itemize}[leftmargin=*,itemsep=1pt,parsep=0pt]
   \item 가장 흔한 것은 구조가 단순하고 튼튼한 유도 전동기이다.
   \item 교재 표 15.1에 따르면 삼상 유도 전동기는 대략 \SI{1}{hp}에서 \SI{5000}{hp}(\SI{0.75}{kW}에서 \SI{3.73}{MW})까지, 영구 자석형 직류 전동기는 $\tfrac{1}{20}$\,\si{hp}에서 \SI{10}{hp}(\SI{37}{W}에서 \SI{7.5}{kW})까지 쓴다. 괄호 속은 $\SI{1}{hp}=\SI{746}{W}$(\ref{F1:hp}절)로 바꾼 값이다.
@@ -351,7 +344,7 @@ f_\text{회전자}=\frac{\text{극 수}}{2}\cdot\frac{n_m}{60}\quad[\si{Hz}].
 쇠 손실, 마찰 손실, 바람 손실은 기계가 돌기만 하면 생기므로 묶어서 \textbf{회전 손실}(rotational loss)이라고도 부른다. 3부에서 이 이름을 쓴다.
 
 
-\paragraph{쓸 식들.}
+\Ponehead{쓸 식들.}
 출력은 축이 짐에 넘기는 기계 일률이다. 축이 짐에 주는 토크를 \textbf{출력 토크} $T_\text{out}$이라 하면, 회전 일률 $P=T\omega$(\ref{F1:torque}절)에서 바로
 \begin{equation}
 P_\text{out}=T_\text{out}\,\omega_m \tag{15.2}\label{P1:eq152}
@@ -373,7 +366,7 @@ P_\text{out}(\si{hp})=\frac{P_\text{out}(\si{W})}{746} \tag{15.5}\label{P1:eq155
 
 교재의 식 (15.1) $P_\text{in}=\sqrt3\,V_L I_L\cos\theta$를 네 계단으로 세운다. ① 교류 한 줄의 평균 전력, ② 실효값, ③ 전류가 어긋나면(역률), ④ 세 상을 합치고 선간 전압으로 바꾸기.
 
-\paragraph{① 교류와 순간 전력.}
+\Ponehead{① 교류와 순간 전력.}
 \textbf{교류}(alternating current)는 크기와 방향이 시간에 따라 사인 모양으로 오르내리는 전압이나 전류이다.
 \[
 v(t)=V_m\cos\omega t .
@@ -382,7 +375,7 @@ $V_m$은 최댓값, $f$는 1초에 오르내리는 횟수(\si{Hz})이다. 코사
 
 \ref{F1:power}절의 $p=v\,i$는 짧은 시간 $dt$에 대해 유도했으므로 매 순간 성립한다. 이것을 \textbf{순간 전력}이라 한다. 교류에서는 $p$가 한 주기 안에서 오르내리므로, 전동기가 받는 에너지를 말하려면 \textbf{평균 전력} $P=(\text{한 주기 동안 받은 에너지})/(\text{주기})$를 쓴다. 주기마다 같은 일이 되풀이되므로 한 주기의 평균이 곧 오랜 시간의 평균이다.
 
-\paragraph{② 저항이면: 평균 전력과 실효값.}
+\Ponehead{② 저항이면: 평균 전력과 실효값.}
 저항에서는 옴의 법칙으로 $i=v/R$이므로 전류도 같은 박자로 오르내린다. $i(t)=I_m\cos\omega t$, $I_m=V_m/R$.
 \begin{derive}[저항의 평균 전력]
 순간 전력은 $p=v\,i=V_mI_m\cos^2\omega t$. 배각 공식 $\cos^2x=\tfrac12(1+\cos2x)$를 쓰면
@@ -395,13 +388,13 @@ P=\frac{V_mI_m}{2}=\frac{V_m}{\sqrt2}\cdot\frac{I_m}{\sqrt2}.
 \]
 마지막은 $2=\sqrt2\cdot\sqrt2$로 나눈 것이다.
 \end{derive}
-직류에서는 $P=V\,I$였다. 교류도 같은 모양 $P=V\,I$로 쓰고 싶으면 $V=V_m/\sqrt2$, $I=I_m/\sqrt2$로 정하면 된다. 이것을 \textbf{실효값}(rms value)이라 한다. 그러면 $P=VI=RI^2$이므로, 실효값 \SI{1}{A}의 교류는 저항에서 \SI{1}{A}의 직류와 같은 평균 열을 낸다. 이름 rms(root mean square, 제곱 평균의 제곱근)는 $I=\sqrt{(i^2\text{의 평균})}$에서 왔다. 위 유도와 같은 배각 공식으로 $i^2=I_m^2\cos^2\omega t$의 평균은 $I_m^2/2$이고, 그 제곱근이 $I_m/\sqrt2$이다. 교류의 전압과 전류는 보통 실효값으로 적는다. 교재 예제의 \SI{440}{V}, \SI{6.8}{A}도 실효값이다.
+직류에서는 $P=V\,I$였다. 교류도 같은 모양 $P=V\,I$로 쓰고 싶으면 $V=V_m/\sqrt2$, $I=I_m/\sqrt2$로 정하면 된다. 이것을 \textbf{실효값}(rms value)이라 한다. 그러면 $P=VI=RI^2$이므로, 실효값 \SI{1}{A}의 교류는 저항에서 \SI{1}{A}의 직류와 같은 평균 열을 낸다. 이름 rms(root mean square, 제곱 평균의 제곱근)는 $I=\sqrt{i^2\text{의 평균}}$에서 왔다. 위와 같은 배각 공식으로 $i^2$의 평균은 $I_m^2/2$이고, 그 제곱근이 $I_m/\sqrt2$이다. 교류의 전압과 전류는 보통 실효값으로 적는다. 교재 예제의 \SI{440}{V}, \SI{6.8}{A}도 실효값이다.
 
 \begin{numcheck}
 실효값 \SI{220}{V}의 최댓값은 $220\sqrt2\approx\SI{311}{V}$. \SI{100}{\ohm}에 걸면 $P=VI=220\times2.2=\SI{484}{W}$, 최댓값으로 $V_mI_m/2=311\times3.11/2\approx\SI{484}{W}$. 같다.
 \end{numcheck}
 
-\paragraph{③ 전류가 어긋나면: 역률.}
+\Ponehead{③ 전류가 어긋나면: 역률.}
 전동기는 순수한 저항이 아니다. 전동기의 철에 $B$를 세우려면 권선이 코일로서 전류를 받아야 하고, 코일에서는 전압과 전류가 같은 박자로 오르내리지 않는다(아래에서 확인한다). 전류가 전압보다 각도 $\theta$만큼 \textbf{늦다}고 하자. 곧 전류의 꼭대기가 전압의 꼭대기보다 $\theta/\omega$초 뒤에 온다.
 \[
 i(t)=I_m\cos(\omega t-\theta).
@@ -432,14 +425,14 @@ $\cos\theta$를 \textbf{역률}(power factor)이라 하고, 흔히 퍼센트로 
   \addplot[colP,thick,dotted,domain=0:720] {0.4*cos(40)};
   \node[font=\scriptsize\sffamily,colP!80!black,anchor=west] at (axis cs:728,0.33) {평균 $P$};
   \draw[colN,thick] (axis cs:90,-0.08)--(axis cs:90,0.08); \draw[colN,thick] (axis cs:130,-0.08)--(axis cs:130,0.08);
-  \node[font=\scriptsize\sffamily,colN] (Ponepneg) at (axis cs:40,-0.75) {$p<0$ 구간};
+  \node[font=\scriptsize\sffamily,colN,anchor=west] (Ponepneg) at (axis cs:12,-0.8) {$p<0$ 구간};
   \draw[colN,thin] (Ponepneg.north east)--(axis cs:108,-0.06);
 \end{axis}
 \end{tikzpicture}
 \Ponecap{전류가 전압보다 $\theta=\ang{40}$ 늦을 때. $v$와 $i$의 부호가 엇갈리는 구간(빨간 눈금 사이)에서 $p<0$, 곧 에너지를 전원으로 돌려준다. 그래서 평균이 $\tfrac12V_mI_m\cos\theta$로 줄어든다.}\label{P1:fig:pf}
 \end{center}
 
-\paragraph{④-1 삼상과 Y 결선.}
+\Ponehead{④-1 삼상과 Y 결선.}
 \textbf{삼상}(three-phase) 전원은 크기가 같고 서로 3분의 1 주기(\ang{120})씩 어긋난 교류 전압 세 개를 낸다. 교재 예제의 전동기처럼 큰 전동기는 대부분 삼상으로 돈다. 전동기의 세 권선(상, phase)을 한 점 n(중성점)에 모으고 나머지 끝을 세 전선 a, b, c에 잇는 방식을 \textbf{Y 결선}이라 한다(그림~\ref{P1:fig:wye} 왼쪽). 각 권선에 걸리는 전압을 \textbf{상전압} $v_{an},v_{bn},v_{cn}$이라 한다.
 \[
 v_{an}=V_m\cos\omega t,\qquad v_{bn}=V_m\cos(\omega t-\ang{120}),\qquad v_{cn}=V_m\cos(\omega t-\ang{240}).
@@ -473,7 +466,7 @@ P=3\,V_\text{ph}\,I_\text{ph}\cos\theta .
 \Ponecap{왼쪽: Y 결선. 오른쪽: 상전압을 도는 화살표로 그린 것. 두 화살표의 차가 선간 전압이다.}\label{P1:fig:wye}
 \end{center}
 
-\paragraph{④-2 선간 전압은 상전압의 $\sqrt3$배.}
+\Ponehead{④-2 선간 전압은 상전압의 $\sqrt3$배.}
 그런데 이름판의 \SI{440}{V}는 상전압이 아니라 두 전선 사이의 \textbf{선간 전압}(line voltage) $V_L$이다. 중성점 n은 보통 밖으로 나와 있지 않아서, 바깥에서 잴 수 있는 것은 전선과 전선 사이이기 때문이다. a에서 n을 거쳐 b로 가는 길에 KVL(\ref{F1:kvl}절)을 쓰면
 \[
 v_{ab}=v_{an}+v_{nb}=v_{an}-v_{bn}
@@ -492,7 +485,7 @@ $\cos\ang{120}=-\tfrac12$를 넣었다. 따라서 $v_{ab}$의 최댓값은 $\sqr
 \end{derive}
 
 
-\paragraph{④-3 합치기.}
+\Ponehead{④-3 합치기.}
 Y 결선에서는 전선 a를 흐르는 전류가 그대로 a상 권선을 흐른다(한 줄로 이어져 있다). 곧 선 전류 $I_L=I_\text{ph}$이다. ④-1의 $P=3V_\text{ph}I_\text{ph}\cos\theta$에 $V_\text{ph}=V_L/\sqrt3$와 $I_\text{ph}=I_L$을 대입한다.
 \[
 P=3\cdot\frac{V_L}{\sqrt3}\cdot I_L\cos\theta=\sqrt3\,V_L\,I_L\cos\theta .
@@ -517,7 +510,7 @@ $V_L$: 선간 전압(실효값), \ $I_L$: 선 전류(실효값), \ $\cos\theta$:
 
 교재에 따르면 전동기의 효율은 정격 근처에서 대개 \SIrange{85}{95}{\percent}이고, 출력이 아주 작으면 크게 떨어진다. 이 모양이 왜 나오는지를 손실의 성질에서 유도한다.
 
-\paragraph{손실을 두 무리로 나눈다.}
+\Ponehead{손실을 두 무리로 나눈다.}
 \begin{itemize}[leftmargin=*,itemsep=1pt,parsep=0pt]
   \item \textbf{고정 손실} $P_0$: 쇠, 마찰, 바람 손실. 쇠 손실은 $B$의 크기와 바뀌는 빠르기(전원 전압과 속도가 정한다)에, 마찰과 바람은 속도에 달려 있다(\ref{P1:lamination}절). 짐이 바뀌어도 속도는 조금만 바뀌므로(\ref{P1:sr}절) 짐과 거의 상관없이 일정하다고 본다.
   \item \textbf{부하 손실}: 구리 손실 $R\,I^2$. 전류는 출력에 대략 비례한다. \ref{P1:fieldarm}절의 미리 보기에서 전기자 전류는 짐의 힘에 비례했고($i=F_\text{짐}/(lB)$), 출력은 (힘)$\times$(속도)인데 속도는 거의 일정하기 때문이다. 그러면 구리 손실은 출력의 제곱에 비례한다.
@@ -561,8 +554,8 @@ $x=1$이면 $\eta=1/(1+0.035+0.0485)\approx\SI{92.3}{\percent}$로 예제의 값
   \addplot[gray!70!black,very thick] {0.035}; \addlegendentry{고정 $a$}
   \addplot[colI!85!black,very thick,dashed] {0.0485*x*x}; \addlegendentry{구리 $b x^2$}
   \addplot[colN,very thick] {0.035+0.0485*x*x}; \addlegendentry{합}
-  \draw[colK,thick,dotted] (axis cs:0.8495,0)--(axis cs:0.8495,0.11);
-  \node[font=\small,anchor=south,fill=white,inner sep=1pt] at (axis cs:0.8495,0.115) {$x^{*}$};
+  \draw[colK,thick,dotted] (axis cs:0.8495,0)--(axis cs:0.8495,0.07);
+  \node[font=\small,anchor=north west,inner sep=1pt] at (axis cs:0.87,0.03) {$x^{*}$};
 \end{axis}
 \begin{axis}[at={(loss.east)},anchor=west,xshift=1.4cm,width=6.6cm,height=4.1cm,xmin=0,xmax=2,ymin=0,ymax=100,
   xlabel={\small $x=P_\text{out}/P_\text{정격}$},ylabel={\small $\eta$ (\%)},
@@ -584,7 +577,7 @@ $x=1$이면 $\eta=1/(1+0.035+0.0485)\approx\SI{92.3}{\percent}$로 예제의 값
 
 교재에 따르면 \textbf{정격 출력}(rated output)은 전동기가 \emph{계속} 안전하게 낼 수 있는 출력이다. 잠깐이면 몇 배를 낼 수도 있지만 손실이 커져 온도가 올라간다. 왜 ``잠깐''은 되고 ``계속''은 안 되는지를 에너지 보존으로 따져 본다.
 
-\paragraph{열이 쌓이는 빠르기와 빠지는 빠르기.}
+\Ponehead{열이 쌓이는 빠르기와 빠지는 빠르기.}
 손실 $P_\text{손실}$은 모두 열로 기계 안에 들어온다. 이 열의 일부는 기계를 데우고(쌓이고), 일부는 바깥 공기로 빠져나간다. 기계 전체가 한 온도라고 보는 거친 모형을 쓴다. 기계 전체의 온도를 \SI{1}{K} 올리는 데 드는 에너지를 \textbf{열용량} $C$ [\si{J/K}]라 하면, 기계가 바깥보다 $\Delta T$만큼 뜨거울 때 쌓인 열은 $C\,\Delta T$이다. 빠져나가는 쪽은 다음 경험 법칙으로 쓴다.
 \begin{law}[뉴턴의 냉각 법칙 (근사)]
 뜨거운 물체가 주변으로 내보내는 열의 빠르기는 주변과의 온도 차에 거의 비례한다.
@@ -602,11 +595,11 @@ C\,\frac{d\,\Delta T}{dt}=P_\text{손실}-\frac{\Delta T}{R_\text{th}}\qquad(\te
 \end{itemize}
 권선을 감싼 절연물은 온도 한계가 있어서, 그 위에서 오래 쓰면 빨리 상한다. 정격 출력은 정해 둔 주변 온도에서 $\Delta T_\text{정상}$이 이 한계 안에 들도록 정한 출력이다. 짐이 정격을 넘지 않게 전동기를 고르는 것은 설계자의 몫이다.
 
-\paragraph{과부하가 특히 위험한 까닭.} 구리 손실은 전류의 제곱에 비례한다(\ref{F1:power}절). 짐이 무거울수록 전류가 커지고(\ref{P1:fieldarm}절), 속도가 거의 일정하면 전류는 출력에 대략 비례하므로(앞 절), 출력을 두 배로 하면 구리 손실은 대략 네 배가 된다.
+\Ponehead{과부하가 특히 위험한 까닭.} 구리 손실은 전류의 제곱에 비례한다(\ref{F1:power}절). 짐이 무거울수록 전류가 커지고(\ref{P1:fieldarm}절), 속도가 거의 일정하면 전류는 출력에 대략 비례하므로(앞 절), 출력을 두 배로 하면 구리 손실은 대략 네 배가 된다.
 
 \begin{numcheck}[숫자로 확인 (가정한 값)]
 예제 15.1의 전동기(손실 \SI{312}{W}, 앞 절의 가정대로 구리 \SI{181}{W} + 고정 \SI{131}{W})가 정격에서 계속 돌면 \SI{80}{K} 올라 멈춘다고 하자: $R_\text{th}=80/312\approx\SI{0.256}{K/W}$. 열용량은 쇠 \SI{50}{kg}, 비열 \SI{460}{J/(kg.K)}로 잡아 $C\approx\SI{23000}{J/K}$.
-출력을 두 배로 하면 구리 손실이 $4\times181=\SI{724}{W}$, 전체 손실은 $724+131=\SI{855}{W}$이다. 계속 그렇게 돌면 $\Delta T_\text{정상}=0.256\times855\approx\SI{219}{K}$로 절연물이 견디지 못한다. 그러나 처음에는 늘어난 $855-312=\SI{543}{W}$가 거의 다 쌓이므로 온도는 매초 $543/23000\approx\SI{0.024}{K}$, 1분에 약 \SI{1.4}{K}씩만 오른다. 몇 분은 버틴다. (실제로는 권선이 쇠 전체보다 먼저 데워져 이보다 빨리 오르므로, ``잠깐은 된다''의 감만 읽는다.)
+출력을 두 배로 하면 구리 손실이 $4\times181=\SI{724}{W}$, 전체 손실은 $724+131=\SI{855}{W}$이다. 계속 돌면 $\Delta T_\text{정상}=0.256\times855\approx\SI{219}{K}$로 절연물이 견디지 못한다. 그러나 처음에는 늘어난 $855-312=\SI{543}{W}$가 거의 다 쌓이므로 온도는 매초 $543/23000\approx\SI{0.024}{K}$, 1분에 약 \SI{1.4}{K}씩만 오른다. 몇 분은 버틴다. (실제로는 권선이 쇠 전체보다 먼저 데워져 이보다 빨리 오르므로, ``잠깐은 된다''의 감만 읽는다.)
 \end{numcheck}
 
 % ---------------------------------------------------------------------
@@ -655,7 +648,7 @@ P_\text{손실} &= 4042-3730 = \SI{312}{W}, \qquad \eta = \frac{3730}{4042}\time
 
 \begin{think}
 \begin{enumerate}[leftmargin=*,itemsep=1pt,parsep=0pt]
-  \item 냉각 팬은 바람 손실을 늘린다. 그런데도 왜 달까? (힌트: 팬은 열저항 $R_\text{th}$를 줄인다. 같은 온도 한계에서 견딜 수 있는 손실 $P_\text{손실}=\Delta T_\text{한계}/R_\text{th}$가 커지면, 같은 크기의 전동기로 정격 출력을 더 높일 수 있다.)
+  \item 냉각 팬은 바람 손실을 늘린다. 그런데도 왜 달까? (힌트: 팬은 $R_\text{th}$를 줄인다. 견딜 수 있는 손실 $\Delta T_\text{한계}/R_\text{th}$가 커지면 같은 크기의 전동기로 정격 출력을 높일 수 있다.)
   \item 예제 15.1 전동기를 정격의 \SI{10}{\percent} 출력으로 오래 돌리면 효율이 어떻게 될까? 전동기를 짐보다 너무 크게 고르면 무엇이 손해인가? (\ref{P1:effcurve}절의 곡선)
   \item 짐이 무거워질수록 전기자 전류가 커져야 한다는 것은 힘의 균형으로 보였다. 그런데 전원은 그 사실을 어떻게 ``알고'' 전류를 더 보낼까? (2부에서 답한다)
 \end{enumerate}
